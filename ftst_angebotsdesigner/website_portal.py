@@ -239,7 +239,7 @@ def snapshot(offer, revision, editable_ids=(), extra_articles=()):
                           min_quantity=1 if cat == 'hub' and editable and not source_optional else 0,
                           max_quantity=1 if optional else 50,
                           selected_option='original' if editable else None,
-                          options=options, visual_category=cat,
+                          options=options, visual_category=('other' if portal_product_photos.illustration(item.get('title', '')) == 'anschlussdose' else cat),
                           **(visual if not editable else {}),
                           **({'optional_service': True} if optional and editable else {})))
         net += line_net
@@ -285,6 +285,9 @@ def snapshot(offer, revision, editable_ids=(), extra_articles=()):
 
 def product_image(title, description=''):
     ftst_photo = ftst_product_image(title, description)
+    if ftst_photo in {'ftst-fc-8d-pro', 'ftst-fb-8a-max', 'ftst-fb-8a-pro', 'ftst-fb-8b'}:
+        # These variants require an explicitly approved offer image.
+        return None
     if ftst_photo:
         return ftst_photo
     # Exact advertised model/colour only. Similar models must not share a guessed photo.
@@ -329,6 +332,23 @@ def product_visual(title, description=''):
     # Model-specific illustration only: never infer an ordered colour.
     photo = product_image(title + ' weiß', description)
     return dict(product_image_id=photo, product_image_note='Beispielabbildung; Farbe nach Abstimmung.') if photo else {}
+
+
+def published_position_photos(store, identity, offer):
+    saved = store.record(identity, KIND, str(offer['id'])) or {}
+    if not saved.get('illustrated_revision') or saved.get('source_digest') != fingerprint(offer):
+        return {}
+    revision = store.record(identity, 'website_portal_revision', saved['proposal_id']) or {}
+    result = {}
+    for n, line in enumerate(revision.get('snapshot', {}).get('lines', []), 1):
+        if n > len(offer['items']):
+            break
+        target = next(o for o in line['options'] if o['id'] == line['selected_option']) if line['editable'] else line
+        encoded = revision.get('pdf_photo_data', {}).get(target.get('product_photo_id'))
+        if encoded:
+            data = base64.b64decode(encoded, validate=True)
+            result[n] = (data, 'Beispielabbildung') if target.get('product_image_note') == 'Beispielabbildung' else data
+    return result
 
 
 def approved_images(offer):
@@ -461,7 +481,7 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                 except ValueError as error:
                     return failure(str(error))
                 s['images'], image_bytes = approved_images(offer)
-                choices = {key[len('product_photo:'):]: request.form.get(key, '') for key in request.form if key.startswith('product_photo:')}
+                choices = {key[len('product_photo:'):]: request.form.get(key, '') for key in request.form if key.startswith('product_photo:') and request.form.get(key)}
                 product_bytes, photo_binding = portal_product_photos.apply(store, identity, offer, s, choices, lambda title: category(title) == 'service')
                 position_photos = {}
                 for row, line in enumerate(s['lines'], 1):
@@ -474,7 +494,7 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                 remote = client().publish(s, pdf, image_bytes, product_images=product_bytes) if product_bytes else client().publish(s, pdf, image_bytes)
                 link = customer_link_for_storage(client().create_link(remote['proposal_id']),
                                                  remote['proposal_id'], backend_url, alias_origin)
-                saved = dict(snapshot=s, source_digest=fingerprint(offer), original_offer=offer,
+                saved = dict(illustrated_revision=True, snapshot=s, source_digest=fingerprint(offer), original_offer=offer,
                              proposal_id=remote['proposal_id'], link=link, revoked=False)
                 revision = dict(saved)
                 if product_bytes:
@@ -491,6 +511,7 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
         rows = '<h2>Gerätemengen für den Kunden</h2><p>Erkannte Geräte sind vorausgewählt. Die Angebotsmenge wird übernommen; der Kunde kann sie anschließend ändern. Haken entfernen, um eine Position festzulegen.</p>'
         rows += '<p>Produktbilder für Kameras, Rekorder, Türsprechanlagen und Zubehör gezielt prüfen. Fehlende Bilder zuerst in der <a href="' + clean(ingress('materials')) + '">Bilderbibliothek</a> hochladen. Bereits veröffentlichte Links bleiben unverändert.</p>'
         product_assets = portal_product_photos.available(store, identity)
+        article_photos = portal_product_photos.article_defaults(product_assets, offer)
         remembered_photos = portal_product_photos.remembered(store, identity, offer)
         for n, item in enumerate(offer.get('items', []), 1):
             title = clean(item.get('title') or 'Leistung')
@@ -510,8 +531,17 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                     default_label = ('Gemeinsames Rekorderfoto (Beispielabbildung)'
                                      if path.is_file() and not path.is_symlink() else 'Kein Rekorderfoto hinterlegt')
                 options = '<option value="">' + clean(default_label) + '</option>'
+                fallback = article_photos.get(line_id)
+                if fallback:
+                    selected = ' selected' if not chosen else ''
+                    options += f'<option value="@article:{clean(fallback)}"{selected}>Freigegebenes Artikelbild verwenden</option>'
+                selected = ' selected' if chosen == portal_product_photos.NO_PHOTO else ''
+                options += f'<option value="@none"{selected}>Ohne Produktfoto</option>'
                 options += ''.join('<option value="' + clean(key) + '"' + (' selected' if key == chosen else '') + '>' + clean(image.get('title') or 'Bibliotheksbild') + '</option>' for key, image in product_assets.items())
-                preview = '<img style="max-width:120px;max-height:120px" alt="Intern zu prüfende Produktabbildung"' + (' src="' + clean(ingress('materials/' + chosen)) + '"' if chosen else ' hidden') + '>'
+                if portal_product_photos.illustration(item.get('title') or '') == 'anschlussdose':
+                    options += '<option value="@illustration">Anschlussdose · Beispielabbildung</option>'
+                preview_key = '' if chosen == portal_product_photos.NO_PHOTO else chosen or fallback
+                preview = '<img style="max-width:120px;max-height:120px" alt="Intern zu prüfende Produktabbildung"' + (' src="' + clean(ingress('materials/' + preview_key)) + '"' if preview_key else ' hidden') + '>'
                 rows += '<div class="field"><label>Geprüftes Produktbild für ' + title + '</label><select name="product_photo:' + line_id + '" data-product-photo-select data-preview-base="' + clean(ingress('materials/')) + '">' + options + '</select>' + preview + '</div>'
             if str(item.get('optional') or '0') == '1':
                 rows += '<small>Optionale Position: startet beim Kunden mit Menge 0.</small><br>'
@@ -531,7 +561,7 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
         body += existing + '<form method="post">' + form_identity() + '<input type="hidden" name="digest" value="' + fingerprint(offer) + '">' + rows + '<label><input type="checkbox" name="approved" value="yes" required> Darstellung, Preise, Auswahlgrenzen und genaue Zuordnung der ausgewählten Produktbilder für den Kunden freigegeben</label><p><button class="btn">Kundenlink mit dieser Auswahl erstellen</button></p></form>'
         if saved and not saved.get('revoked'):
             body += '<form method="post">' + form_identity() + '<button class="btn light" name="action" value="revoke">Kundenlink widerrufen</button></form>'
-        body += '''<script>document.querySelectorAll('[data-product-photo-select]').forEach(select=>select.addEventListener('change',()=>{const image=select.parentElement.querySelector('img');image.hidden=!select.value;if(select.value)image.src=select.dataset.previewBase+encodeURIComponent(select.value);else image.removeAttribute('src');}));</script>'''
+        body += '''<script>document.querySelectorAll('[data-product-photo-select]').forEach(select=>select.addEventListener('change',()=>{const image=select.parentElement.querySelector('img');const key=['@none','@illustration'].includes(select.value)?'':select.value.replace(/^@article:/,'');image.hidden=!key;if(key)image.src=select.dataset.previewBase+encodeURIComponent(key);else image.removeAttribute('src');}));</script>'''
         return base('Kundenportal', body + '</section>')
 
     @app.post('/portal/sync')
