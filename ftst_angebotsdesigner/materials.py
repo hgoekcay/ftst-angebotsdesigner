@@ -5,6 +5,7 @@ import hmac
 import json
 from tempfile import NamedTemporaryFile
 from portal_product_photos import recorder_file
+import plan_editor
 import material_uploads
 import os
 import uuid
@@ -114,7 +115,9 @@ def image_groups(images, ingress, escape, selected=None):
                       'Produktlogo': 'FTronics · Produktmarke'}.get(item.get('kind'), item.get('kind') or 'Eigener Upload')
             checkbox = '' if selected is None else (f'<input type="checkbox" name="images" value="{escape(key)}" '
                        f'{"checked" if key in selected else ""}><span>Für dieses Angebot auswählen</span>')
-            edit = '' if selected is not None or item.get('bundled') else ('<a class="btn light" href="' + ingress("materials/" + key + "/edit") + '">Titel und Beschreibung bearbeiten</a>')
+            edit = '' if selected is not None or item.get('bundled') or item.get('plan_variant') else ('<a class="btn light" href="' + ingress("materials/" + key + "/edit") + '">Titel und Beschreibung bearbeiten</a>')
+            if selected is None and not item.get('bundled') and not item.get('plan_variant'):
+                edit += '<a class="btn light" href="' + ingress("materials/" + key + "/plan") + '">Kamerapunkte markieren</a>'
             tag = 'article' if selected is None else 'label'
             cards.append(f'<{tag} class="material-tile"><img class="material-preview" loading="lazy" src="{ingress("materials/"+key)}" alt="{escape(title)}">'
                          f'<span class="material-details"><span class="material-kind">{escape(source)}</span>'
@@ -127,6 +130,7 @@ def image_groups(images, ingress, escape, selected=None):
 def register(app, base, ingress, escape, get_store, types, get_offer=None):
     # Keep the 12 MiB file limit, with space for the multipart envelope.
     app.config['MAX_CONTENT_LENGTH'] = 13 * 1024 * 1024
+    plan_editor.register(app, base, ingress, escape, get_store, account)
     material_uploads.register(app, get_store, account, types)
 
     def field(name, label, value='', multiline=False):
