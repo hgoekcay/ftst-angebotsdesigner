@@ -180,6 +180,26 @@ def commercial_totals(subtotal, pricing):
     return dict(net=money(net), tax=money(tax), gross=money(net + tax))
 
 
+OBJECT_TYPES = {'industrial': 'Industrieobjekt', 'commercial': 'Gewerbeobjekt',
+                'residential': 'Wohnobjekt', 'unknown': 'Neutral'}
+
+
+def project_object_type(offer, choice):
+    if choice != 'auto':
+        if choice not in OBJECT_TYPES:
+            raise ValueError('Unbekannte Objektart.')
+        return choice
+    # Only entire project labels and explicitly labelled project lines are evidence.
+    matches = set()
+    for field in ('customer_title', 'project_summary'):
+        for line in str(offer.get(field) or '').splitlines():
+            label = re.sub(r'^(?:objektart|objekttyp|objekt)\s*:\s*', '', line.strip(), flags=re.I)
+            for code, name in OBJECT_TYPES.items():
+                if label.casefold() == name.casefold():
+                    matches.add(code)
+    return matches.pop() if len(matches) == 1 else 'unknown'
+
+
 def snapshot(offer, revision, editable_ids=(), extra_articles=()):
     if offer.get('is_draft') or offer.get('status') == 'DRAFT':
         raise ValueError('Entwürfe können nicht veröffentlicht werden.')
@@ -480,6 +500,10 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                     s = snapshot(offer, int(previous.get('snapshot', {}).get('revision', 0)) + 1, request.form.getlist('editable'), [catalog[aid] for aid in extra_ids])
                 except ValueError as error:
                     return failure(str(error))
+                manual_object = request.form.get('object_type', 'auto')
+                if len(request.form.getlist('object_type')) > 1:
+                    raise ValueError('Bitte genau eine Objektart wählen.')
+                s['object_type'] = project_object_type(offer, manual_object)
                 s['images'], image_bytes = approved_images(offer)
                 choices = {key[len('product_photo:'):]: request.form.get(key, '') for key in request.form if key.startswith('product_photo:') and request.form.get(key)}
                 product_bytes, photo_binding = portal_product_photos.apply(store, identity, offer, s, choices, lambda title: category(title) == 'service')
@@ -494,7 +518,7 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                 remote = client().publish(s, pdf, image_bytes, product_images=product_bytes) if product_bytes else client().publish(s, pdf, image_bytes)
                 link = customer_link_for_storage(client().create_link(remote['proposal_id']),
                                                  remote['proposal_id'], backend_url, alias_origin)
-                saved = dict(illustrated_revision=True, snapshot=s, source_digest=fingerprint(offer), original_offer=offer,
+                saved = dict(illustrated_revision=True, snapshot=s, object_choice=manual_object, source_digest=fingerprint(offer), original_offer=offer,
                              proposal_id=remote['proposal_id'], link=link, revoked=False)
                 revision = dict(saved)
                 if product_bytes:
@@ -510,6 +534,11 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
         saved = store.record(identity, KIND, oid)
         rows = '<h2>Gerätemengen für den Kunden</h2><p>Erkannte Geräte sind vorausgewählt. Die Angebotsmenge wird übernommen; der Kunde kann sie anschließend ändern. Haken entfernen, um eine Position festzulegen.</p>'
         rows += '<p>Produktbilder für Kameras, Rekorder, Türsprechanlagen und Zubehör gezielt prüfen. Fehlende Bilder zuerst in der <a href="' + clean(ingress('materials')) + '">Bilderbibliothek</a> hochladen. Bereits veröffentlichte Links bleiben unverändert.</p>'
+        selected_object = (saved or {}).get('object_choice', 'auto')
+        object_choices = {'auto': 'Aus Projektangaben erkennen', **OBJECT_TYPES}
+        rows += '<label>Objektart auf der persönlichen Startseite<select name="object_type">' + ''.join(
+            f'<option value="{key}"' + (' selected' if key == selected_object else '') + f'>{label}</option>'
+            for key, label in object_choices.items()) + '</select></label>'
         product_assets = portal_product_photos.available(store, identity)
         article_photos = portal_product_photos.article_defaults(product_assets, offer)
         remembered_photos = portal_product_photos.remembered(store, identity, offer)

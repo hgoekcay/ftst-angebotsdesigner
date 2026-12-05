@@ -1,3 +1,7 @@
+## 0.27.21
+
+Objektart für neue Portalrevisionen auswählen oder aus eindeutigen Projektangaben übernehmen.
+
 ## 0.27.20
 
 Bei Montage- und Technikerpositionen kann eine eigene Beispielabbildung für das Angebots-PDF und die Abschlussübersicht gewählt werden.
