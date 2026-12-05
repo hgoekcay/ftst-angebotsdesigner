@@ -10,6 +10,7 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from flask import abort, redirect, request, send_file
 from billomat_client import BillomatClient
 from materials import account
+from ajax_selection import selection_page
 from storage import StorageError, RecordConflict
 
 PRICING_POLICY = 'ftst-standard-19-v1'
@@ -239,6 +240,17 @@ def calculate(draft):
 
 
 def register(app, base, ingress, escape, get_store):
+    @app.route('/projects/<key>/quote/ajax', methods=['GET', 'POST'])
+    def ajax_selection(key):
+        store = get_store()
+        owner = account()
+        if store.record(owner, 'project', key) is None:
+            abort(404)
+        draft = store.record(owner, 'quote', key) or {}
+        shared = store.record(owner, 'catalog', 'shared') or {}
+        catalog = shared.get('data') or draft.get('catalog') or {}
+        return selection_page(store, owner, key, catalog.get('articles', []), base, ingress('projects/' + key + '/quote'))
+
     @app.get('/projects/<key>/quote/pdf')
     def quote_pdf(key):
         store = get_store()
@@ -392,7 +404,7 @@ def register(app, base, ingress, escape, get_store):
         presentation_link = f'<p><a class="btn light" href="{ingress("projects/"+key+"/quote/presentation")}">Kundentexte & Fotos gestalten</a></p>'
         if not draft.get('revision'):
             presentation_link = '<p>Kundentexte und Fotos können nach dem ersten Speichern gestaltet werden.</p>'
-        body = f'''<div class="back"><a href="{ingress('projects/'+key)}">← Projekt</a></div><div class="card"><h1>Angebotsentwurf: {escape(project['title'])}</h1>{saved}{presentation_link}<p>{escape(notice)}</p><p>Lokaler Entwurf zur Prüfung. In Billomat wird noch kein Angebot angelegt.</p><p>Notizen: {escape(project.get('notes'))}</p><form method="post">{revision}<button class="btn" name="action" value="catalog">Artikel und Kunden aus Billomat laden</button><button class="btn light" name="action" value="source">Positionen aus aktuellen Notizen neu übernehmen</button></form><p>Speichern sichert Ihre Auswahl. Der Knopf „Artikel und Kunden aus Billomat laden“ aktualisiert die Stammdaten.</p><p><a class="btn light" href="{ingress("customers")}?project={quote(key, safe="")}">Kunden suchen oder neu anlegen</a></p><p class="muted">Ungespeicherte Änderungen zuerst speichern. Nach der Kundenanlage können Sie den neuen Kunden direkt in diesen Entwurf übernehmen.</p><p>{len(draft.get("catalog",{}).get("articles",[]))} Artikel · {len(draft.get("catalog",{}).get("clients",[]))} Kunden geladen</p><p>Datenstand (UTC): {escape(draft.get('catalog_at') or 'Noch nicht geladen')}</p></div>
+        body = f'''<div class="back"><a href="{ingress('projects/'+key)}">← Projekt</a></div><div class="card"><h1>Angebotsentwurf: {escape(project['title'])}</h1>{saved}{presentation_link}<p>{escape(notice)}</p><p><a class="btn light" href="{ingress('projects/'+key+'/quote/ajax')}">Ajax-Herstellerkatalog durchsuchen</a></p><p>Lokaler Entwurf zur Prüfung. In Billomat wird noch kein Angebot angelegt.</p><p>Notizen: {escape(project.get('notes'))}</p><form method="post">{revision}<button class="btn" name="action" value="catalog">Artikel und Kunden aus Billomat laden</button><button class="btn light" name="action" value="source">Positionen aus aktuellen Notizen neu übernehmen</button></form><p>Speichern sichert Ihre Auswahl. Der Knopf „Artikel und Kunden aus Billomat laden“ aktualisiert die Stammdaten.</p><p><a class="btn light" href="{ingress("customers")}?project={quote(key, safe="")}">Kunden suchen oder neu anlegen</a></p><p class="muted">Ungespeicherte Änderungen zuerst speichern. Nach der Kundenanlage können Sie den neuen Kunden direkt in diesen Entwurf übernehmen.</p><p>{len(draft.get("catalog",{}).get("articles",[]))} Artikel · {len(draft.get("catalog",{}).get("clients",[]))} Kunden geladen</p><p>Datenstand (UTC): {escape(draft.get('catalog_at') or 'Noch nicht geladen')}</p></div>
         <div class="card"><form method="post">{revision}<label for="client">Billomat-Kunde</label><select id="client" name="client_id">{customer_options}</select><p>Suchtext oder Menge ändern und speichern. Danach den passenden Artikel auswählen. Die letzte leere Zeile ergänzt eine Position; eine vollständig geleerte Zeile wird entfernt.</p><table>{rows}</table><p><strong>Beim Speichern:</strong> {escape(PRICING_LABEL)}. Billomat-Kundenstammdaten bleiben unverändert.</p><p><label><input style="width:auto" type="checkbox" name="reviewed" value="yes" {'checked' if draft.get('reviewed') else ''}> Varianten, Mengen, Montage, Anfahrt und Zubehör geprüft.</label></p><button class="btn" name="action" value="save">Auswahl und Mengen speichern</button></form></div>
         <div class="card"><h2>Kalkulation zur Prüfung</h2><p>{escape(PRICING_LABEL) if standard_pricing(draft) else "Bisherige Konditionen – beim nächsten Speichern erfolgt die Umstellung mit erneuter Prüfung."}</p><ul>{problems}</ul><p>Preisgruppe: {escape(result.get('group'))} · Kundenrabatt: {escape(result.get('reduction'))} %. Skonto ist nicht abgezogen.</p><table><tr><th>Artikel</th><th>Menge</th><th>Einzelpreis netto</th><th>Steuer</th><th>Nach Rabatt netto</th></tr>{preview}</table>{totals}<p>{'Leistungsumfang als geprüft markiert.' if draft.get('reviewed') else 'Leistungsumfang noch prüfen: Montage, Anfahrt und Zubehör werden nicht automatisch ergänzt.'}</p><p>Rundung je Position; abschließende Summenprüfung erfolgt bei der späteren Übernahme in Billomat.</p></div>'''
         transfer = store.record(account(), 'quote_transfer', key)

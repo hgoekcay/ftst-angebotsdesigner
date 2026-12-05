@@ -33,7 +33,7 @@ from price_notes import item_notes, offer_notes, unit_price_heading
 from reportlab.platypus import Image
 from storage import OfferStore, StorageError, data_directory
 
-APP_VERSION = "0.27.12"
+APP_VERSION = "0.27.16"
 app = Flask(__name__)
 app.config['CHAT_ASSET_VERSION'] = APP_VERSION
 app.secret_key = os.getenv("FLASK_SECRET", "ftst-dev")
@@ -327,9 +327,9 @@ def footer(canvas,doc):
     canvas.drawRightString(w-18*mm,9*mm,f"Seite {doc.page}")
     canvas.setStrokeColor(BORDER); canvas.line(18*mm,13*mm,w-18*mm,13*mm); canvas.restoreState()
 
-def make_pdf(o):
+def make_pdf(o, *, position_photos=None):
     from offer_design import build
-    return build(normalize(o), clean, money, date_de, cname)
+    return build(normalize(o), clean, money, date_de, cname, position_photos=position_photos)
 
 @app.get("/offer/<oid>/pdf")
 def offer_pdf(oid):

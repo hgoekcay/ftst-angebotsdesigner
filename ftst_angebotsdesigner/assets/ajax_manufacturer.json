@@ -1,0 +1,2493 @@
+{
+  "region": "DE",
+  "catalogue": "https://ajax.systems/de/products/",
+  "catalogue_date": "2026-12-03",
+  "products": [
+    {
+      "name": "Ajax WaterStop 1\" (DN 25) Jeweller",
+      "category": "Absperrventile",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/waterstop/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "Ajax WaterStop ½\" (DN 15) Jeweller",
+      "category": "Absperrventile",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/waterstop/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "Ajax WaterStop ¾\" (DN 20) Jeweller",
+      "category": "Absperrventile",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/waterstop/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "KeyPad Jeweller",
+      "category": "Bedienteile",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/keypad/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "KeyPad Outdoor Jeweller",
+      "category": "Bedienteile",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Graphit"
+      ],
+      "source": "https://ajax.systems/de/products/keypad-outdoor-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "KeyPad Plus Jeweller",
+      "category": "Bedienteile",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/keypad-plus/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "KeyPad TouchScreen Jeweller",
+      "category": "Bedienteile",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/keypad-touchscreen/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Superior KeyPad Fibra",
+      "category": "Bedienteile",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-keypad-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior KeyPad Outdoor Fibra",
+      "category": "Bedienteile",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Graphit"
+      ],
+      "source": "https://ajax.systems/de/products/superior-keypad-outdoor-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior KeyPad Plus G3 Jeweller",
+      "category": "Bedienteile",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-keypad-plus-g3-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior KeyPad Plus Jeweller",
+      "category": "Bedienteile",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-keypad-plus-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior KeyPad TouchScreen Fibra",
+      "category": "Bedienteile",
+      "variants": [
+        "Schwarz",
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/superior-keypad-touchscreen-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior KeyPad TouchScreen G3 Jeweller",
+      "category": "Bedienteile",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-keypad-touchscreen-g3-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "CombiProtect Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/combiprotect/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Curtain Outdoor Jeweller",
+      "category": "Bewegungsmelder",
+      "manufacturer_model": "CO.Y.J",
+      "variants": [
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/curtain-outdoor-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Curtain Outdoor Mini Jeweller",
+      "category": "Bewegungsmelder",
+      "manufacturer_model": "CO.M.J",
+      "variants": [
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/curtain-outdoor-mini-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "CurtainCam Outdoor HighMount (PhOD) Jeweller",
+      "category": "Bewegungsmelder",
+      "manufacturer_model": "CC.OHMP.J",
+      "variants": [
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/curtaincam-outdoor-highmount-phod-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "DualCurtain Outdoor Jeweller",
+      "category": "Bewegungsmelder",
+      "manufacturer_model": "DCO.Y.J",
+      "variants": [
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/dualcurtain-outdoor/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "MotionCam (PhOD) Jeweller",
+      "category": "Bewegungsmelder",
+      "manufacturer_model": "MC.P.J",
+      "variants": [
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/motioncam-phod/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "MotionCam Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/motioncam/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "MotionCam Outdoor (PhOD) Jeweller",
+      "category": "Bewegungsmelder",
+      "manufacturer_model": "MC.OP.J",
+      "variants": [
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/motioncam-outdoor-phod/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "MotionCam Outdoor HighMount (PhOD) Jeweller",
+      "category": "Bewegungsmelder",
+      "manufacturer_model": "MC.OHMP.J",
+      "variants": [
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/motioncam-outdoor-highmount-phod/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "MotionCam Outdoor Jeweller",
+      "category": "Bewegungsmelder",
+      "manufacturer_model": "MC.O.J",
+      "variants": [
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/motioncam-outdoor/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "MotionProtect Curtain Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/motionprotect-curtain/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "MotionProtect Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/motionprotect/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "MotionProtect Outdoor Jeweller",
+      "category": "Bewegungsmelder",
+      "manufacturer_model": "MP.O.J",
+      "variants": [
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/motionprotect-outdoor/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "MotionProtect Plus Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/motionprotectplus/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Superior CombiProtect Fibra",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-combiprotect-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior CombiProtect Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-combiprotect-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionCam (PhOD) Fibra",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motioncam-phod-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionCam (PhOD) Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motioncam-phod-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionCam AM (PhOD) Jeweller",
+      "category": "Bewegungsmelder",
+      "manufacturer_model": "MC.SAMP.J",
+      "variants": [
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motioncam-am-phod-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionCam Fibra",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motioncam-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionCam G3 (PhOD) Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motioncam-g3-phod-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionCam HD (PhOD) Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motioncam-hd-phod-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionProtect Fibra",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motionprotect-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionProtect G3 Fibra",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motionprotect-g3-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionProtect G3 Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motionprotect-g3-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionProtect Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motionprotect-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionProtect Plus Fibra",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motionprotect-plus-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionProtect Plus G3 Fibra",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motionprotect-plus-g3-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionProtect Plus G3 Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motionprotect-plus-g3-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MotionProtect Plus Jeweller",
+      "category": "Bewegungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-motionprotect-plus-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "EN54 FireProtect (Heat) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/en54-fireprotect-jeweller-detectors/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "EN54 FireProtect (Heat/Smoke) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/en54-fireprotect-jeweller-detectors/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "EN54 FireProtect (Heat/Sounder) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/en54-fireprotect-jeweller-detectors/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "EN54 FireProtect (Smoke) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/en54-fireprotect-jeweller-detectors/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "EN54 FireProtect (Smoke/Sounder) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/en54-fireprotect-jeweller-detectors/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 AC (CO) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-ac-co-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 AC (Heat) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-ac-heat-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 AC (Heat/CO) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-ac-heat-co-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 AC (Heat/Smoke) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-ac-heat-smoke-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 AC (Heat/Smoke/CO) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-ac-heat-smoke-co-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 RB (CO) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-co/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 RB (Heat) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-heat/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 RB (Heat/CO) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-heat-co/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 RB (Heat/Smoke) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-smoke-heat/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 RB (Heat/Smoke/CO) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-smoke-heat-co/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 SB (CO) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-co/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 SB (Heat) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-heat/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 SB (Heat/CO) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-heat-co/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 SB (Heat/Smoke) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-smoke-heat/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect 2 SB (Heat/Smoke/CO) Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect-2-smoke-heat-co/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotect/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "FireProtect Plus Jeweller",
+      "category": "Brandmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/fireprotectplus/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "EN54 FireProtect (Sounder) Jeweller",
+      "category": "Brandwarnanlagen",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Rot"
+      ],
+      "source": "https://ajax.systems/de/products/en54-fireprotect-jeweller-sounders-vads/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "EN54 FireProtect (Sounder/VAD) Jeweller",
+      "category": "Brandwarnanlagen",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Rot"
+      ],
+      "source": "https://ajax.systems/de/products/en54-fireprotect-jeweller-sounders-vads/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "EN54 FireProtect (VAD) Jeweller",
+      "category": "Brandwarnanlagen",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Rot"
+      ],
+      "source": "https://ajax.systems/de/products/en54-fireprotect-jeweller-sounders-vads/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "EN54 Indicator Jeweller",
+      "category": "Brandwarnanlagen",
+      "variants": [
+        "Schwarz",
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/en54-indicator-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "EN54 Fire ReX Jeweller",
+      "category": "Funk-Repeater",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/en54-fire-rex-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "ReX 2 Jeweller",
+      "category": "Funk-Repeater",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/rex-2/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "ReX Jeweller",
+      "category": "Funk-Repeater",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/rex/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Superior ReX G3 Jeweller",
+      "category": "Funk-Repeater",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-rex-g3-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Case A (106)",
+      "category": "Gehäuse",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/case/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Case B (175)",
+      "category": "Gehäuse",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/case/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Case C (260)",
+      "category": "Gehäuse",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/case/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Case D (430)",
+      "category": "Gehäuse",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/case/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Case E (395)",
+      "category": "Gehäuse",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/case-e-395/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "GlassProtect Jeweller",
+      "category": "Glasbruchmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/glassprotect/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Superior GlassProtect Fibra",
+      "category": "Glasbruchmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-glassprotect-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior GlassProtect Jeweller",
+      "category": "Glasbruchmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-glassprotect-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "EN54 Fire Hub Jeweller",
+      "category": "Hub-Zentralen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/en54-fire-hub-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "Hub (2G) Jeweller",
+      "category": "Hub-Zentralen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/hub/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Hub 2 (2G) Jeweller",
+      "category": "Hub-Zentralen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/hub-2/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Hub 2 (4G) Jeweller",
+      "category": "Hub-Zentralen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/hub-2/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Hub 2 Plus Jeweller",
+      "category": "Hub-Zentralen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/hub2-plus/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Hub BP Jeweller",
+      "category": "Hub-Zentralen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/hub-bp/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Hub BP Jeweller (without casing)",
+      "category": "Hub-Zentralen",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/hub-bp/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Superior Hub G3 Jeweller",
+      "category": "Hub-Zentralen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-hub-g3-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior Hub Hybrid (2G)",
+      "category": "Hub-Zentralen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-hub-hybrid/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior Hub Hybrid (4G)",
+      "category": "Hub-Zentralen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-hub-hybrid/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior Hub Hybrid (4G) (without casing)",
+      "category": "Hub-Zentralen",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/superior-hub-hybrid/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior Hub Hybrid 2",
+      "category": "Hub-Zentralen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-hub-hybrid-2/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior Hub Hybrid 2 (without casing)",
+      "category": "Hub-Zentralen",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/superior-hub-hybrid-2/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MegaHub",
+      "category": "Hub-Zentralen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-megahub/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/",
+      "manufacturer_note": "Vom Hersteller angekündigt"
+    },
+    {
+      "name": "Superior MegaHub (without casing)",
+      "category": "Hub-Zentralen",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/superior-megahub/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/",
+      "manufacturer_note": "Vom Hersteller angekündigt"
+    },
+    {
+      "name": "Ajax Superior MultiTransmitter (8 inputs) Fibra",
+      "category": "Integrationsmodule",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/ajax-superior-multitransmitter-8-inputs-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "EN54 I/O Module (2X2) Jeweller",
+      "category": "Integrationsmodule",
+      "variants": [
+        "Schwarz",
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/en54-io-module-2x2-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "MultiTransmitter Jeweller",
+      "category": "Integrationsmodule",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/multitransmitter/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Superior MultiTransmitter Fibra",
+      "category": "Integrationsmodule",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-multitransmitter-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MultiTransmitter Fibra (without casing)",
+      "category": "Integrationsmodule",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/superior-multitransmitter-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MultiTransmitter G3 Jeweller",
+      "category": "Integrationsmodule",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-multitransmitter-g3-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MultiTransmitter G3 Jeweller (without casing)",
+      "category": "Integrationsmodule",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/superior-multitransmitter-g3-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior MultiTransmitter IO (4X4) Fibra",
+      "category": "Integrationsmodule",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/superior-multitransmitter-io-4x4-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior Transmitter Fibra",
+      "category": "Integrationsmodule",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/superior-transmitter-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Transmitter Jeweller",
+      "category": "Integrationsmodule",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/transmitter/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "vhfBridge Jeweller",
+      "category": "Integrationsmodule",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/vhfbridge/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "vhfBridge Jeweller (without casing)",
+      "category": "Integrationsmodule",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/vhfbridge/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Ajax Superior BulletCam HLVF (4 Mp)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-bulletcam-hlvf/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "Ajax Superior BulletCam HLVF (8 Mp)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-bulletcam-hlvf/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "Ajax Superior DomeCam HLVF (4 Mp)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-domecam-hlvf/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "Ajax Superior DomeCam HLVF (8 Mp)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-domecam-hlvf/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "Ajax Superior TurretCam HLVF (4 Mp)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-turretcam-hlvf/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "Ajax Superior TurretCam HLVF (8 Mp)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-turretcam-hlvf/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "BulletCam (5 Mp/2.8 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/bulletcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/",
+      "datasheet": "https://ajax.systems/de/products/specs/bulletcam-5-mp-2-8-mm/",
+      "manual": "https://ajax.systems/de/support/manuals/bulletcam/"
+    },
+    {
+      "name": "BulletCam (5 Mp/4 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/bulletcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/",
+      "datasheet": "https://ajax.systems/de/products/specs/bulletcam-5-mp-4-mm/",
+      "manual": "https://ajax.systems/de/support/manuals/bulletcam/"
+    },
+    {
+      "name": "BulletCam (8 Mp/2.8 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/bulletcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/",
+      "datasheet": "https://ajax.systems/de/products/specs/bulletcam-8-mp-2-8-mm/",
+      "manual": "https://ajax.systems/de/support/manuals/bulletcam/"
+    },
+    {
+      "name": "BulletCam (8 Mp/4 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/bulletcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/",
+      "datasheet": "https://ajax.systems/de/products/specs/bulletcam-8-mp-4-mm/",
+      "manual": "https://ajax.systems/de/support/manuals/bulletcam/"
+    },
+    {
+      "name": "BulletCam HL (5 Mp/2.8 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/bulletcam-hl/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "BulletCam HL (5 Mp/4 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/bulletcam-hl/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "BulletCam HL (8 Mp/2.8 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/bulletcam-hl/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "BulletCam HL (8 Mp/4 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/bulletcam-hl/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "BulletCam HLVF (5 Mp)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/bulletcam-hlvf/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "BulletCam HLVF (8 Mp)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/bulletcam-hlvf/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "DomeCam HLVF (5 Mp)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/domecam-hlvf/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "DomeCam HLVF (8 Mp)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/domecam-hlvf/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "DomeCam Mini (5 Mp/2.8 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/domecam-mini/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "DomeCam Mini (5 Mp/4 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/domecam-mini/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "DomeCam Mini (8 Mp/2.8 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/domecam-mini/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "DomeCam Mini (8 Mp/4 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/domecam-mini/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "DomeCam Mini HL (5 Mp/2.8 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/domecam-mini-hl/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "DomeCam Mini HL (5 Mp/4 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/domecam-mini-hl/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "DomeCam Mini HL (8 Mp/2.8 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/domecam-mini-hl/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "DomeCam Mini HL (8 Mp/4 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/domecam-mini-hl/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "TurretCam (5 Mp/2.8 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/turretcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "TurretCam (5 Mp/4 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/turretcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "TurretCam (8 Mp/2.8 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/turretcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "TurretCam (8 Mp/4 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/turretcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "TurretCam HL (5 Mp/2.8 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/turretcam-hl/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "TurretCam HL (5 Mp/4 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/turretcam-hl/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "TurretCam HL (8 Mp/2.8 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/turretcam-hl/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "TurretCam HL (8 Mp/4 mm)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/turretcam-hl/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "TurretCam HLVF (5 Mp)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/turretcam-hlvf/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "TurretCam HLVF (8 Mp)",
+      "category": "Kabelgebundene Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/turretcam-hlvf/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "Ajax SpaceControl Jeweller",
+      "category": "Knöpfe & Schlüsselanhänger",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/ajaxspacecontrol/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Ajax Superior SpaceControl Jeweller",
+      "category": "Knöpfe & Schlüsselanhänger",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/ajax-superior-spacecontrol-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Button Jeweller",
+      "category": "Knöpfe & Schlüsselanhänger",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/button/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "DoubleButton Jeweller",
+      "category": "Knöpfe & Schlüsselanhänger",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/doublebutton/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Superior Button Jeweller",
+      "category": "Knöpfe & Schlüsselanhänger",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-button-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior DoubleButton G3 Jeweller",
+      "category": "Knöpfe & Schlüsselanhänger",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-doublebutton-g3-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior SeismoProtect G3 Fibra",
+      "category": "Körperschallmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-seismoprotect-g3-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior LineProtect Fibra",
+      "category": "Leitungszubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/superior-lineprotect-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior LineSplit Fibra",
+      "category": "Leitungszubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/superior-linesplit-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior LineSupply (45 W) Fibra",
+      "category": "Leitungszubehör",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-linesupply-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior LineSupply (75 W) Fibra",
+      "category": "Leitungszubehör",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-linesupply-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "LightSwitch (1-gang) Jeweller",
+      "category": "Lichtschalter",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Auster",
+        "Oliv",
+        "Elfenbein",
+        "Grau",
+        "Graphit",
+        "Nebel"
+      ],
+      "source": "https://ajax.systems/de/products/lightswitch-1-gang-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "LightSwitch (2-gang) Jeweller",
+      "category": "Lichtschalter",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Auster",
+        "Oliv",
+        "Elfenbein",
+        "Grau",
+        "Graphit",
+        "Nebel"
+      ],
+      "source": "https://ajax.systems/de/products/lightswitch-2-gang-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "LightSwitch (2-gang/2-way) Jeweller",
+      "category": "Lichtschalter",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Auster",
+        "Oliv",
+        "Elfenbein",
+        "Grau",
+        "Graphit",
+        "Nebel"
+      ],
+      "source": "https://ajax.systems/de/products/lightswitch-2-gang-2-way-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "LightSwitch (2-way) Jeweller",
+      "category": "Lichtschalter",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Auster",
+        "Oliv",
+        "Elfenbein",
+        "Grau",
+        "Graphit",
+        "Nebel"
+      ],
+      "source": "https://ajax.systems/de/products/lightswitch-2-way-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "LightSwitch (Crossover) Jeweller",
+      "category": "Lichtschalter",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Auster",
+        "Oliv",
+        "Elfenbein",
+        "Grau",
+        "Graphit",
+        "Nebel"
+      ],
+      "source": "https://ajax.systems/de/products/lightswitch-crossover-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "LightSwitch (Dimmer) Jeweller",
+      "category": "Lichtschalter",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Auster",
+        "Oliv",
+        "Elfenbein",
+        "Grau",
+        "Graphit",
+        "Nebel"
+      ],
+      "source": "https://ajax.systems/de/products/lightswitch-dimmer-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "LifeQuality Jeweller",
+      "category": "Luftqualitätsmesser",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/lifequality/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "LifeQuality Lite Jeweller",
+      "category": "Luftqualitätsmesser",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/lifequality-lite-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "ManualCallPoint (Blue) Jeweller",
+      "category": "Manuelle Druckknopfmelder",
+      "manufacturer_model": "MCP.B.J",
+      "variants": [
+        "Blau"
+      ],
+      "source": "https://ajax.systems/de/products/manualcallpoints-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "ManualCallPoint (Green) Jeweller",
+      "category": "Manuelle Druckknopfmelder",
+      "manufacturer_model": "MCP.G.J",
+      "variants": [
+        "Grün"
+      ],
+      "source": "https://ajax.systems/de/products/manualcallpoints-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "ManualCallPoint (Red) Jeweller",
+      "category": "Manuelle Druckknopfmelder",
+      "manufacturer_model": "MCP.R.J",
+      "variants": [
+        "Rot"
+      ],
+      "source": "https://ajax.systems/de/products/manualcallpoint-red-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "ManualCallPoint (White) Jeweller",
+      "category": "Manuelle Druckknopfmelder",
+      "manufacturer_model": "MCP.W.J",
+      "variants": [
+        "Weiß"
+      ],
+      "source": "https://ajax.systems/de/products/manualcallpoints-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "ManualCallPoint (Yellow) Jeweller",
+      "category": "Manuelle Druckknopfmelder",
+      "manufacturer_model": "MCP.Y.J",
+      "variants": [
+        "Gelb"
+      ],
+      "source": "https://ajax.systems/de/products/manualcallpoints-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "Ajax Superior NVR H2DAI16PAC (16-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-nvr-h2d/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "Ajax Superior NVR H2DAI16PAC (32-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-nvr-h2d/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "Ajax Superior NVR H2DAI2GAC (16-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-nvr-h2d/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "Ajax Superior NVR H2DAI2GAC (32-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-nvr-h2d/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "Ajax Superior NVR H2DAI2GAC (8-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-nvr-h2d/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "Ajax Superior NVR H2DAI8PAC (16-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-nvr-h2d/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "Ajax Superior NVR H2DAI8PAC (8-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-nvr-h2d/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-video-surveillance/"
+    },
+    {
+      "name": "NVR (16-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/",
+      "manual": "https://ajax.systems/de/support/manuals/nvr/"
+    },
+    {
+      "name": "NVR (8-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/",
+      "manual": "https://ajax.systems/de/support/manuals/nvr/"
+    },
+    {
+      "name": "NVR DC (16-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/",
+      "manual": "https://ajax.systems/de/support/manuals/nvr/"
+    },
+    {
+      "name": "NVR DC (8-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/",
+      "manual": "https://ajax.systems/de/support/manuals/nvr/"
+    },
+    {
+      "name": "NVR H2D16PAC (16-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr-h2d/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "NVR H2D8PAC (16-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr-h2d/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "NVR H2D8PAC (8-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr-h2d/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "NVR H2DAC (16-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr-h2d/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "NVR H2DAC (8-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr-h2d/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "NVR HAC (16-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr-h/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "NVR HAC (8-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr-h/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "NVR HDC (16-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr-h/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "NVR HDC (8-ch)",
+      "category": "Netzwerkvideorekorder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/nvr-h/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "Relay Jeweller",
+      "category": "Relais",
+      "manufacturer_model": "RL.Y.J",
+      "variants": [
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/relay/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Superior MultiRelay Fibra",
+      "category": "Relais",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/superior-multirelay-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "WallSwitch Jeweller",
+      "category": "Relais",
+      "manufacturer_model": "WS.Y.J",
+      "variants": [
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/wallswitch/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "HomeSiren Jeweller",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/homesiren/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "HomeSiren Plus Jeweller",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/homesiren-plus-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/",
+      "manufacturer_note": "Vom Hersteller angekündigt"
+    },
+    {
+      "name": "StreetSiren DoubleDeck Jeweller",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/streetsiren-doubledeck/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "StreetSiren Jeweller",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/streetsiren/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Superior HomeSiren Fibra",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-homesiren-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior HomeSiren G3 Jeweller",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-homesiren-g3-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior HomeSiren Jeweller",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-homesiren-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior StreetSiren DoubleDeck Fibra",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-streetsiren-doubledeck-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior StreetSiren DoubleDeck Jeweller",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-streetsiren-doubledeck-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior StreetSiren Fibra",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-streetsiren-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior StreetSiren Plus Fibra",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-streetsiren-plus-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior StreetSiren Plus G3 Jeweller",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-streetsiren-plus-g3-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior StreetSiren Plus Jeweller",
+      "category": "Sirenen",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-streetsiren-plus-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "SpeakerPhone Jeweller",
+      "category": "Sprachmodule",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/speakerphone-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "StarterKit",
+      "category": "Starter-Kits",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/starterkit/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "StarterKit Cam",
+      "category": "Starter-Kits",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/starterkit-cam/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "StarterKit Cam Plus",
+      "category": "Starter-Kits",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/starterkit-cam-plus/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "StarterKit Plus",
+      "category": "Starter-Kits",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/starterkit-plus/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "CoverPlate",
+      "category": "Steckdosen",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Auster",
+        "Oliv",
+        "Elfenbein",
+        "Grau",
+        "Graphit",
+        "Nebel"
+      ],
+      "source": "https://ajax.systems/de/products/coverplate/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "Outlet (LAN)",
+      "category": "Steckdosen",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Auster",
+        "Oliv",
+        "Elfenbein",
+        "Grau",
+        "Graphit",
+        "Nebel"
+      ],
+      "source": "https://ajax.systems/de/products/outlet-lan/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "Outlet (basic) [type F]",
+      "category": "Steckdosen",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Auster",
+        "Oliv",
+        "Elfenbein",
+        "Grau",
+        "Graphit",
+        "Nebel"
+      ],
+      "source": "https://ajax.systems/de/products/outlet-basic-type-f/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "Outlet [type F] Jeweller",
+      "category": "Steckdosen",
+      "variants": [
+        "Weiß",
+        "Schwarz",
+        "Auster",
+        "Oliv",
+        "Elfenbein",
+        "Grau",
+        "Graphit",
+        "Nebel"
+      ],
+      "source": "https://ajax.systems/de/products/outlet-type-f-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "Socket (type F) Jeweller",
+      "category": "Stecker",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/socket/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "12-24V PSU (type A)",
+      "category": "Stromversorgungsplatinen",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/12-24vpsu-hub2/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "12V PSU for Hub/Hub Plus/ReX",
+      "category": "Stromversorgungsplatinen",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/12vpsu/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "12V PSU for NVR",
+      "category": "Stromversorgungsplatinen",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/12v-psu-for-nvr/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "6V PSU (type A)",
+      "category": "Stromversorgungsplatinen",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/6vpsu/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "DoorBell",
+      "category": "Türklingeln",
+      "variants": [
+        "Weiß",
+        "Grau",
+        "Graphit",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/doorbell/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "IndoorCam",
+      "category": "WLAN-Kameras",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/indoorcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "Brandplate",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/brandplate/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Bypass (Dimmer) [55]",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/bypass-dimmer-55/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "CableTrunk",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/cabletrunk/",
+      "catalogue": "https://ajax.systems/de/catalogue/residence-line-fire-and-life-safety/"
+    },
+    {
+      "name": "DIN Holder",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/din-holder/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "EN54 Internal Battery (24h)",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/en54-internal-battery/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "EN54 Internal Battery (72h)",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/en54-internal-battery/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "ExternalAntenna",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/external-antenna/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "GlandBox",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/glandbox/",
+      "catalogue": "https://ajax.systems/de/catalogue/en54-line-fire-and-life-safety/"
+    },
+    {
+      "name": "Holder",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/holder/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Hood",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/mpo-hood/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Internal battery NB (7.2V/190Ah)",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/batteries/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Internal battery NB (7.2V/95Ah)",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/batteries/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Internal battery RB (6.4V/36Ah)",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/batteries/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Internal battery RB (6.4V/78Ah)",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/batteries/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "JunctionBox (118×59)",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/junctionbox/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "MountCam A1",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/mountcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "MountCam A2",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/mountcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "MountCam B1",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/mountcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "MountCam B2",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/mountcam/",
+      "catalogue": "https://ajax.systems/de/catalogue/video-surveillance/"
+    },
+    {
+      "name": "Superior Internal Battery (16h)",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/superior-internal-battery/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior Internal Battery (60h)",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/superior-internal-battery/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "SurfaceBox [55]",
+      "category": "Zubehör",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/surfacebox-55/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    },
+    {
+      "name": "Pass (3)",
+      "category": "Zutrittsmedien",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/pass/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Tag (3)",
+      "category": "Zutrittsmedien",
+      "variants": [],
+      "source": "https://ajax.systems/de/products/tag/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "DoorProtect Jeweller",
+      "category": "Öffnungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/doorprotect/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "DoorProtect Plus Jeweller",
+      "category": "Öffnungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/doorprotectplus/",
+      "catalogue": "https://ajax.systems/de/catalogue/baseline-intrusion-protection/"
+    },
+    {
+      "name": "Superior DoorProtect Fibra",
+      "category": "Öffnungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-doorprotect-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior DoorProtect G3 Fibra",
+      "category": "Öffnungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-doorprotect-g3-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior DoorProtect G3 Jeweller",
+      "category": "Öffnungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-doorprotect-g3-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior DoorProtect Jeweller",
+      "category": "Öffnungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-doorprotect-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior DoorProtect Plus Fibra",
+      "category": "Öffnungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-doorprotect-plus-fibra/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "Superior DoorProtect Plus Jeweller",
+      "category": "Öffnungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/superior-doorprotect-plus-jeweller/",
+      "catalogue": "https://ajax.systems/de/catalogue/superior-intrusion-protection/"
+    },
+    {
+      "name": "LeaksProtect Jeweller",
+      "category": "Überschwemmungsmelder",
+      "variants": [
+        "Weiß",
+        "Schwarz"
+      ],
+      "source": "https://ajax.systems/de/products/leaksprotect/",
+      "catalogue": "https://ajax.systems/de/catalogue/comfort-and-automation/"
+    }
+  ]
+}

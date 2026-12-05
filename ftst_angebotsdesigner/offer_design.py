@@ -27,9 +27,9 @@ WIDTH = 170 * mm
 
 class Photo(Flowable):
     """Honor camera orientation while retaining the complete original framing."""
-    def __init__(self, path, height):
+    def __init__(self, path, height, width=82*mm):
         super().__init__()
-        self.width, self.height = 82*mm, height
+        self.width, self.height = width, height
         with PILImage.open(path) as source:
             photo = ImageOps.exif_transpose(source).convert('RGB')
             # A reference occupies at most 82 mm; keep ample print resolution without
@@ -129,7 +129,7 @@ class NumberedCanvas(Canvas):
         super().save()
 
 
-def build(offer, escape, money, date_de, cname):
+def build(offer, escape, money, date_de, cname, position_photos=None):
     o = offer
     is_draft = bool(o.get('is_draft'))
     profile = o.get('company_profile', {})
@@ -299,8 +299,16 @@ def build(offer, escape, money, date_de, cname):
     for note in offer_notes(o):
         story += [p(note, 'small'), Spacer(1, 2*mm)]
     rows = [[p(t, 'small') for t in ('POS.', 'LEISTUNG / ARTIKEL', 'MENGE', unit_price_heading(o), 'NETTO')]]
-    for item in o['items']:
+    for row_number, item in enumerate(o['items'], 1):
         description = [Paragraph('<b>'+escape(item['title'])+'</b>', styles['small'])]
+        picture = (position_photos or {}).get(row_number)
+        if picture:
+            caption = ''
+            if isinstance(picture, tuple):
+                picture, caption = picture
+            description.append(Photo(io.BytesIO(picture), 22*mm, width=30*mm))
+            if caption:
+                description.append(p(caption, 'small'))
         for note in item_notes(item, o.get('currency_code') or 'EUR'):
             description.append(p(note, 'small'))
         if item.get('description'):

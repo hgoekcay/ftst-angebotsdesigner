@@ -803,3 +803,7 @@ dem Entpacken verglichen. Kein echter Beleg in der Testumgebung. Source-Prüfung
 und gezielte Tests, kein frisch geprüfter Code-Graph-Index. Der produktive
 Oktoberlauf ist erst nach Installation und tatsächlicher Abnahme bestätigt.
 Release 0.27.6 now includes the simplified home and floating four-tab navigation (Angebote, Fotos, Firma, Mehr). Ported independently of PR90 so current portal schema remains compatible. Backup and actual installation verification required.
+
+## AngebotsDesigner 0.27.16
+
+Die Herstellermerkliste sowie Positionsfotos für neu freigegebene Angebotsrevisionen sind implementiert. Das Rekorderfoto wird optional aus dem privaten App-Speicher geladen. 90 fokussierte Tests zu Auswahl, Bildzuordnung und Portal bestanden. Produktionsabnahme steht aus.
