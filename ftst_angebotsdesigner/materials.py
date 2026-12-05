@@ -3,6 +3,8 @@ import io
 import base64
 import hmac
 import json
+from tempfile import NamedTemporaryFile
+from portal_product_photos import recorder_file
 import material_uploads
 import os
 import uuid
@@ -134,6 +136,33 @@ def register(app, base, ingress, escape, get_store, types, get_offer=None):
             widget = f'<input id="{name}" name="{name}" value="{escape(value)}" maxlength="500">'
         return f'<div class="field"><label for="{name}">{label}</label>{widget}</div>'
 
+    @app.post('/materials/recorder-example')
+    def import_recorder_example():
+        if os.getenv('FTST_REQUIRE_INGRESS') != '1' or request.remote_addr != '172.30.32.2':
+            abort(403)
+        # Supervisor forwards the original host after validating its ingress session.
+        host = request.headers.get('X-Forwarded-Host') or request.host
+        origin = request.headers.get('Origin')
+        if (request.headers.get('Sec-Fetch-Site') != 'same-origin'
+                or origin not in ('https://' + host, 'http://' + host)):
+            abort(403)
+        nonce = session.get('recorder_import_nonce')
+        if not nonce or not hmac.compare_digest(nonce.encode(), request.form.get('csrf', '').encode()):
+            abort(403)
+        upload = request.files.get('image')
+        if not upload:
+            abort(400)
+        content, _ = material_uploads.normalize_image(upload)
+        target = recorder_file(get_store())
+        with NamedTemporaryFile(dir=target.parent) as candidate:
+            candidate.write(content)
+            candidate.flush()
+            try:
+                os.link(candidate.name, target)
+            except FileExistsError:
+                abort(409)
+        return redirect(ingress('materials'))
+
     @app.route('/company', methods=['GET', 'POST'])
     def company():
         store = get_store()
@@ -208,6 +237,12 @@ def register(app, base, ingress, escape, get_store, types, get_offer=None):
         <noscript><p>Für den Mehrfachupload bitte JavaScript aktivieren.</p></noscript>
         <style>#photo-commit[hidden]{{display:none}}.photo-review-card{{min-width:0;padding:16px}}.photo-review-card label{{margin-top:14px}}.photo-review-card p{{overflow-wrap:anywhere}}</style>
         <script defer src="{ingress('ui-assets/' + app.config.get('CHAT_ASSET_VERSION', 'current') + '/material-upload.js')}"></script>'''
+        if os.getenv('FTST_REQUIRE_INGRESS') == '1' and request.remote_addr == '172.30.32.2' and not recorder_file(get_store()).exists():
+            nonce = session.setdefault('recorder_import_nonce', secrets.token_urlsafe(32))
+            upload += (f'<form method="post" enctype="multipart/form-data" action="{ingress("materials/recorder-example")}">'
+                       f'<input type="hidden" name="csrf" value="{escape(nonce)}">'
+                       '<label>Freigegebenes Rekorder-Beispielbild <input required type="file" name="image" accept="image/png,image/jpeg,image/webp"></label>'
+                       '<button>Als Beispielabbildung hinterlegen</button></form>')
         return base('Fotos & Referenzen', f'<div class="back"><a href="{ingress()}">← Startseite</a></div>{upload}{cards}')
 
     @app.route('/materials/<key>/edit', methods=['GET', 'POST'])
