@@ -1,3 +1,7 @@
+## 0.27.20
+
+Bei Montage- und Technikerpositionen kann eine eigene Beispielabbildung für das Angebots-PDF und die Abschlussübersicht gewählt werden.
+
 ## 0.27.19
 
 - Administrativ freigegebene Artikelbilder für neue Angebotsrevisionen wiederverwenden.

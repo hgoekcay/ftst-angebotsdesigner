@@ -521,7 +521,11 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                 rows += '<label><input type="checkbox" name="editable" value="position-' + str(n) + '"' + checked + '> ' + title + ' · Ausgangsmenge ' + quantity + ' · Menge anpassbar</label><br>'
             else:
                 rows += '<p>' + title + ' · ' + quantity + ' · bleibt fest</p>'
-            if portal_product_photos.device_item(item) and category(item.get('title') or '') != 'service':
+            if portal_product_photos.illustration(item.get('title') or '') == 'techniker':
+                rows += ('<label>Bild für ' + title + ' <select name="product_photo:position-' + str(n) + '">'
+                         '<option value="">Ohne Bild</option><option value="@illustration">Techniker · Beispielabbildung</option>'
+                         '</select></label>')
+            elif portal_product_photos.device_item(item) and category(item.get('title') or '') != 'service':
                 line_id = 'position-' + str(n)
                 chosen = remembered_photos.get(line_id, '')
                 automatic = product_visual(item.get('title') or '', item.get('description') or '')

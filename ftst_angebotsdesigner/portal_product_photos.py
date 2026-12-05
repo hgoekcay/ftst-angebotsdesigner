@@ -123,6 +123,12 @@ def add_recorder_example(snapshot, descriptors, payload, path, excluded_lines=()
 
 def illustration(title):
     title = ' '.join(title.casefold().split())
+    if title in {'dienstleistung techniker', 'dienstleistung system-techniker', 'montageleistung',
+                 'it dienstleistung', 'it dienstleistung stunde', 'wartung/instandhaltung rauchmelder',
+                 'wartung/instandhaltung alarmanlage'}:
+        return 'techniker'
+    if re.fullmatch(r'(?:montage|installation|inbetriebnahme|technikerstunde|arbeitszeit)(?: (?:der |von )?(?:videoüberwachung|videoanlage|kameras|videoüberwachungsanlage))?', title):
+        return 'techniker'
     if re.fullmatch(r'(?:halterung/)?(?:abzweigdose|anschlussdose|anschlussbox)(?: für kamera(?: rund)?)?', title):
         return 'anschlussdose'
     return None
