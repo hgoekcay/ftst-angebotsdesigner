@@ -12,7 +12,8 @@ def test_each_public_model_gets_only_its_own_image(slug):
     assert product_image('FTronics ' + code) == expected
     assert product_image('FTronics ' + code.replace('-', '')) == expected
     assert product_image('FTronics ' + code.replace('-', ' ')) == expected
-    assert product_visual('FTronics ' + code) == {'product_image_id': expected}
+    expected_visual = {} if slug in {'fc-8d-pro', 'fb-8a-max', 'fb-8a-pro', 'fb-8b'} else {'product_image_id': expected}
+    assert product_visual('FTronics ' + code) == expected_visual
 
 
 @pytest.mark.parametrize('title,description', [
@@ -42,7 +43,7 @@ def test_primary_model_remains_exact_with_compatibility_targets():
 
 def test_fc8d_family_never_shares_image():
     assert len({product_image('FC-8D'), product_image('FC-8D-PRO'), product_image('FC-8D-ZOOM')}) == 3
-    assert product_visual('FC-8D-PRO', 'weiß') == {'product_image_id': 'ftst-fc-8d-pro'}
+    assert product_visual('FC-8D-PRO', 'weiß') == {}
     assert product_visual('FC-8D-ZOOM', 'schwarz') == {'product_image_id': 'ftst-fc-8d-zoom'}
 
 
@@ -56,7 +57,7 @@ def test_camera_recorder_accessory_snapshot_fixed_and_editable_images_without_pr
                      dict(title='FTronics FS-30 Zubehör', description='Passend für FC-8D-PRO', quantity=1, unit_price='100.00', total_net='100.00')])
     original = deepcopy(offer)
     snap = snapshot(offer, 1, ['position-1', 'position-3'])
-    assert snap['lines'][0]['options'][0]['product_image_id'] == 'ftst-fc-8d-pro'
+    assert 'product_image_id' not in snap['lines'][0]['options'][0]
     assert snap['lines'][1]['product_image_id'] == 'ftst-fn-16'
     assert snap['lines'][2]['options'][0]['product_image_id'] == 'ftst-fs-30'
     assert snap['totals'] == {'net':'300.00', 'tax':'57.00', 'gross':'357.00'}

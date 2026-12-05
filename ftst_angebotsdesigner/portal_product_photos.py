@@ -20,6 +20,25 @@ def available(store, identity):
     return {key: image for key, image in catalog(store, identity).items() if image.get('category') != 'Logo'}
 
 
+NO_PHOTO = '@none'
+
+
+def approved_article_photo(images, article_id, item):
+    if not re.fullmatch(r'[1-9][0-9]{0,19}', article_id):
+        return None
+    exact = dict(article_id=article_id, title=item.get('title') or '',
+                 description=item.get('description') or '')
+    matches = [key for key, image in images.items() if image.get('article_approval') == exact]
+    return matches[0] if len(matches) == 1 else None
+
+
+def article_defaults(images, offer):
+    return {'position-' + str(n): match
+            for n, (article_id, item) in enumerate(zip(offer.get('_photo_article_ids', []),
+                                                       offer.get('items', [])), 1)
+            if (match := approved_article_photo(images, article_id, item))}
+
+
 def remembered(store, identity, offer):
     saved = store.record(identity, KIND, str(offer['id'])) or {}
     images = available(store, identity)
@@ -27,7 +46,7 @@ def remembered(store, identity, offer):
     for n, item in enumerate(offer.get('items') or [], 1):
         entry = saved.get('position-' + str(n))
         if (isinstance(entry, dict) and entry.get('product_identity') == product_identity(item)
-                and entry.get('asset_id') in images):
+                and (entry.get('asset_id') in images or entry.get('asset_id') == NO_PHOTO)):
             result['position-' + str(n)] = entry['asset_id']
     return result
 
@@ -102,15 +121,47 @@ def add_recorder_example(snapshot, descriptors, payload, path, excluded_lines=()
             target.update(product_photo_id=photo_id, product_image_note='Beispielabbildung')
 
 
+def illustration(title):
+    title = ' '.join(title.casefold().split())
+    if re.fullmatch(r'(?:halterung/)?(?:abzweigdose|anschlussdose|anschlussbox)(?: für kamera(?: rund)?)?', title):
+        return 'anschlussdose'
+    return None
+
+
 def apply(store, identity, offer, snapshot, choices, is_service):
     images = available(store, identity)
     descriptors, payload, binding = [], {}, {}
     lines = {line['id']: line for line in snapshot['lines']}
     allowed = {'position-' + str(n): item for n, item in enumerate(offer.get('items') or [], 1)
                if device_item(item) and not is_service(item.get('title') or '')}
+    examples = {}
+    for n, item in enumerate(offer.get('items') or [], 1):
+        line_id = 'position-' + str(n)
+        if choices.get(line_id) == '@illustration':
+            kind = illustration(item.get('title') or '')
+            if not kind:
+                raise ValueError('Für diese Position ist keine Beispielabbildung verfügbar.')
+            examples[line_id] = kind
+    choices = {key: value for key, value in choices.items() if key not in examples}
     if not set(choices) <= set(allowed):
         raise ValueError('Produktbilder dürfen nur vorhandenen Gerätepositionen zugeordnet werden.')
+    defaults = article_defaults(images, offer)
+    suppressed = set()
     for line_id, asset_id in choices.items():
+        item = allowed[line_id]
+        automatic = asset_id.startswith('@article:')
+        if automatic:
+            asset_id = asset_id.removeprefix('@article:')
+            if defaults.get(line_id) != asset_id:
+                raise ValueError('Artikelfreigabe geändert. Bitte die Vorschau neu öffnen.')
+        if asset_id == NO_PHOTO:
+            suppressed.add(line_id)
+            line = lines[line_id]
+            target = next(o for o in line['options'] if o['id'] == line['selected_option']) if line['editable'] else line
+            for field in ('product_photo_id', 'product_image_id', 'product_image_note'):
+                target.pop(field, None)
+            binding[line_id] = dict(product_identity=product_identity(item), asset_id=NO_PHOTO)
+            continue
         if not asset_id:
             continue
         if asset_id not in images:
@@ -127,10 +178,24 @@ def apply(store, identity, offer, snapshot, choices, is_service):
         target.pop('product_image_id', None)
         target.pop('product_image_note', None)
         target['product_photo_id'] = photo_id
-        binding[line_id] = dict(product_identity=product_identity(item), asset_id=asset_id)
+        if not automatic:
+            binding[line_id] = dict(product_identity=product_identity(item), asset_id=asset_id)
     excluded = {'position-' + str(n) for n, item in enumerate(offer.get('items') or [], 1)
                 if not device_item(item) or is_service(item.get('title') or '')}
-    add_recorder_example(snapshot, descriptors, payload, recorder_file(store), excluded)
+    add_recorder_example(snapshot, descriptors, payload, recorder_file(store), excluded | suppressed)
+    illustration_ids = {}
+    for line_id, kind in examples.items():
+        line = lines[line_id]
+        target = next(o for o in line['options'] if o['id'] == line['selected_option']) if line['editable'] else line
+        if kind not in illustration_ids:
+            if len(descriptors) >= 30:
+                raise ValueError('Höchstens 30 Produktbilder freigeben.')
+            key = 'product-' + str(len(descriptors) + 1)
+            payload[key] = normalized_png(Path(__file__).parent / 'assets' / 'illustrations' / (kind + '.png'))
+            descriptors.append(dict(id=key, caption='Beispielabbildung'))
+            illustration_ids[kind] = key
+        target.pop('product_image_id', None)
+        target.update(product_photo_id=illustration_ids[kind], product_image_note='Beispielabbildung')
     if descriptors:
         snapshot['product_images'] = descriptors
     return payload, binding

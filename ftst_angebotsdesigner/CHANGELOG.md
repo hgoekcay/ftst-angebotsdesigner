@@ -1,3 +1,9 @@
+## 0.27.19
+
+- Administrativ freigegebene Artikelbilder für neue Angebotsrevisionen wiederverwenden.
+- Eine neutrale Beispielabbildung für Anschlussdosen gezielt auswählen.
+- Positionsbilder einer passenden freigegebenen Revision auch im A4-PDF anzeigen.
+
 # 0.27.18
 
 - Optionale HTTPS-Kundendomain für neu erstellte Angebotslinks.

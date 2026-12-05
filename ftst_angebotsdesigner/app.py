@@ -1,3 +1,4 @@
+import portal_product_photos
 import io, os, html, logging, re
 from flask import Flask, request, send_file, abort, session, redirect
 from reportlab.lib.pagesizes import A4
@@ -33,7 +34,7 @@ from price_notes import item_notes, offer_notes, unit_price_heading
 from reportlab.platypus import Image
 from storage import OfferStore, StorageError, data_directory
 
-APP_VERSION = "0.27.18"
+APP_VERSION = "0.27.19"
 app = Flask(__name__)
 app.config['CHAT_ASSET_VERSION'] = APP_VERSION
 app.secret_key = os.getenv("FLASK_SECRET", "ftst-dev")
@@ -179,6 +180,11 @@ def normalize(o):
     for n,x in enumerate(one_list(o.get("items")),1):
         if isinstance(x,dict):
             items.append({"position":x.get("position") or n,"title":x.get("title") or "Leistung","description":x.get("description") or "","quantity":x.get("quantity") or 0,"unit":x.get("unit") or "","unit_price":x.get("unit_price") or 0,"total_net":x.get("total_net") or 0,"optional":x.get("optional", 0),"reduction":x.get("reduction", "")})
+    # Keep article identity outside the historical offer fingerprint.
+    o['_photo_article_ids'] = [
+        str(x.get('article_id') or '') if portal_product_photos.device_item(x)
+        and not any(x.get(k) for k in ('variant', 'variant_id', 'color', 'colour')) else ''
+        for x in one_list(o.get('items')) if isinstance(x, dict)]
     o["items"]=items
     o["tax_amount"]=sum(float(t.get("amount") or t.get("tax_amount") or 0) for t in one_list(o.get("taxes")) if isinstance(t,dict))
     return o
@@ -336,7 +342,8 @@ def offer_pdf(oid):
     try:
         o = get_offer(oid)
         name = 'Angebotsentwurf' if o.get('is_draft') else 'Leistungsvorschlag'
-        return send_file(make_pdf(o),mimetype="application/pdf",as_attachment=False,download_name=f"FTST-{name}-{oid}.pdf")
+        photos = website_portal.published_position_photos(offer_store(), materials.account(), o)
+        return send_file(make_pdf(o, position_photos=photos) if photos else make_pdf(o),mimetype="application/pdf",as_attachment=False,download_name=f"FTST-{name}-{oid}.pdf")
     except StorageError:
         raise
     except Exception as e:

@@ -254,6 +254,9 @@ def register(app, base, ingress, escape, get_store, types, get_offer=None):
         if original is None or not image or image.get('bundled'):
             abort(404)
         csrf = session.setdefault('material_edit_csrf', secrets.token_urlsafe(32))
+        admin = (os.getenv('FTST_REQUIRE_INGRESS') == '1' and request.remote_addr == '172.30.32.2'
+                 and 'system-admin' in request.headers.get('X-Remote-User-Groups', '').replace(',', ' ').split())
+        approval = original.get('article_approval') or {}
         values = {k: original.get(k, '') for k in ('title', 'category', 'description')}
         error = ''
         if request.method == 'POST':
@@ -265,11 +268,30 @@ def register(app, base, ingress, escape, get_store, types, get_offer=None):
                 error = 'Bitte einen Titel bis 200 Zeichen und eine Beschreibung bis 2000 Zeichen eingeben.'
             elif values['category'] not in types:
                 error = 'Bitte eine gültige Kategorie auswählen.'
+            change = request.form.get('article_action', '')
+            if change:
+                if not admin:
+                    abort(403)
+                if change not in ('approve', 'remove'):
+                    abort(400)
+                if change == 'approve':
+                    approval = {k: request.form.get('article_' + k, '') for k in ('title', 'description')}
+                    approval['article_id'] = request.form.get('article_id', '')
+                    if (not re.fullmatch(r'[1-9][0-9]{0,19}', approval['article_id'])
+                            or not approval['title'].strip() or values['category'] == 'Logo'):
+                        error = 'Bitte exakte Artikel-ID und Variantenbezeichnung prüfen.'
             if not error:
                 def update(current, db):
                     if current is None:
                         abort(404)
-                    return dict(current, **values)
+                    if current.get('article_approval') and values['category'] == 'Logo' and not admin:
+                        abort(403)
+                    updated = dict(current, **values)
+                    if change == 'approve':
+                        updated['article_approval'] = approval
+                    elif change == 'remove' or values['category'] == 'Logo':
+                        updated.pop('article_approval', None)
+                    return updated
                 store.transact_record(identity, 'image', key, update)
                 return redirect(ingress('materials') + '?saved=1')
         options = ''.join('<option value="' + escape(kind) + '"' +
@@ -284,7 +306,17 @@ def register(app, base, ingress, escape, get_store, types, get_offer=None):
         body += field('title', 'Bildtitel', values['title']).replace('maxlength="500"', 'maxlength="200"')
         body += '<label for="category">Kategorie</label><select id="category" name="category">' + options + '</select>'
         body += field('description', 'Beschreibung dieses Bildes', values['description'], multiline=True).replace('<textarea ', '<textarea maxlength="2000" ')
-        body += '<button class="btn">Bildangaben speichern</button></form></section>'
+        body += '<button class="btn">Bildangaben speichern</button>'
+        if admin:
+            body += '<fieldset><legend>Artikelbild für neue Angebotsrevisionen</legend>'
+            body += field('article_id', 'Globale Billomat-Artikel-ID', approval.get('article_id', ''))
+            body += field('article_title', 'Exakter Positionsname einschließlich Variante und Farbe', approval.get('title', ''))
+            body += field('article_description', 'Exakte Positionsbeschreibung', approval.get('description', ''), True)
+            body += '<button name="article_action" value="approve">Bild für diese Variante in Kundenportal und PDF freigeben</button>'
+            if original.get('article_approval'):
+                body += '<button name="article_action" value="remove">Artikelfreigabe entfernen</button>'
+            body += '</fieldset>'
+        body += '</form></section>'
         return base('Bildangaben bearbeiten', body), (400 if error else 200)
 
     @app.get('/materials/<key>')
