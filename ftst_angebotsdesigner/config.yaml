@@ -1,5 +1,5 @@
 name: "FTST AngebotsDesigner"
-version: "0.27.17"
+version: "0.27.18"
 slug: "ftst_angebotsdesigner"
 description: "Professioneller AngebotsDesigner für FT Sicherheitstechnik mit Billomat-Anbindung und PDF-Erstellung."
 arch:
@@ -18,6 +18,7 @@ webui: "http://[HOST]:[PORT:8099]/"
 options:
   website_portal_enabled: false
   website_portal_url: ""
+  website_portal_customer_url: ""
   website_portal_secret: ""
   website_portal_site_token: ""
   strato_smtp_enabled: false
@@ -40,6 +41,7 @@ options:
 schema:
   website_portal_enabled: bool
   website_portal_url: str?
+  website_portal_customer_url: str?
   website_portal_secret: password?
   website_portal_site_token: password?
   strato_smtp_enabled: bool

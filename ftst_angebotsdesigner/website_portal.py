@@ -53,6 +53,36 @@ def client():
                         site_service_token=os.getenv('WEBSITE_PORTAL_SITE_TOKEN') or None)
 
 
+def customer_link_origin(backend_url, alias=''):
+    """Use only administrator-configured HTTPS DNS origins for link presentation."""
+    if not alias:
+        return ''
+    label = r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
+    dns_origin = rf'https://(?:{label}\.)+[a-z]{{2,63}}/?'
+    for origin in (backend_url, alias):
+        if not re.fullmatch(dns_origin, origin, re.ASCII) or len(origin.removeprefix('https://').rstrip('/')) > 253:
+            raise ValueError('Für den Kundenlink werden vollständige HTTPS-Domains benötigt.')
+    return alias.rstrip('/')
+
+
+def customer_link_for_storage(link, proposal_id, backend_url, alias_origin=''):
+    """Validate the server-minted link before rendering it with the optional alias."""
+    try:
+        original = link['customer_url']
+        parsed = urlsplit(original)
+        backend = urlsplit(backend_url)
+        if (parsed.scheme != 'https' or parsed.netloc != backend.netloc
+                or parsed.path != '/angebot/' + proposal_id
+                or not re.fullmatch(r'[A-Za-z0-9_-]{43}', parsed.fragment)
+                or (alias_origin and original != 'https://' + parsed.netloc + parsed.path + '#' + parsed.fragment)):
+            raise ValueError
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise ValueError('Unerwarteter Kundenlink.') from None
+    if not alias_origin:
+        return link
+    return dict(link, customer_url=alias_origin + parsed.path + '#' + parsed.fragment)
+
+
 def fingerprint(offer, legacy=False):
     # Only frozen commercial and public presentation fields, never account secrets.
     public = {k: offer.get(k) for k in ('id', 'status', 'is_draft', 'date', 'validity_date',
@@ -420,6 +450,8 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
             previous = store.record(identity, KIND, oid) or {}
             if request.form.get('digest') != fingerprint(offer): abort(409, 'Angebot geändert. Neu prüfen.')
             try:
+                backend_url = os.getenv('WEBSITE_PORTAL_URL') or ''
+                alias_origin = customer_link_origin(backend_url, os.getenv('WEBSITE_PORTAL_CUSTOMER_URL') or '')
                 extra_ids = list(dict.fromkeys(request.form.getlist('extra_article')))
                 catalog = read_catalog() if extra_ids else {}
                 if any(aid not in catalog for aid in extra_ids):
@@ -440,13 +472,8 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                                                if target.get('product_image_note') == 'Beispielabbildung' else product_bytes[photo_id])
                 pdf = (make_pdf(offer, position_photos=position_photos) if position_photos else make_pdf(offer)).getvalue()
                 remote = client().publish(s, pdf, image_bytes, product_images=product_bytes) if product_bytes else client().publish(s, pdf, image_bytes)
-                link = client().create_link(remote['proposal_id'])
-                # Validate returned URLs against configured portal origin.
-                if (urlsplit(link['customer_url']).scheme != 'https'
-                        or urlsplit(link['customer_url']).netloc != urlsplit(os.getenv('WEBSITE_PORTAL_URL')).netloc
-                        or urlsplit(link['customer_url']).path != '/angebot/' + remote['proposal_id']
-                        or not re.fullmatch(r'[A-Za-z0-9_-]{43}', urlsplit(link['customer_url']).fragment)):
-                    raise ValueError('Unerwarteter Kundenlink.')
+                link = customer_link_for_storage(client().create_link(remote['proposal_id']),
+                                                 remote['proposal_id'], backend_url, alias_origin)
                 saved = dict(snapshot=s, source_digest=fingerprint(offer), original_offer=offer,
                              proposal_id=remote['proposal_id'], link=link, revoked=False)
                 revision = dict(saved)

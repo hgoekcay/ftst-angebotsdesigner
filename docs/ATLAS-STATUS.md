@@ -807,3 +807,7 @@ Release 0.27.6 now includes the simplified home and floating four-tab navigation
 ## AngebotsDesigner 0.27.16
 
 Die Herstellermerkliste sowie Positionsfotos für neu freigegebene Angebotsrevisionen sind implementiert. Das Rekorderfoto wird optional aus dem privaten App-Speicher geladen. 90 fokussierte Tests zu Auswahl, Bildzuordnung und Portal bestanden. Produktionsabnahme steht aus.
+
+### Designer 0.27.18 · Kundenadresse
+
+Die optionale administrative Kundenadresse gilt nur für neu erstellte persönliche Links. Die leere Einstellung erhält das bisherige Verhalten. Backend-Verbindung und gespeicherte Links bleiben erhalten. Der lokale Regressionstest deckt auch die Rückkehr zur leeren Einstellung ab. Die Installation ist separat zu prüfen.

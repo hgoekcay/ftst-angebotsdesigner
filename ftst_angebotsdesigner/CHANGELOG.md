@@ -1,3 +1,7 @@
+# 0.27.18
+
+- Optionale HTTPS-Kundendomain für neu erstellte Angebotslinks.
+
 # 0.27.17
 
 - Freigegebenes Rekorder-Beispielbild unter Bilder einmalig im privaten App-Speicher hinterlegen.
