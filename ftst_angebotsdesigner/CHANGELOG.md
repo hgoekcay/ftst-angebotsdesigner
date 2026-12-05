@@ -1,3 +1,7 @@
+# 0.27.17
+
+- Freigegebenes Rekorder-Beispielbild unter Bilder einmalig im privaten App-Speicher hinterlegen.
+
 # 0.27.16
 
 - Interne Ajax-Herstellermerkliste für Projekte.
