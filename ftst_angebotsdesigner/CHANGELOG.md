@@ -438,3 +438,7 @@ Bei Montage- und Technikerpositionen kann eine eigene Beispielabbildung für das
 - Atomarer Import, Duplikaterkennung und Schutz gleichzeitiger manueller Änderungen.
 - Bestehender direkter STRATO-Lesepilot bleibt verfügbar, ohne automatischen Anbieterwechsel.
 
+
+## 0.27.22
+
+Eigene Bibliotheksbilder können manuell mit geplanten Kamerapositionen markiert werden. Die Vorschau wird auf Wunsch als separate, nur manuell auswählbare Referenz gespeichert.

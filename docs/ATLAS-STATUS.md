@@ -811,3 +811,7 @@ Die Herstellermerkliste sowie Positionsfotos für neu freigegebene Angebotsrevis
 ### Designer 0.27.18 · Kundenadresse
 
 Die optionale administrative Kundenadresse gilt nur für neu erstellte persönliche Links. Die leere Einstellung erhält das bisherige Verhalten. Backend-Verbindung und gespeicherte Links bleiben erhalten. Der lokale Regressionstest deckt auch die Rückkehr zur leeren Einstellung ab. Die Installation ist separat zu prüfen.
+
+## Manuelle Kamerapunkte im Plan
+
+Der Editor erzeugt eine neue Referenzbildvariante ausschließlich aus manuell gesetzten Punkten. Der synthetische Test prüft Verschieben, Entfernen, Bildvorschau, Originalerhalt, explizite Referenzauswahl und PDF. Die automatische Referenzauswahl überspringt Planvarianten.

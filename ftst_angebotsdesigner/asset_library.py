@@ -38,4 +38,10 @@ def catalog(store, identity):
         path = store.directory / 'images' / (key + '.png')
         if not key.startswith('builtin-') and path.is_file():
             result[key] = dict(record, path=str(path), bundled=False)
+    # Older versions only enumerate 'image'. A code rollback must never
+    # automatically suggest another project's annotated plan.
+    for key, record in store.records(identity, 'plan_reference').items():
+        path = store.directory / 'images' / (key + '.png')
+        if key not in result and path.is_file():
+            result[key] = dict(record, path=str(path), bundled=False, plan_variant=True)
     return result

@@ -18,7 +18,7 @@ def suggest(images, category, limit=MAX_REFERENCE_IMAGES):
     ranked = []
     for key, item in images.items():
         kind = item.get('kind', '')
-        if item.get('category') == 'Logo' or kind in ('Symbolfoto', 'Hinweisgrafik'):
+        if item.get('plan_variant') or item.get('category') == 'Logo' or kind in ('Symbolfoto', 'Hinweisgrafik'):
             continue
         text = ' '.join(str(item.get(k) or '') for k in ('title', 'description')).lower()
         exact = item.get('category') == category
