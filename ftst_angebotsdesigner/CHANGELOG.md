@@ -1,3 +1,9 @@
+# 0.27.16
+
+- Interne Ajax-Herstellermerkliste für Projekte.
+- Rekorder mit optionaler, privat hinterlegter und gekennzeichneter Beispielabbildung in neuen Kundenportal-Freigaben und ihren PDFs.
+- Gespeicherte Positionsfotos im Original-PDF und in der bestätigten Auswahl.
+
 # 0.27.12
 
 - Vorgangsübersicht direkt auf der Startseite sowie Projekte im Desktop-Menü und im mobilen Mehr-Menü erreichbar.

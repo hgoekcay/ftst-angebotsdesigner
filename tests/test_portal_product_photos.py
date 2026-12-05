@@ -113,8 +113,12 @@ def test_release_ui_product_choice_requires_existing_csrf_and_employee_approval(
         def create_link(self,proposal_id):
             return {'customer_url':'https://portal.example/angebot/'+pid+'#'+'a'*43,'expires_at':'2099-01-01T00:00:00Z','link_id':'a'*64}
     monkeypatch.setattr(website_portal,'client',lambda:Transport())
+    def render(offer, *, position_photos):
+        with Image.open(BytesIO(position_photos[2])) as image:
+            assert image.size == (800, 800)
+        return BytesIO(b'%PDF-synthetic')
     website_portal.register(app,lambda title,body:body,lambda path:'/'+path,html.escape,
-                           lambda:store,lambda oid:o,lambda offer:BytesIO(b'%PDF-synthetic'))
+                           lambda:store,lambda oid:o,render)
     c=app.test_client();page=c.get('/offer/42/portal');assert page.status_code==200
     assert 'name="product_photo:position-1"' in page.text
     assert 'name="product_photo:position-2"' in page.text

@@ -1,4 +1,5 @@
 """Revision-bound customer portal. No Billomat writes or outbound message sends."""
+import base64
 import hashlib
 import hmac
 import json
@@ -197,6 +198,8 @@ def snapshot(offer, revision, editable_ids=(), extra_articles=()):
                     'supplier_sku': '', 'variant': '', 'color': '',
                     'effective_unit_net': money(effective)}] if editable else []
         visual = product_visual(item.get('title', ''), item.get('description', ''))
+        if not portal_product_photos.device_item(item):
+            visual = {}
         if editable: options[0].update(visual)
         lines.append(dict(id=line_id, title=item.get('title') or 'Leistung',
                           description=item.get('description') or '', quantity=str(int(quantity)) if editable else str(quantity),
@@ -350,6 +353,7 @@ def accepted_configuration(saved, response):
     items, net, tax = [], Decimal(0), Decimal(0)
     for n, line in enumerate(s['lines'], 1):
         title, desc, qty, unit = line['title'], line['description'], line['quantity'], line['unit_net']
+        picture_source = line
         line_net = amount(line['line_net'])
         if line['editable']:
             choice = selected.pop(line['id'], None)
@@ -359,6 +363,7 @@ def accepted_configuration(saved, response):
             if (not option or not isinstance(q, str) or not q.isascii() or not q.isdigit()
                     or not line['min_quantity'] <= int(q) <= line['max_quantity']):
                 raise ValueError('Nicht freigegebene Variante oder Menge.')
+            picture_source = option
             title, desc, qty, unit = option['title'], option['description'], q, option['effective_unit_net']
             line_net = amount(Decimal(unit) * Decimal(q))
         net += line_net
@@ -369,6 +374,11 @@ def accepted_configuration(saved, response):
                               unit=line['unit'], unit_price=unit, total_net=money(line_net),
                               optional=0 if line['editable'] else source_item.get('optional', 0),
                               reduction='' if line['editable'] else source_item.get('reduction', '')))
+            photo_id = picture_source.get('product_photo_id')
+            if photo_id in saved.get('pdf_photo_data', {}):
+                items[-1]['revision_photo_id'] = photo_id
+                if picture_source.get('product_image_note') == 'Beispielabbildung':
+                    items[-1]['revision_photo_example'] = True
     if selected: raise ValueError('Unbekannte Position.')
     totals = commercial_totals(net, s['pricing']) if s.get('pricing') else dict(net=money(net), tax=money(tax), gross=money(net + tax))
     if response.get('preview_totals') != totals or response.get('final_totals') != totals: raise ValueError('Bestätigte Summen weichen ab.')
@@ -418,10 +428,17 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                     s = snapshot(offer, int(previous.get('snapshot', {}).get('revision', 0)) + 1, request.form.getlist('editable'), [catalog[aid] for aid in extra_ids])
                 except ValueError as error:
                     return failure(str(error))
-                pdf = make_pdf(offer).getvalue()
                 s['images'], image_bytes = approved_images(offer)
                 choices = {key[len('product_photo:'):]: request.form.get(key, '') for key in request.form if key.startswith('product_photo:')}
                 product_bytes, photo_binding = portal_product_photos.apply(store, identity, offer, s, choices, lambda title: category(title) == 'service')
+                position_photos = {}
+                for row, line in enumerate(s['lines'], 1):
+                    target = next(o for o in line['options'] if o['id'] == line['selected_option']) if line['editable'] else line
+                    photo_id = target.get('product_photo_id')
+                    if photo_id in product_bytes:
+                        position_photos[row] = ((product_bytes[photo_id], 'Beispielabbildung')
+                                               if target.get('product_image_note') == 'Beispielabbildung' else product_bytes[photo_id])
+                pdf = (make_pdf(offer, position_photos=position_photos) if position_photos else make_pdf(offer)).getvalue()
                 remote = client().publish(s, pdf, image_bytes, product_images=product_bytes) if product_bytes else client().publish(s, pdf, image_bytes)
                 link = client().create_link(remote['proposal_id'])
                 # Validate returned URLs against configured portal origin.
@@ -432,7 +449,10 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                     raise ValueError('Unerwarteter Kundenlink.')
                 saved = dict(snapshot=s, source_digest=fingerprint(offer), original_offer=offer,
                              proposal_id=remote['proposal_id'], link=link, revoked=False)
-                store.put_record(identity, 'website_portal_revision', remote['proposal_id'], saved)
+                revision = dict(saved)
+                if product_bytes:
+                    revision['pdf_photo_data'] = {key: base64.b64encode(data).decode('ascii') for key, data in product_bytes.items()}
+                store.put_record(identity, 'website_portal_revision', remote['proposal_id'], revision)
                 store.put_record(identity, KIND, oid, saved)
                 store.put_record(identity, portal_product_photos.KIND, oid, photo_binding)
             except ValueError as error:
@@ -453,11 +473,15 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                 rows += '<label><input type="checkbox" name="editable" value="position-' + str(n) + '"' + checked + '> ' + title + ' · Ausgangsmenge ' + quantity + ' · Menge anpassbar</label><br>'
             else:
                 rows += '<p>' + title + ' · ' + quantity + ' · bleibt fest</p>'
-            if category(item.get('title') or '') != 'service':
+            if portal_product_photos.device_item(item) and category(item.get('title') or '') != 'service':
                 line_id = 'position-' + str(n)
                 chosen = remembered_photos.get(line_id, '')
                 automatic = product_visual(item.get('title') or '', item.get('description') or '')
                 default_label = 'Automatische Modellabbildung verwenden' if automatic else 'Kein eindeutiges Modellbild – geprüftes Produktfoto wählen'
+                if portal_product_photos.recorder_title(item.get('title')):
+                    path = portal_product_photos.recorder_file(store)
+                    default_label = ('Gemeinsames Rekorderfoto (Beispielabbildung)'
+                                     if path.is_file() and not path.is_symlink() else 'Kein Rekorderfoto hinterlegt')
                 options = '<option value="">' + clean(default_label) + '</option>'
                 options += ''.join('<option value="' + clean(key) + '"' + (' selected' if key == chosen else '') + '>' + clean(image.get('title') or 'Bibliotheksbild') + '</option>' for key, image in product_assets.items())
                 preview = '<img style="max-width:120px;max-height:120px" alt="Intern zu prüfende Produktabbildung"' + (' src="' + clean(ingress('materials/' + chosen)) + '"' if chosen else ' hidden') + '>'
@@ -529,7 +553,16 @@ def final_pdf(store, saved, accepted, make_pdf):
                      taxes=[{'amount': accepted['totals']['tax']}],
                      project_summary='Bestätigte Kundenauswahl: ' + '; '.join(str(i['quantity']) + ' × ' + i['title'] for i in accepted['items']),
                      customer_title=accepted['title'] + ' – bestätigte Kundenauswahl', is_draft=False)
-        data = make_pdf(offer).getvalue()
+        frozen = {}
+        if (accepted.get('source_document_id') == saved['snapshot']['document_id']
+                and accepted.get('source_revision') == saved['snapshot']['revision']):
+            frozen = saved.get('pdf_photo_data', {})
+        pictures = {row: base64.b64decode(frozen[item['revision_photo_id']], validate=True)
+                    for row, item in enumerate(accepted['items'], 1) if item.get('revision_photo_id') in frozen}
+        for row, item in enumerate(accepted['items'], 1):
+            if row in pictures and item.get('revision_photo_example'):
+                pictures[row] = (pictures[row], 'Beispielabbildung')
+        data = (make_pdf(offer, position_photos=pictures) if pictures else make_pdf(offer)).getvalue()
         temporary = path.parent / (uuid4().hex + '.tmp')
         try:
             with open(temporary, 'xb') as target:

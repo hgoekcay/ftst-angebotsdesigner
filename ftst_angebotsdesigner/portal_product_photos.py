@@ -2,6 +2,8 @@
 import hashlib
 import io
 import json
+import re
+from pathlib import Path
 from PIL import Image, ImageOps
 from asset_library import catalog
 
@@ -50,12 +52,62 @@ def normalized_png(path):
     raise ValueError('Das ausgewählte Produktbild lässt sich nicht ausreichend verkleinern.')
 
 
+# Accept only a recorder as the primary product. Unknown qualifiers require review.
+RECORDER_TITLE = re.compile(
+    r'(?:ajax |ftronics |ftst |dahua |hybrid[- ]|netzwerk[- ]?|video[- ]?|'
+    r'[0-9]+(?:[- ]?(?:kanal|ch|mp))?[- ]+)*'
+    r'(?:rekorder|recorder|aufzeichnungsgerät|nvr|dvr|xvr)'
+    r'(?:[- /]+(?:[0-9]+(?:mp)?|kanal|kanäle|ch|poe|nvr|xvi|bis|mit ki|pro|ki))*',
+    re.IGNORECASE)
+AJAX_RECORDER = re.compile(
+    r'(?:ajax |ajax superior |superior )?NVR(?: (?:DC|HAC|HDC|H2DAC|H2D(?:AI)?(?:8|16)PAC))?'
+    r' \((?:8|16|32)-ch\)(?: (?:schwarz|weiß|black|white))?', re.IGNORECASE)
+RECORDER_MODELS = {'FN-8', 'FN-16', 'FN-32', 'FN-64 PRO', 'FN-64-PRO', 'FR-8X'}
+
+
+def recorder_title(title):
+    title = ' '.join(str(title or '').split())
+    return title.upper() in RECORDER_MODELS or bool(RECORDER_TITLE.fullmatch(title) or AJAX_RECORDER.fullmatch(title))
+
+
+def device_item(item):
+    # Some older Billomat item rows do not include their article type.
+    return all(str(item.get(key) or '').strip().upper() in ('', 'PRODUCT')
+               for key in ('type', 'article_type', 'item_type'))
+
+
+def recorder_file(store):
+    return Path(store.directory) / 'rekorder-beispiel.png'
+
+
+def add_recorder_example(snapshot, descriptors, payload, path, excluded_lines=()):
+    photo_id = None
+    for line in snapshot['lines']:
+        if line.get('id') in excluded_lines or line.get('visual_category') == 'service':
+            continue
+        for target in line['options'] if line['editable'] else [line]:
+            if not recorder_title(target['title']) or target.get('product_photo_id'):
+                continue
+            target.pop('product_image_id', None)
+            target.pop('product_image_note', None)
+            if not path.is_file() or path.is_symlink():
+                continue
+            if photo_id is None:
+                if len(descriptors) >= 30:
+                    raise ValueError('Für das Rekorder-Beispielbild ist ein Bildplatz erforderlich. '
+                                     'Bitte höchstens 29 weitere Produktbilder auswählen.')
+                photo_id = 'product-' + str(len(descriptors) + 1)
+                descriptors.append(dict(id=photo_id, caption='Beispielabbildung'))
+                payload[photo_id] = normalized_png(path)
+            target.update(product_photo_id=photo_id, product_image_note='Beispielabbildung')
+
+
 def apply(store, identity, offer, snapshot, choices, is_service):
     images = available(store, identity)
     descriptors, payload, binding = [], {}, {}
     lines = {line['id']: line for line in snapshot['lines']}
     allowed = {'position-' + str(n): item for n, item in enumerate(offer.get('items') or [], 1)
-               if not is_service(item.get('title') or '')}
+               if device_item(item) and not is_service(item.get('title') or '')}
     if not set(choices) <= set(allowed):
         raise ValueError('Produktbilder dürfen nur vorhandenen Gerätepositionen zugeordnet werden.')
     for line_id, asset_id in choices.items():
@@ -76,6 +128,9 @@ def apply(store, identity, offer, snapshot, choices, is_service):
         target.pop('product_image_note', None)
         target['product_photo_id'] = photo_id
         binding[line_id] = dict(product_identity=product_identity(item), asset_id=asset_id)
+    excluded = {'position-' + str(n) for n, item in enumerate(offer.get('items') or [], 1)
+                if not device_item(item) or is_service(item.get('title') or '')}
+    add_recorder_example(snapshot, descriptors, payload, recorder_file(store), excluded)
     if descriptors:
         snapshot['product_images'] = descriptors
     return payload, binding
