@@ -75,3 +75,18 @@ def test_missing_private_photo_removes_catalog_image(tmp_path):
     add_recorder_example(dict(lines=entries), [], payload, tmp_path/'missing.png')
     assert entries == [dict(title='FN-16', editable=False)]
     assert payload == {}
+
+
+def test_packaged_example_respects_opt_out_and_private_image(tmp_path):
+    from portal_product_photos import apply, recorder_display_file, recorder_file
+    from storage import OfferStore
+    store = OfferStore(str(tmp_path))
+    offer = dict(items=[dict(title='NVR'), dict(title='Rekorder'), dict(title='NVR-Netzteil')])
+    snap = dict(lines=[dict(id='position-'+str(n), editable=False, title=item['title'])
+                       for n, item in enumerate(offer['items'], 1)])
+    payload, _ = apply(store, 'qa', offer, snap, {'position-2': '@none'}, lambda title: False)
+    assert snap['lines'][0]['product_image_note'] == 'Beispielabbildung'
+    assert payload and all('product_photo_id' not in line for line in snap['lines'][1:])
+    assert recorder_display_file(store).name == 'rekorder.png'
+    recorder_file(store).touch()
+    assert recorder_display_file(store) == recorder_file(store)

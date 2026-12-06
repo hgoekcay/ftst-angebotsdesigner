@@ -819,3 +819,7 @@ Der Editor erzeugt eine neue Referenzbildvariante ausschließlich aus manuell ge
 ## Designer 0.27.23 · Bildzuordnung
 
 Der Releasekandidat prüft Variantenmerkmale vor der Bildauswahl für neue Revisionen. Vier synthetische Portal-v13-Durchläufe prüften Kundensicht, manuelle Bildauswahl, Original-PDF und Linkfrist. Installation separat prüfen.
+
+## Designer 0.27.24 · Rekorderabbildung
+
+Eigenständige schematische Zeichnung für neue Rekorderpositionen. Der vorhandene Fotoimport bleibt separat. Das Portal verwendet das Bild der freigegebenen Revision.

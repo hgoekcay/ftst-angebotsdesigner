@@ -568,8 +568,8 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                 automatic = product_visual(item.get('title') or '', item.get('description') or '')
                 default_label = 'Automatische Modellabbildung verwenden' if automatic else 'Kein eindeutiges Modellbild – geprüftes Produktfoto wählen'
                 if portal_product_photos.recorder_title(item.get('title')):
-                    path = portal_product_photos.recorder_file(store)
-                    default_label = ('Gemeinsames Rekorderfoto (Beispielabbildung)'
+                    path = portal_product_photos.recorder_display_file(store)
+                    default_label = ('Gemeinsame Rekorderabbildung (Beispielabbildung)'
                                      if path.is_file() and not path.is_symlink() else 'Kein Rekorderfoto hinterlegt')
                 options = '<option value="">' + clean(default_label) + '</option>'
                 fallback = article_photos.get(line_id)
