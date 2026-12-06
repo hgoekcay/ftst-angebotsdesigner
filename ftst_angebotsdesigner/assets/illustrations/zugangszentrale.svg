@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Zutrittscontroller für vier Türen – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 25) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="18" y="17" width="110" height="67" rx="3" fill="#e6eff0"/><circle cx="24" cy="23" r="2" fill="white"/><circle cx="24" cy="77" r="2" fill="white"/><circle cx="122" cy="23" r="2" fill="white"/><circle cx="122" cy="77" r="2" fill="white"/><rect x="36" y="34" width="73" height="34" rx="3" fill="#e6eff0"/><text x="72" y="56" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#364449" stroke="none">4 Türen</text><path d="M42 29v5m10-5v5m10-5v5m10-5v5" fill="none" stroke-width="3"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

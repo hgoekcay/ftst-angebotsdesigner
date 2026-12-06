@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Ein Funk-Kombimelder für Bewegung und Glasbruch – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 25) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="30" y="16" width="84" height="69" rx="9" fill="#e6eff0"/><g transform="translate(52 50)"><rect x="-15" y="-11" width="30" height="22" rx="6" fill="#e6eff0"/><path d="M-10-3h20m-20 6h20" fill="none" stroke-width="2"/></g><rect x="76" y="31" width="26" height="38" rx="1" fill="white"/><path d="M97 33l-9 12 3 7-9 13m7-20-8-2m10 9 6 2" fill="none" stroke-width="2"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

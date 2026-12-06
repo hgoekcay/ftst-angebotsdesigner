@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Außen-Richtfunkstation mit integrierter Antenne – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 25) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="54" y="9" width="28" height="75" rx="8" fill="#e6eff0"/><path d="M64 85v5l-12 0m1-33h-7v22m-7-46q-9 11 0 23m64-25q11 13 0 26m11-34q16 20 0 41" fill="none" stroke-width="3"/><text x="77" y="100" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="10" fill="#364449" stroke="none">5 GHz</text></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Montagehilfe, unterstützende Tätigkeit – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 25) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="36" cy="26" r="9" fill="#cedfe1"/><circle cx="106" cy="26" r="9" fill="#cedfe1"/><path d="M17 82V59q0-13 13-16h10l18 17 15-2m-48 24V65m102 17V59q0-13-13-16h-10L87 60l-12-1m44 23V65" fill="none" stroke-width="3"/><rect x="63" y="39" width="22" height="16" rx="2" fill="#e6eff0"/><path d="M65 55l-5 5m23-5 4 5" fill="none" stroke-width="3"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>
