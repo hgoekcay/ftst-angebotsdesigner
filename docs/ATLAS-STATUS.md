@@ -1,5 +1,10 @@
 # ATLAS and FTST project state
 
+## Privater Kandidat 0.27.32
+
+Elf zusätzliche Funktionsabbildungen für eng belegte Einzelkomponenten, Montagehilfe und Kamerawartung. Beide Leistungen besitzen eigene Piktogramme. Ältere Revisionen bleiben eingefroren.
+
+
 ## Angebotsdesigner 0.27.31
 
 Eigene, gekennzeichnete Abbildungen für weitere eindeutig bestimmte Hardware- und Zubehörpositionen. Reine Modellcodes und mehrdeutige Kurzbezeichnungen erfordern einen passenden Beschreibungsnachweis. Die Auswahl wird weiterhin erst mit einer neuen Freigabe gespeichert.

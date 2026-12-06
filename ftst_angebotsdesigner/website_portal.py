@@ -573,7 +573,13 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
             chosen = remembered_photos.get(line_id, '')
             suggested = portal_product_photos.suggested_example(item, n, offer)
             preselect = bool(suggested and portal_product_photos.suggested_selection(item, saved, chosen))
-            if portal_product_photos.illustration(item.get('title') or '') == 'techniker':
+            service_label = portal_product_photos.specialized_illustrations.SERVICE_LABELS.get(suggested)
+            if service_label and chosen in ('', '@none', '@illustration') and line_id not in article_photos:
+                selected = ' selected' if preselect else ''
+                rows += ('<label>Bild für ' + title + ' <select name="product_photo:' + line_id + '">'
+                         '<option value="@none">Ohne Bild</option><option value="@illustration"' + selected +
+                         '>' + clean(service_label) + ' · Beispielabbildung</option></select></label>')
+            elif portal_product_photos.illustration(item.get('title') or '') == 'techniker':
                 none = '@none' if suggested else ''
                 fallback = article_photos.get(line_id) if portal_product_photos.mount_article_photo(item) else None
                 selected = ' selected' if preselect else ''

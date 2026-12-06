@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Wartungsprüfung Kamerasystem – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 25) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="29" y="18" width="75" height="72" rx="3" fill="#e6eff0"/><rect x="49" y="13" width="35" height="11" rx="3" fill="#e6eff0"/><circle cx="64" cy="46" r="12" fill="#cedfe1"/><circle cx="64" cy="46" r="6" fill="#cedfe1"/><path d="M43 73l5 5 10-13m6 9h17" fill="none" stroke-width="3"/><circle cx="105" cy="66" r="14" fill="white"/><path d="M99 66l5 5 9-11" fill="none" stroke-width="3"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

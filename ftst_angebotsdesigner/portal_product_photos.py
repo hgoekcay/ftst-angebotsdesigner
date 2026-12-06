@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 from asset_library import catalog
 import catalog_illustrations
+import specialized_illustrations
 
 KIND = 'website_portal_product_photos'
 TARGET_BYTES = 128 * 1024
@@ -165,7 +166,7 @@ SMOKE_CONFLICT = re.compile(
 
 
 EXAMPLE_LABELS = {
-    **catalog_illustrations.LABELS, 'anschlussdose': 'Kamera-Anschlussdose',
+    **specialized_illustrations.LABELS, **catalog_illustrations.LABELS, 'anschlussdose': 'Kamera-Anschlussdose',
     'vorhangmelder': 'Vorhang-Bewegungsmelder', 'aussenmelder-foto': 'Außenmelder mit Kamera',
     'bewegungsmelder': 'Bewegungsmelder', 'oeffnungsmelder': 'Öffnungsmelder',
     'aussenbedienteil': 'Außenbedienteil', 'einzelkamera': 'Überwachungskamera',
@@ -204,6 +205,10 @@ MOUNT_TITLE = re.compile(r'(?:montage|montageleistung)(?: (?:der |von )?(?:video
 def suggested_example(item, position, offer):
     title = ' '.join(str(item.get('title') or '').casefold().split())
     description = str(item.get('description') or '').casefold()
+    activity = specialized_illustrations.service(title, description)
+    if activity and (activity == 'wartung-kameras' or (not single_device_conflict(title, description)
+            and 'pausch' not in str(item.get('unit') or '').casefold())):
+        return activity
     if single_device_conflict(title, description) or 'pausch' in str(item.get('unit') or '').casefold():
         return None
     if MOUNT_TITLE.fullmatch(title) or (title == 'dienstleistung techniker' and 'montage von sicherheitstechnik' in description):
@@ -219,7 +224,7 @@ def suggested_example(item, position, offer):
         return AJAX_EXAMPLES[plain]
     if SINGLE_CAMERA.fullmatch(title):
         return 'einzelkamera'
-    return catalog_illustrations.classify(title, description)
+    return catalog_illustrations.classify(title, description) or specialized_illustrations.hardware(title, description)
 
 
 def mount_article_photo(item):
@@ -271,7 +276,14 @@ def apply(store, identity, offer, snapshot, choices, is_service):
             if mount_photo:
                 raise ValueError('Das freigegebene Montagebild hat Vorrang.')
             suggested = suggested_example(item, n, offer)
-            kind = illustration(item.get('title') or '')
+            if suggested in specialized_illustrations.SERVICE_LABELS:
+                if previous_choices is None:
+                    previous_choices = remembered(store, identity, offer)
+                if line_id in defaults or previous_choices.get(line_id) not in (None, '@none', '@illustration'):
+                    raise ValueError('Die bestehende Bildentscheidung hat Vorrang.')
+                kind = suggested
+            else:
+                kind = illustration(item.get('title') or '')
             if suggested == 'anschlussdose':
                 kind = None
             if not kind and line_id in allowed and line_id not in defaults:
@@ -288,7 +300,7 @@ def apply(store, identity, offer, snapshot, choices, is_service):
             examples[line_id] = kind
             if suggested:
                 binding[line_id] = dict(product_identity=product_identity(item), asset_id='@illustration')
-        elif choices.get(line_id) == NO_PHOTO and suggested_example(item, n, offer) == 'techniker':
+        elif choices.get(line_id) == NO_PHOTO and suggested_example(item, n, offer) in ('techniker', *specialized_illustrations.SERVICE_LABELS):
             allowed[line_id] = item
     choices = {key: value for key, value in choices.items() if key not in examples}
     if not set(choices) <= set(allowed):

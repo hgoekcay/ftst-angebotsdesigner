@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Außenbewegungsmelder für Beleuchtung mit Dämmerungssensor – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 25) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="39" y="29" width="44" height="54" rx="7" fill="#e6eff0"/><g transform="translate(61 59)"><rect x="-15" y="-11" width="30" height="22" rx="6" fill="#e6eff0"/><path d="M-10-3h20m-20 6h20" fill="none" stroke-width="2"/></g><circle cx="74" cy="38" r="2" fill="#cedfe1"/><path d="M94 51q0-10 9-11t11 9q1 5-3 9l-3 6h-8l-4-6q-2-3-2-7m6 18h8m-4-39v-5m16 10 5-4m-38 4-5-4" fill="none" stroke-width="3"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>
