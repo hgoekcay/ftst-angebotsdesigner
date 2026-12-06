@@ -19,6 +19,7 @@ from flask import abort, redirect, request, send_file
 from materials import account
 from billomat_client import BillomatClient
 from offer_mail import csrf, form_identity
+from offer_delivery import instant
 from website_portal_client import PortalClient, PortalError
 from ftst_product_images import product_image as ftst_product_image
 import portal_product_photos
@@ -96,6 +97,9 @@ def fingerprint(offer, legacy=False):
 
 def attach(store, identity, offer):
     result = dict(offer)
+    for field in ('customer_portal_url', 'customer_portal_expires_at',
+                  'customer_portal_request_started_at', 'customer_portal_request_finished_at', 'customer_portal_mail_notice'):
+        result.pop(field, None)
     if not configured(): return result
     saved = store.record(identity, KIND, str(offer['id']))
     matches = bool(saved and saved['source_digest'] == fingerprint(offer))
@@ -106,12 +110,15 @@ def attach(store, identity, offer):
         except ValueError:
             matches = False
     if saved and not saved.get('revoked') and matches:
-        try:
-            valid = datetime.fromisoformat(saved['link']['expires_at'].replace('Z', '+00:00')) > datetime.now(timezone.utc)
-        except (ValueError, KeyError):
-            valid = False
-        if valid:
-            result['customer_portal_url'] = saved['link']['customer_url']
+        link = saved.get('link') if isinstance(saved.get('link'), dict) else {}
+        expires = instant(link.get('expires_at'))
+        if expires is None:
+            result['customer_portal_mail_notice'] = 'Für den gespeicherten Kundenlink fehlt ein prüfbarer Ablaufzeitpunkt. Die E-Mail-Vorlage enthält nur den PDF-Verweis.'
+        elif expires > datetime.now(timezone.utc) and link.get('customer_url'):
+            result['customer_portal_url'] = link['customer_url']
+            result['customer_portal_expires_at'] = link['expires_at']
+            result['customer_portal_request_started_at'] = saved.get('link_request_started_at')
+            result['customer_portal_request_finished_at'] = saved.get('link_request_finished_at')
     return result
 
 
@@ -524,10 +531,12 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                                                if target.get('product_image_note') == 'Beispielabbildung' else product_bytes[photo_id])
                 pdf = (make_pdf(offer, position_photos=position_photos) if position_photos else make_pdf(offer)).getvalue()
                 remote = client().publish(s, pdf, image_bytes, product_images=product_bytes) if product_bytes else client().publish(s, pdf, image_bytes)
+                link_started = datetime.now(timezone.utc).isoformat()
                 link = customer_link_for_storage(client().create_link(remote['proposal_id']),
                                                  remote['proposal_id'], backend_url, alias_origin)
                 saved = dict(illustrated_revision=True, snapshot=s, object_choice=manual_object, source_digest=fingerprint(offer), original_offer=offer,
-                             proposal_id=remote['proposal_id'], link=link, revoked=False)
+                             proposal_id=remote['proposal_id'], link=link, revoked=False,
+                             link_request_started_at=link_started, link_request_finished_at=datetime.now(timezone.utc).isoformat())
                 revision = dict(saved)
                 if product_bytes:
                     revision['pdf_photo_data'] = {key: base64.b64encode(data).decode('ascii') for key, data in product_bytes.items()}

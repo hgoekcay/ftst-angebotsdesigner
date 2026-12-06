@@ -1,3 +1,7 @@
+## 0.27.27
+
+- Angebots-E-Mails zeigen am persönlichen Link den gespeicherten Ablaufzeitpunkt in deutscher Ortszeit. Die Frist beginnt beim Erstellen der E-Mail nicht erneut.
+
 ## 0.27.26
 
 - Bei eindeutig bezeichneten Rauchmeldern und elektronischen Schließzylindern kann vor einer neuen Kundenfreigabe eine neutrale Beispielabbildung gewählt werden.

@@ -22,7 +22,7 @@ from PIL import Image, ImageOps
 
 from asset_library import catalog
 from materials import account
-from offer_delivery import messages
+from offer_delivery import messages, email_with_link, check_frozen_link, StaleOfferLink
 from storage import RecordConflict
 import offer_smtp
 import offer_sent
@@ -164,9 +164,8 @@ def build_message(offer, recipient, subject, text, pdf, refs):
 
 def freeze(store, identity, oid, values, offer, pdf):
     recipient, subject, text = validate(values)
-    if offer.get('customer_portal_url') and offer['customer_portal_url'] not in text:
-        text += '\n\nIhr persönliches Angebot ansehen, anpassen und bestätigen:\n' + offer['customer_portal_url']
-        recipient, subject, text = validate(dict(recipient=recipient, subject=subject, text=text))
+    text = email_with_link(text, offer)
+    recipient, subject, text = validate(dict(recipient=recipient, subject=subject, text=text))
     raw, message_id = build_message(offer, recipient, subject, text, pdf, references(store, identity))
     digest = hashlib.sha256(raw).hexdigest()
     key = uuid4().hex
@@ -289,11 +288,18 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
         values = request.form if request.method == 'POST' else dict(
             recipient=customer.get('email') or customer.get('email_address') or '', subject=subject, text=text)
         error = ''
-        if request.method == 'POST' and request.form.get('action') != 'edit':
+        if request.method == 'POST' and request.form.get('action') == 'edit':
+            try:
+                values = dict(values, text=email_with_link(values.get('text', ''), offer))
+            except StaleOfferLink as exc:
+                error = str(exc)
+        elif request.method == 'POST':
             try:
                 validate(values)
                 record = freeze(get_store(), account(), oid, values, offer, make_pdf(offer).getvalue())
                 return redirect(ingress('email-delivery/' + record['id']), code=303)
+            except StaleOfferLink as exc:
+                error = str(exc)
             except (ValueError, OSError):
                 error = 'Bitte gültige Empfängeradresse, Betreff und Text prüfen. Die PDF und Bilder müssen verfügbar sein (PDF maximal 15 MB).'
         history = sorted((v for v in get_store().records(account(), KIND).values() if v.get('offer_id') == oid),
@@ -302,6 +308,8 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                        ' · ' + clean(x['recipient']) + '</a><br>' + clean(STATUS.get(x['status'], x['status'])) +
                        ('<br>Übergabe bestätigt: ' + clean(display_time(x.get('finished_at'))) if x['status'] == 'accepted' else '') + '</li>' for x in history)
         body = '<div class="card"><h1>Leistungsvorschlag per E-Mail</h1><p>Absender: FT Sicherheitstechnik · info@ftst.eu</p>'
+        if offer.get('customer_portal_mail_notice'):
+            body += '<p role="status">' + clean(offer['customer_portal_mail_notice']) + '</p>'
         if not offer_smtp.configured():
             body += '<p>Direktversand noch nicht eingerichtet. Vorschau und EML-Datei können Sie bereits vorbereiten.</p>'
         body += ('<p role="alert">' + clean(error) + '</p><form method="post">' + hidden() +
@@ -329,8 +337,9 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
             if request.form.get('confirm') != 'yes':
                 abort(400, 'Bitte Empfänger, Nachricht und PDF prüfen und bestätigen.')
             # Fresh status blocks withdrawn/draft offers, while the attachment remains the reviewed snapshot.
-            load_offer(record['offer_id'])
+            fresh = load_offer(record['offer_id'])
             try:
+                check_frozen_link(record['text'], fresh)
                 submit(get_store(), account(), key)
             except (ValueError, RecordConflict) as exc:
                 error = str(exc)
