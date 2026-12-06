@@ -1,5 +1,10 @@
 # ATLAS and FTST project state
 
+## Kandidat 0.27.33
+
+Für das JK-110 Kit ist eine eigene gekennzeichnete Abbildung auswählbar, wenn Titel und geprüfte Stückliste einschließlich aller Mengen passen. Zusätzliche, fehlende oder ersetzte Bestandteile schließen den Vorschlag aus. Eine mögliche Nachrüstung zählt nicht zum Lieferumfang.
+
+
 ## Privater Kandidat 0.27.32
 
 Elf zusätzliche Funktionsabbildungen für eng belegte Einzelkomponenten, Montagehilfe und Kamerawartung. Beide Leistungen besitzen eigene Piktogramme. Ältere Revisionen bleiben eingefroren.
