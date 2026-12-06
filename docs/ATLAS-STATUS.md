@@ -846,3 +846,15 @@ Datenmigration und kein nachträgliches Bebildern alter Dokumente.
 Vorbereitet auf der Releasebasis 0.27.25. Lokale Tests decken freie Positionen,
 gespeicherte Bildentscheidungen, Typangaben, unveränderte Fingerprints und den
 Ausschluss mehrdeutiger Beschreibungen ab. Die Installation wird gesondert geprüft.
+
+## AngebotsDesigner 0.27.27 – Linkfrist im Angebotsmail-Entwurf
+
+Vorlagen und geprüfte EML-Dateien nennen unmittelbar am persönlichen Kundenlink
+das vom Portal zurückgegebene Ablaufdatum in deutscher Ortszeit. Eigene neue
+Linkfreigaben speichern zusätzlich die Zeitspanne des Erstellungsaufrufs. Ohne
+diesen Nachweis bleibt die individuelle Frist maßgeblich; der allgemeine
+Sieben-Tage-Hinweis bezieht sich dann ausdrücklich auf neu erstellte Links.
+PDF-Vorlagen ohne gültigen Link enthalten keinen Linkfristtext. Bestehende
+Nachrichten werden nicht umgeschrieben. Der reguläre Server-Versand verlangt bei
+veralteter URL oder fehlendem aktuellem Fristtext eine neue Vorschau. Isoliert
+mit fiktiven Empfängern und Angeboten getestet, ohne externen Transport.
