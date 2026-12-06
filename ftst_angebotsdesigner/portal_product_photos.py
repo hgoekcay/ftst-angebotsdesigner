@@ -8,6 +8,7 @@ from PIL import Image, ImageOps
 from asset_library import catalog
 import catalog_illustrations
 import specialized_illustrations
+import verified_kit
 
 KIND = 'website_portal_product_photos'
 TARGET_BYTES = 128 * 1024
@@ -166,6 +167,7 @@ SMOKE_CONFLICT = re.compile(
 
 
 EXAMPLE_LABELS = {
+    verified_kit.IMAGE: 'JK-110 Kit · Lieferumfang',
     **specialized_illustrations.LABELS, **catalog_illustrations.LABELS, 'anschlussdose': 'Kamera-Anschlussdose',
     'vorhangmelder': 'Vorhang-Bewegungsmelder', 'aussenmelder-foto': 'Außenmelder mit Kamera',
     'bewegungsmelder': 'Bewegungsmelder', 'oeffnungsmelder': 'Öffnungsmelder',
@@ -205,6 +207,9 @@ MOUNT_TITLE = re.compile(r'(?:montage|montageleistung)(?: (?:der |von )?(?:video
 def suggested_example(item, position, offer):
     title = ' '.join(str(item.get('title') or '').casefold().split())
     description = str(item.get('description') or '').casefold()
+    if (title == verified_kit.TITLE and device_item(item) and position not in offer.get('_non_device_photo_lines', ())
+            and 'pausch' not in str(item.get('unit') or '').casefold() and verified_kit.matches(title, description)):
+        return verified_kit.IMAGE
     activity = specialized_illustrations.service(title, description)
     if activity and (activity == 'wartung-kameras' or (not single_device_conflict(title, description)
             and 'pausch' not in str(item.get('unit') or '').casefold())):
