@@ -5,7 +5,15 @@
   const result = panel.querySelector('[data-delivery-result]');
   let objectUrl;
   let busy = false;
+  let expiryTimer;
+  let controlsLifetime = new AbortController();
+  const reviewHint = 'Bitte „Weiter zur E-Mail-Prüfung“ wählen und den persönlichen Link mit seiner aktuellen Frist prüfen.';
+  const personalLink = /https:\/\/[^\s/<>]+\/angebot\/[0-9a-fA-F-]{36}#[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])/;
+
   panel.addEventListener('input', () => {
+    controlsLifetime.abort();
+    controlsLifetime = new AbortController();
+    clearTimeout(expiryTimer);
     result.replaceChildren();
     if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
   });
@@ -25,6 +33,9 @@
   panel.addEventListener('click', async event => {
     const button = event.target.closest('[data-deliver]');
     if (!button || busy) return;
+    controlsLifetime.abort();
+    controlsLifetime = new AbortController();
+    clearTimeout(expiryTimer);
     result.replaceChildren();
     if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
     const status = element('p', '');
@@ -43,18 +54,47 @@
         recipient = phone ? phoneNumber(phone) : '';
       }
     } catch (error) { status.textContent = error.message; return; }
+    const needsReview = channel === 'email' && personalLink.test(message);
+    const reviewData = needsReview ? new FormData(messageField.form) : null;
+    if (reviewData) reviewData.set('action', 'edit');
     busy = true;
     panel.querySelectorAll('[data-deliver], button[type=submit], input, textarea').forEach(node => { node.disabled = true; });
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 90000);
     status.textContent = 'PDF wird für den Versand vorbereitet …';
     try {
+      let deadline = Infinity;
+      if (reviewData) {
+        const review = await fetch(messageField.form.action, {method: 'POST', body: reviewData, credentials: 'same-origin',
+          headers: {Accept: 'application/json'}, cache: 'no-store', redirect: 'error', mode: 'same-origin', signal: controller.signal});
+        if (!review.ok || !review.headers.get('Content-Type')?.includes('application/json')) throw Error(reviewHint);
+        const checked = await review.json();
+        deadline = Date.parse(checked.expires_at);
+        if (checked.reviewed !== true || !Number.isFinite(deadline) || deadline <= Date.now()) throw Error(reviewHint);
+      }
       const response = await fetch(panel.dataset.pdfUrl, {credentials: 'same-origin', cache: 'no-store', signal: controller.signal});
       if (response.status === 401 || response.status === 403) throw Error('Anmeldung abgelaufen. Bitte die Angebotsapp über Home Assistant neu öffnen.');
       if (!response.ok || !(response.headers.get('Content-Type') || '').includes('application/pdf')) throw Error('PDF konnte nicht vorbereitet werden. Bitte erneut versuchen.');
       const blob = await response.blob();
       if (await blob.slice(0, 5).text() !== '%PDF-') throw Error('Keine gültige PDF erhalten. Es wurde nichts versendet.');
       const file = new File([blob], panel.dataset.filename, {type: 'application/pdf'});
+      const expire = () => {
+        result.replaceChildren();
+        if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
+        element('p', reviewHint);
+      };
+      if (reviewData) {
+        const remaining = deadline - Date.now();
+        if (remaining <= 0) throw Error(reviewHint);
+        if (remaining <= 2147483647) expiryTimer = setTimeout(expire, remaining);
+        result.addEventListener('click', event => {
+          if (Date.now() >= deadline) { event.preventDefault(); event.stopImmediatePropagation(); expire(); }
+        }, {capture: true, signal: controlsLifetime.signal});
+        const reviewedText = element('p', message);
+        reviewedText.dataset.reviewedText = '';
+        reviewedText.style.whiteSpace = 'pre-wrap';
+        reviewedText.style.overflowWrap = 'anywhere';
+      }
       objectUrl = URL.createObjectURL(blob);
       status.textContent = 'PDF bereit. ' + (recipient ? 'Empfänger: ' + (channel === 'email' ? recipient : '+' + recipient) + '. ' : '') + 'Noch nicht versendet.';
       let canShareFiles = false;
