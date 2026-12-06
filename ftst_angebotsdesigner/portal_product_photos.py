@@ -99,6 +99,13 @@ def recorder_file(store):
     return Path(store.directory) / 'rekorder-beispiel.png'
 
 
+def recorder_display_file(store):
+    private = recorder_file(store)
+    if private.exists() or private.is_symlink():
+        return private
+    return Path(__file__).parent / 'assets' / 'illustrations' / 'rekorder.png'
+
+
 def add_recorder_example(snapshot, descriptors, payload, path, excluded_lines=()):
     photo_id = None
     for line in snapshot['lines']:
@@ -188,7 +195,7 @@ def apply(store, identity, offer, snapshot, choices, is_service):
             binding[line_id] = dict(product_identity=product_identity(item), asset_id=asset_id)
     excluded = {'position-' + str(n) for n, item in enumerate(offer.get('items') or [], 1)
                 if not device_item(item) or is_service(item.get('title') or '')}
-    add_recorder_example(snapshot, descriptors, payload, recorder_file(store), excluded | suppressed)
+    add_recorder_example(snapshot, descriptors, payload, recorder_display_file(store), excluded | suppressed)
     illustration_ids = {}
     for line_id, kind in examples.items():
         line = lines[line_id]

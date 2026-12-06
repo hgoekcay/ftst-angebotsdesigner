@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240">
+  <title>Schematische Beispielabbildung eines Rack-Rekorders</title>
+  <rect width="640" height="240" fill="white"/>
+  <g stroke="#30383b" stroke-width="3" stroke-linejoin="round">
+    <path d="M79 112 L131 73 H560 L535 112 Z" fill="#e3e7e6"/>
+    <path d="M535 112 L560 73 V134 L535 165 Z" fill="#879294"/>
+    <rect x="79" y="112" width="456" height="53" rx="3" fill="#455054"/>
+    <path d="M62 116 H79 V161 H62 Z M535 116 H552 V161 H535 Z" fill="#b9c2c1"/>
+  </g>
+  <g fill="white"><circle cx="70" cy="128" r="3"/><circle cx="70" cy="149" r="3"/><circle cx="544" cy="128" r="3"/><circle cx="544" cy="149" r="3"/></g>
+  <path d="M110 143 H492" stroke="#6d797c" stroke-width="2"/>
+  <path d="M110 143 H150" stroke="#c35352" stroke-width="3"/>
+</svg>

@@ -1,5 +1,10 @@
 ## 0.27.21
 
+## 0.27.24
+
+- Neue Freigaben können eindeutig erkannte Rekorder mit einer schematischen Beispielabbildung zeigen. Geprüfte Positionsfotos und die Auswahl „Ohne Produktfoto“ haben Vorrang.
+
+
 ## 0.27.23
 
 - Neue Portalrevisionen unterdrücken unsichere automatische Ajax-Bilder für Curtain-, S-Plus- und Sirenenvarianten mit Markenblende. Eine ausdrückliche Bildauswahl bleibt möglich.
