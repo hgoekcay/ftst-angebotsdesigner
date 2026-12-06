@@ -4,7 +4,7 @@ from offer_chat import client_name
 from customers import customer_fields
 
 
-def render(chat, key, draft, project, transfer, release, mail, csrf, identity, ingress, e, version):
+def render(chat, key, draft, project, transfer, release, mail, csrf, identity, ingress, e, version, hidden=()):
     revision = chat['revision']
     fields = ('<input type="hidden" name="csrf" value="' + e(csrf) + '">'
               '<input type="hidden" name="account" value="' + e(identity) + '">'
@@ -75,13 +75,13 @@ def render(chat, key, draft, project, transfer, release, mail, csrf, identity, i
                              'COUNTRY': 'Länderabhängig'}.get(tax, 'Unbekannt')
                 content += '<p class="small">Gespeicherte Billomat-Konditionen: Preisgruppe <strong>' + e(str(group) if group not in (None, '') else 'nicht angegeben') + '</strong> · Steuerregel: ' + e(tax_label) + '.</p>'
             for i, row in enumerate(draft['rows']):
-                matches = quotes.candidates(row['description'], draft['catalog']['articles'])
+                matches = quotes.candidates(row['description'], draft['catalog']['articles'], hidden)
                 selected = next((a for a in draft['catalog']['articles'] if str(a['id']) == row.get('article_id')), None)
                 if selected and selected not in matches:
                     matches.insert(0, selected)
                 # Keep every catalogue article reachable when names differ from the note.
                 suggested = {str(a['id']) for a in matches}
-                matches += sorted((a for a in draft['catalog']['articles'] if str(a['id']) not in suggested), key=lambda a: str(a.get('title') or '').casefold())
+                matches += sorted((a for a in draft['catalog']['articles'] if a.get('article_number') not in hidden and str(a['id']) not in suggested), key=lambda a: str(a.get('title') or '').casefold())
                 opts = option('', 'Bitte passende Variante wählen', row.get('article_id')) + ''.join(option(a['id'], str(a.get('article_number') or '') + ' · ' + str(a.get('title') or ''), row.get('article_id')) for a in matches)
                 content += '<label for="chat-search-' + str(i) + '">Artikel suchen</label><input type="search" id="chat-search-' + str(i) + '" data-article-search="chat-article-' + str(i) + '" placeholder="Artikelname oder Nummer">'
                 content += '<div class="chat-item"><p>' + e(row['description']) + '</p><label for="chat-qty-' + str(i) + '">Menge</label><input id="chat-qty-' + str(i) + '" name="quantity" inputmode="decimal" value="' + e(row['quantity']) + '"><label for="chat-article-' + str(i) + '">Artikelvariante</label><select id="chat-article-' + str(i) + '" name="article_id">' + opts + '</select></div>'

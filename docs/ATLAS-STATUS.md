@@ -823,3 +823,13 @@ Der Releasekandidat prüft Variantenmerkmale vor der Bildauswahl für neue Revis
 ## Designer 0.27.24 · Rekorderabbildung
 
 Eigenständige schematische Zeichnung für neue Rekorderpositionen. Der vorhandene Fotoimport bleibt separat. Das Portal verwendet das Bild der freigegebenen Revision.
+
+## AngebotsDesigner 0.27.25 – lokale Artikelauswahl
+
+Unter Firmendaten → Artikelauswahl verwalten können einzelne Billomat-Artikelnummern
+kontogebunden aus neuen Projekt- und Chatpositionen ausgeblendet und wieder
+eingeblendet werden. Bestehende Auswahlen behalten ihre Artikelreferenz und
+Kalkulation. Die Einstellung nutzt den vorhandenen lokalen Record-Store.
+Projektmaske, CSRF, Kontotrennung, Rücknahme und gleichnamige Chatpositionen
+wurden mit fiktiven Daten geprüft. Der Release enthält keine Foto- oder Katalogdatei.
+Die Installation und Einstellung vor Ort werden getrennt abgenommen.

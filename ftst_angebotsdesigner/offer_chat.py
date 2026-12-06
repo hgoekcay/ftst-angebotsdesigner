@@ -61,17 +61,22 @@ def load_catalog(store, identity, force=False):
     return cache
 
 
-def make_draft(state, project, old, catalog):
+def make_draft(state, project, old, catalog, hidden=()):
     rows = []
+    previous = list(old.get('rows', []))
     articles = catalog['data']['articles']
     for row in state['rows']:
         description = row['description']
         if any(word in description.casefold() for word in ('bewegungsmeld', 'magnetkontakt', 'türkontakt', 'tuerkontakt', 'öffnungsmeld', 'sirene', 'bedienteil', 'alarmzentrale')) and 'ajax' not in description.casefold():
             description = with_manufacturer(description, 'Ajax')
-        selected = next((r.get('article_id', '') for r in old.get('rows', []) if r['description'] == description), '')
-        exact = [a for a in articles if customers.normalize(description) in
+        selected = ''
+        for index, prior in enumerate(previous):
+            if prior['description'] == description:
+                selected = previous.pop(index).get('article_id', '')
+                break
+        exact = [a for a in articles if a.get('article_number') not in hidden and customers.normalize(description) in
                  (customers.normalize(a.get('article_number') or ''), customers.normalize(a.get('title') or ''))]
-        if len(exact) == 1:
+        if not selected and len(exact) == 1:
             selected = str(exact[0]['id'])
         rows.append(dict(description=description, quantity='' if row['quantity'] is None else str(row['quantity']), article_id=selected))
     matches = [c for c in catalog['data']['clients'] if state['name'] and str(c.get('archived')) != '1'
@@ -140,6 +145,7 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf, infer_ty
             project, draft = deepcopy(expected_project), deepcopy(expected_draft)
             message, updates = '', {}
             action = job['action']
+            hidden = quotes.hidden_numbers(store, identity)
             try:
                 transfer = store.record(identity, 'quote_transfer', key)
                 if action not in ('voice', 'transfer_status', 'release_status') and job.get('snapshot') != [digest(expected_project), digest(expected_draft), digest(transfer)]:
@@ -180,16 +186,16 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf, infer_ty
                     notes = '\n'.join(m['text'] for m in chat['messages'] if m['role'] == 'user')
                     project = dict(title=updates['title'], notes=notes, analysis=dict(summary=state['title'], components=state['rows'], questions=state['questions']), offer_id='')
                     catalog = load_catalog(store, identity, force=action == 'catalog')
-                    draft = make_draft(state, project, draft or {}, catalog)
+                    draft = make_draft(state, project, draft or {}, catalog, hidden)
                     message = outcome_text(state, draft)
                 elif action == 'select':
                     if not draft:
                         raise ValueError('Bitte zuerst eine Nachricht mit den Anforderungen senden.')
                     if len(form.get('article_id', [])) != len(draft['rows']) or len(form.get('quantity', [])) != len(draft['rows']):
                         raise ValueError('Positionsliste wurde geändert. Bitte neu laden.')
-                    valid_ids = {str(a['id']) for a in draft['catalog']['articles']} | {''}
+                    valid_ids = {str(a['id']) for a in draft['catalog']['articles'] if a.get('article_number') not in hidden} | {''}
                     for row, aid, qty in zip(draft['rows'], form['article_id'], form['quantity']):
-                        if aid not in valid_ids:
+                        if aid not in valid_ids and aid != row.get('article_id'):
                             raise ValueError('Artikel nicht im geladenen Katalog.')
                         if qty:
                             qty = str(quotes.number(qty, '1000000'))
@@ -254,7 +260,7 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf, infer_ty
                     if result['status'] != 'created':
                         raise ValueError('Kunde existiert bereits oder Anlage ist ungeklärt. Bitte Kundenbestand prüfen. Es wird kein zweiter Kunde angelegt.')
                     catalog = load_catalog(store, identity, True)
-                    draft = make_draft(chat['state'], project, draft or {}, catalog)
+                    draft = make_draft(chat['state'], project, draft or {}, catalog, hidden)
                     draft['client_id'] = result['client_id']
                     message = 'Kunde in Billomat angelegt und im Entwurf ausgewählt. Die Versandadresse bleibt im Chat zur Prüfung hinterlegt.'
                 else:
@@ -387,7 +393,7 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf, infer_ty
         transfer = store.record(identity, 'quote_transfer', key)
         release = store.record(identity, 'chat_release', key)
         mail = store.record(identity, offer_mail.KIND, chat.get('email_id', '')) if chat.get('email_id') else None
-        body = render(chat, key, draft, project, transfer, release, mail, csrf(), identity, ingress, clean, app.config.get('CHAT_ASSET_VERSION', '0.23.0'))
+        body = render(chat, key, draft, project, transfer, release, mail, csrf(), identity, ingress, clean, app.config.get('CHAT_ASSET_VERSION', '0.23.0'), quotes.hidden_numbers(store, identity))
         response = app.make_response(base('FTST Chat', body))
         response.headers['Cache-Control'] = 'no-store'
         return response

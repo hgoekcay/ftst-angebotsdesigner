@@ -66,7 +66,12 @@ def tokens(value):
     return set(re.findall(r'[\w]+', str(value).casefold()))
 
 
-def candidates(description, articles):
+def hidden_numbers(store, owner):
+    return {number for number, state in store.records(owner, 'quote_article_visibility').items()
+            if state.get('hidden')}
+
+
+def candidates(description, articles, hidden=()):
     # Quantity and connecting prose must not suggest unrelated products.
     brands = {'ajax', 'dahua'}
     ignored = {'mit', 'und', 'für', 'fur', 'eine', 'einen', 'einem', 'einer', 'der', 'die', 'das', 'von', 'stk', 'stück'} | brands
@@ -96,6 +101,8 @@ def candidates(description, articles):
     accessories = ('halter', 'halterung', 'montageplatte', 'batterie', 'abdeckung', 'blende', 'hood')
     ranked = []
     for article in articles:
+        if article.get('article_number') in hidden:
+            continue
         # Catalogues also spell Ajax families as "Motion Protect" / "Door Protect".
         title_text = re.sub(r'\b(motion|door|fire)[\s-]+(protect|cam)\b', r'\1\2', str(article.get('title', '')).casefold())
         title_text = re.sub(r'\b(home|street)[\s-]+siren\b', r'\1siren', title_text)
@@ -291,6 +298,7 @@ def register(app, base, ingress, escape, get_store):
                 draft = {'rows':components(project), 'source':fingerprint(project), 'revision':'', 'client_id':'', 'pricing_policy':PRICING_POLICY}
             except ValueError as exc:
                 abort(400, str(exc))
+        hidden = hidden_numbers(store, account())
         notice = ''
         if not draft.get('catalog'):
             shared = store.record(account(), 'catalog', 'shared') or {}
@@ -320,7 +328,10 @@ def register(app, base, ingress, escape, get_store):
                     ids = request.form.getlist('article_id')
                     if len(descriptions) > 101 or len({len(descriptions),len(quantities),len(ids)}) != 1:
                         abort(400)
-                    for description, quantity, aid in zip(descriptions, quantities, ids):
+                    retired = {str(a['id']) for a in draft.get('catalog', {}).get('articles', []) if a.get('article_number') in hidden}
+                    for index, (description, quantity, aid) in enumerate(zip(descriptions, quantities, ids)):
+                        if aid in retired and (index >= len(draft['rows']) or draft['rows'][index].get('article_id') != aid):
+                            raise ValueError('Altartikel können nicht neu ausgewählt werden.')
                         if not description.strip() and not quantity.strip() and not aid:
                             continue
                         rows.append(dict(description=description[:300], quantity=quantity[:30], article_id=aid[:30]))
@@ -368,7 +379,7 @@ def register(app, base, ingress, escape, get_store):
                 customer_options += option(c['id'], label, draft.get('client_id'))
         rows = ''
         for index, row in enumerate(draft['rows']+[{'description':'','quantity':''}]):
-            matches = candidates(row['description'], articles)
+            matches = candidates(row['description'], articles, hidden)
             selected = next((a for a in articles if str(a['id'])==row.get('article_id')), None)
             if selected and selected not in matches:
                 matches.insert(0, selected)
