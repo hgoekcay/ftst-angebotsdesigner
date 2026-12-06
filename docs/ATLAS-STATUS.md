@@ -815,3 +815,7 @@ Die optionale administrative Kundenadresse gilt nur für neu erstellte persönli
 ## Manuelle Kamerapunkte im Plan
 
 Der Editor erzeugt eine neue Referenzbildvariante ausschließlich aus manuell gesetzten Punkten. Der synthetische Test prüft Verschieben, Entfernen, Bildvorschau, Originalerhalt, explizite Referenzauswahl und PDF. Die automatische Referenzauswahl überspringt Planvarianten.
+
+## Designer 0.27.23 · Bildzuordnung
+
+Der Releasekandidat prüft Variantenmerkmale vor der Bildauswahl für neue Revisionen. Vier synthetische Portal-v13-Durchläufe prüften Kundensicht, manuelle Bildauswahl, Original-PDF und Linkfrist. Installation separat prüfen.

@@ -1,5 +1,10 @@
 ## 0.27.21
 
+## 0.27.23
+
+- Neue Portalrevisionen unterdrücken unsichere automatische Ajax-Bilder für Curtain-, S-Plus- und Sirenenvarianten mit Markenblende. Eine ausdrückliche Bildauswahl bleibt möglich.
+
+
 Objektart für neue Portalrevisionen auswählen oder aus eindeutigen Projektangaben übernehmen.
 
 ## 0.27.20
