@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Runder Rauchmelder – Beispielabbildung</title>
+  <rect width="640" height="300" fill="#fff"/>
+  <g stroke="#364449" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M185 127 C185 91 247 69 320 69 C394 69 455 91 455 127 V147 C455 180 395 204 320 204 C245 204 185 180 185 147 Z" fill="#aebcbe"/>
+    <ellipse cx="320" cy="126" rx="135" ry="55" fill="#e6ecec"/>
+    <ellipse cx="320" cy="124" rx="90" ry="33" fill="#f7f9f9" stroke="#a1afb0"/>
+  </g>
+  <g fill="none" stroke="#47585c" stroke-width="4" stroke-linecap="round">
+    <path d="M209 158 l0 10 M224 165 l0 10 M241 171 l0 10 M259 176 l0 10 M279 179 l0 10 M300 181 l0 10 M322 182 l0 10 M344 181 l0 10 M366 179 l0 10 M387 175 l0 10 M406 170 l0 10 M423 163 l0 10 M438 155 l0 10"/>
+  </g>
+  <ellipse cx="375" cy="144" rx="5" ry="2.5" fill="#b56d6b"/>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449">Beispielabbildung</text>
+</svg>

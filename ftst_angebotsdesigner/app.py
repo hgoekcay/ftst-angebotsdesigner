@@ -34,7 +34,7 @@ from price_notes import item_notes, offer_notes, unit_price_heading
 from reportlab.platypus import Image
 from storage import OfferStore, StorageError, data_directory
 
-APP_VERSION = "0.27.25"
+APP_VERSION = "0.27.26"
 app = Flask(__name__)
 app.config['CHAT_ASSET_VERSION'] = APP_VERSION
 app.secret_key = os.getenv("FLASK_SECRET", "ftst-dev")
@@ -185,6 +185,10 @@ def normalize(o):
         str(x.get('article_id') or '') if portal_product_photos.device_item(x)
         and not any(x.get(k) for k in ('variant', 'variant_id', 'color', 'colour')) else ''
         for x in one_list(o.get('items')) if isinstance(x, dict)]
+    # Preserve explicit non-product types for optional artwork outside historical fingerprints.
+    o['_non_device_photo_lines'] = [n for n, item in enumerate(
+        (row for row in one_list(o.get('items')) if isinstance(row, dict)), 1)
+        if not portal_product_photos.device_item(item)]
     o["items"]=items
     o["tax_amount"]=sum(float(t.get("amount") or t.get("tax_amount") or 0) for t in one_list(o.get("taxes")) if isinstance(t,dict))
     return o

@@ -833,3 +833,16 @@ Kalkulation. Die Einstellung nutzt den vorhandenen lokalen Record-Store.
 Projektmaske, CSRF, Kontotrennung, Rücknahme und gleichnamige Chatpositionen
 wurden mit fiktiven Daten geprüft. Der Release enthält keine Foto- oder Katalogdatei.
 Die Installation und Einstellung vor Ort werden getrennt abgenommen.
+
+## AngebotsDesigner 0.27.26 – wählbare Geräteillustrationen
+
+Beim Erstellen einer neuen Freigabe sind für eindeutig bezeichnete reine
+Rauchmelder und elektronische Schließzylinder separat wählbare, beschriftete
+Beispielabbildungen verfügbar. Die Auswahl wird mit den vorhandenen Bildbytes
+der Revision eingefroren. Eine gespeicherte Abwahl oder bestätigte Artikel- bzw.
+Positionszuordnung hat Vorrang. Keine Änderung des Portal-Schemas, keine
+Datenmigration und kein nachträgliches Bebildern alter Dokumente.
+
+Vorbereitet auf der Releasebasis 0.27.25. Lokale Tests decken freie Positionen,
+gespeicherte Bildentscheidungen, Typangaben, unveränderte Fingerprints und den
+Ausschluss mehrdeutiger Beschreibungen ab. Die Installation wird gesondert geprüft.
