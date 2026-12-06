@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Außensirene – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M264 67q0-20 20-24h72q20 4 20 24v103l-56 29-56-29z" fill="#dae6e8"/><path d="M299 91h42" fill="none" stroke="#859ba0"/><path d="M299 100h42" fill="none" stroke="#859ba0"/><path d="M299 109h42" fill="none" stroke="#859ba0"/><path d="M299 118h42" fill="none" stroke="#859ba0"/><path d="M278 155q42 20 84 0" fill="none" stroke="#9bafb2"/><path d="M248 86q-18 22 0 44m143-44q18 22 0 44" fill="none" stroke="#43595f"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

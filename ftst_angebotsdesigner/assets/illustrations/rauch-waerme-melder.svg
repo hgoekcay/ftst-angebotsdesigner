@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Kombimelder Rauch und Wärme – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M225 131q1-58 95-58t95 58v22q-8 38-95 38t-95-38z" fill="#dae6e8"/><path d="M231 150q22 23 80 23m21-1q48-1 74-20" fill="none" stroke="#9aafb2"/><path d="M300 113v28a12 12 0 1 0 14 0v-28a7 7 0 0 0-14 0z" fill="none" stroke="#43595f"/><path d="M307 121v28" fill="none" stroke="#43595f"/><path d="M338 143q11-8 2-17t2-18m10 35q11-8 2-17t2-18" fill="none" stroke="#43595f"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Glasbruchmeldung, Funktionssymbol – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="251" y="40" width="138" height="155" rx="4" fill="#edf3f4"/><rect x="260" y="49" width="120" height="137" rx="1" fill="#e0ebed"/><path d="M365 53l-31 45 5 14-25 25 8 10-31 28m43-77-23-6-18 8m28 30 26 3 8 12" fill="none" stroke="#43595f"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

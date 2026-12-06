@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Audio-Innensprechstelle – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="228" y="56" width="184" height="134" rx="13" fill="#edf3f4"/><path d="M250 83h42" fill="none" stroke="#859ba0"/><path d="M250 92h42" fill="none" stroke="#859ba0"/><path d="M250 101h42" fill="none" stroke="#859ba0"/><path d="M250 110h42" fill="none" stroke="#859ba0"/><circle cx="375" cy="123" r="14" fill="#c8d8db"/><circle cx="252" cy="157" r="2" fill="#758d91"/><circle cx="264" cy="157" r="2" fill="#758d91"/><circle cx="276" cy="157" r="2" fill="#758d91"/><circle cx="288" cy="157" r="2" fill="#758d91"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

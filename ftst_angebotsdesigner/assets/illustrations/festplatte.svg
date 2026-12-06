@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Festplatte – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="246" y="41" width="149" height="158" rx="13" fill="#edf3f4"/><circle cx="321" cy="111" r="47" fill="#c8d8db"/><circle cx="321" cy="111" r="13" fill="#8ca5a9"/><path d="M359 153l-36-25 27 36z" fill="#b1c5c8"/><path d="M259 186h40m9 0h54" fill="none" stroke="#43595f"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>
