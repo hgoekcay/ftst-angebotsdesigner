@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Nym leitung – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M16 73q34 12 57-11 22-24 55-36" fill="none" stroke-width="11"/><path d="M16 73q34 12 57-11 22-24 55-36" fill="none" stroke-width="5"/><text x="51" y="35" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="14" fill="#364449" stroke="none">NYM</text></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Vorhang nebelgenerator – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="17" y="37" width="55" height="41" rx="5" fill="#e6edef"/><path d="M25 67h12m15-17h13m8 1q10-12 18-8 10 3 13-4 3-9 14-7m-43 25q11-11 22-6 7 3 11-3 7-8 20-7m-51 22q10-6 18-2t15-3 19-3" fill="none" stroke-width="3"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

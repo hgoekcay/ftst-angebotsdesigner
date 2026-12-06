@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Flexibles Wellrohr – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M217 164q44 4 68-33 30-53 62-61 26-9 67-1" fill="none" stroke="#52686e" stroke-width="34"/><path d="M217 164q44 4 68-33 30-53 62-61 26-9 67-1" fill="none" stroke="#d8e4e6" stroke-width="26"/><path d="M217 164q44 4 68-33 30-53 62-61 26-9 67-1" fill="none" stroke="#80969c" stroke-width="29" stroke-dasharray="3 9" stroke-linecap="butt"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

@@ -262,6 +262,8 @@ def apply(store, identity, offer, snapshot, choices, is_service):
     previous_choices = None
     for n, item in enumerate(offer.get('items') or [], 1):
         line_id = 'position-' + str(n)
+        if is_service(item.get('title') or '') and suggested_example(item, n, offer) in catalog_illustrations.ACCESSORY_LABELS:
+            allowed[line_id] = item
         mount_photo = mount_article_photo(item) and line_id in defaults
         if mount_photo and choices.get(line_id) == '@article:' + defaults[line_id]:
             allowed[line_id] = item

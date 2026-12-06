@@ -581,7 +581,8 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                                 if fallback else '<option value="@illustration"' + selected + '>Techniker · Beispielabbildung</option>')
                 rows += ('<label>Bild für ' + title + ' <select name="product_photo:' + line_id + '">'
                          '<option value="' + none + '">Ohne Bild</option>' + image_option + '</select></label>')
-            elif portal_product_photos.device_item(item) and category(item.get('title') or '') != 'service':
+            elif portal_product_photos.device_item(item) and (category(item.get('title') or '') != 'service'
+                    or suggested in portal_product_photos.catalog_illustrations.ACCESSORY_LABELS):
                 automatic = product_visual(item.get('title') or '', item.get('description') or '')
                 default_label = 'Automatische Modellabbildung verwenden' if automatic else 'Kein eindeutiges Modellbild – geprüftes Produktfoto wählen'
                 if portal_product_photos.recorder_title(item.get('title')):

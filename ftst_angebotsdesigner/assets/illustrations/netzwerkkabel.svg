@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Netzwerk-Verlegekabel ohne Steckverbinder – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M225 173q18-30 55-30c98 0 154-84 68-87-64-2-97 88-35 98 66 9 113-85 48-91-72-6-118 87-47 101 39 8 59-9 88-15" fill="none" stroke="#43595f" stroke-width="7"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

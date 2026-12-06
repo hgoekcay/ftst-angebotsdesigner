@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Alarmzentrale – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="35" y="9" width="74" height="82" rx="7" fill="#e6edef"/><rect x="49" y="27" width="46" height="46" rx="4" fill="#e6edef"/><path d="M63 35h17v15q0 8-9 14-9-6-9-14z" fill="#c3d6d9" stroke-width="3"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

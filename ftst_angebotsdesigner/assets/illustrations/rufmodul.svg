@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Rufmodul – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="29" y="15" width="86" height="70" rx="2" fill="#e6edef"/><path d="M59 50q7-2 7-13 0-8 7-8t8 8q0 11 7 13z" fill="#c8dadd" stroke-width="3"/><path d="M69 54q5 7 10 0" fill="none" stroke-width="3"/><text x="72" y="71" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#364449" stroke="none">···</text></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

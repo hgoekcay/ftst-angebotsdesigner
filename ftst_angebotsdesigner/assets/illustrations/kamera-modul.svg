@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Kamera modul – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="29" y="15" width="86" height="70" rx="2" fill="#e6edef"/><circle cx="72" cy="51" r="23" fill="#afc2c6"/><circle cx="72" cy="51" r="13" fill="#718c91"/><circle cx="72" cy="51" r="6" fill="#3f555a"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

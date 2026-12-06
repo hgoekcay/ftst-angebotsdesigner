@@ -1,5 +1,12 @@
 # ATLAS and FTST project state
 
+## Angebotsdesigner 0.27.31
+
+Eigene, gekennzeichnete Abbildungen für weitere eindeutig bestimmte Hardware- und Zubehörpositionen. Reine Modellcodes und mehrdeutige Kurzbezeichnungen erfordern einen passenden Beschreibungsnachweis. Die Auswahl wird weiterhin erst mit einer neuen Freigabe gespeichert.
+
+
+Geprüft mit drei fiktiven Freigaben, allen 54 Zubehörmotiven und einem explizit gewählten Foto pro Freigabe. Bei 390 CSS-Pixeln gab es keine horizontale Überbreite. Bilddaten in Original- und Bestätigungs-PDF sowie eingefrorenen Altständen wurden verglichen. Der Produktivstand ist beim regulären Update getrennt zu prüfen.
+
 ## Angebotsdesigner 0.27.30
 
 Neue Einzelpositionen können anhand ihrer eindeutigen Bauart eigene schematische Abbildungen für Netzwerktechnik, Sprechstellen, Alarm-, Brand- und Zutrittsgeräte erhalten. Die Freigabe zeigt die Vorauswahl. Bestehende Artikelbilder, bewusste Abwahl und frühere Freigaben behalten Vorrang. Die Auswahl wird gemeinsam für Portal und PDFs eingefroren.

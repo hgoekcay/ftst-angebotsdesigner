@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Bedienteil leser – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="35" y="9" width="74" height="82" rx="7" fill="#e6edef"/><g transform="translate(55 49)"><path d="M0-4q4 4 0 8m6-18q9 10 0 20m6-28q14 16 0 34" fill="none" stroke-width="2.5"/></g></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

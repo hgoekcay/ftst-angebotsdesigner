@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Kabelkanal – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M217 126l163-73 39 19-164 76z" fill="#d8e3e5" stroke="#43595f" stroke-width="4"/><path d="M217 126v28l38 20 164-76V72l-164 76z" fill="#c4d4d7" stroke="#43595f" stroke-width="4"/><path d="M222 135v14l29 15v-16" fill="none" stroke="#43595f" stroke-width="4"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

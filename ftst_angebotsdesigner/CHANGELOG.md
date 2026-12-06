@@ -1,4 +1,9 @@
 
+## 0.27.31
+
+Eigene, gekennzeichnete Abbildungen für weitere eindeutig bestimmte Hardware- und Zubehörpositionen. Reine Modellcodes und mehrdeutige Kurzbezeichnungen erfordern einen passenden Beschreibungsnachweis. Die Auswahl wird weiterhin erst mit einer neuen Freigabe gespeichert.
+
+
 ## 0.27.30
 
 Neue Einzelpositionen können anhand ihrer eindeutigen Bauart eigene schematische Abbildungen für Netzwerktechnik, Sprechstellen, Alarm-, Brand- und Zutrittsgeräte erhalten. Die Freigabe zeigt die Vorauswahl. Bestehende Artikelbilder, bewusste Abwahl und frühere Freigaben behalten Vorrang. Die Auswahl wird gemeinsam für Portal und PDFs eingefroren.

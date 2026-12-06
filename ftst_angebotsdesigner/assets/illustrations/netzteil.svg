@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Stromversorgung, neutrales Wandlersymbol – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="242" y="65" width="156" height="107" rx="2" fill="#e6edef"/><path d="M249 163l143-90" fill="none" stroke="#43595f" stroke-width="4"/><path d="M255 99q7-14 15 0 8 14 15 0" fill="none" stroke="#43595f" stroke-width="4"/><path d="M348 134h32m-31 9h7m5 0h7m5 0h6" fill="none" stroke="#43595f" stroke-width="3"/><path d="M214 118h28m156 0h28" fill="none" stroke="#43595f" stroke-width="4"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>
