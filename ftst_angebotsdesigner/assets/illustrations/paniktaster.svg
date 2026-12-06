@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Paniktaster – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="39" y="15" width="67" height="70" rx="15" fill="#e6edef"/><circle cx="73" cy="50" r="21" fill="#afc2c6"/><text x="73" y="59" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">!</text></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

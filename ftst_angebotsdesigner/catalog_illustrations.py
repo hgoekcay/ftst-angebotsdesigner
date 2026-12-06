@@ -1,8 +1,20 @@
 """Own schematic artwork for positively identified individual device classes."""
 import re
+import hardware_illustrations
+
+
+ACCESSORY_LABELS = {
+    **hardware_illustrations.LABELS,
+    'netzwerkkabel': 'Netzwerkkabel', 'signalkabel': 'Signalleitung', 'kabelkanal': 'Kabelkanal',
+    'kabelrohr-starr': 'Starres Kabelrohr', 'kabelrohr-flex': 'Flexibles Kabelrohr',
+    'netzwerkstecker': 'Netzwerkstecker', 'serverschrank': 'Netzwerkschrank',
+    'steckdosenleiste': 'Steckdosenleiste', 'sicherheitsbox': 'Sicherheitsgehäuse',
+    'batterie': 'Batterie', 'akku-12v': '12-V-Akku', 'netzteil': 'Netzteil',
+}
 
 
 LABELS = {
+    **ACCESSORY_LABELS,
     'poe-switch': 'PoE-Netzwerkswitch', 'netzwerkswitch': 'Netzwerkswitch',
     'festplatte': 'Festplatte', 'video-aussenstation': 'Video-Außenstation',
     'innenmonitor': 'Innenmonitor', 'audio-innenstation': 'Audio-Innenstation',
@@ -17,6 +29,17 @@ LABELS = {
 # Match the whole primary product title. Never classify from a compatibility
 # reference or a keyword in the description alone.
 RULES = {
+    'netzwerkkabel': r'(?:cat ?[5-8] (?:duplex|dublex) netzwerkkabel|lan kabel für videoanlage)',
+    'signalkabel': r'(?:alarmanlagenkabel|brandmeldekabel|telefonkabel|bus leitung|videoüberwachungskabel(?: \d+m rolle)?)',
+    'kabelkanal': r'kabelkanal(?: standa(?:rd|rt)grösse)?',
+    'kabelrohr-flex': r'kabelrohr en (?:20|25) flexibel',
+    'netzwerkstecker': r'(?:(?:keystone )?netzwerk ?stecker werkzeuglos|rj45 modularstecker geschirmt, f\. cat6/cat7, m\.|cat7 falke connect netzwerkstecker für schwarz)',
+    'serverschrank': r'(?:serverschrank wand- oder standmontage \d+ einheit\.?|serverschrank 19" \d+he|serverschrank/netzwerkschrank \d+u)',
+    'steckdosenleiste': r'(?:mehrfachsteckdose (?:3|8) fach|serverschrank/netzwerkschrank steckdosenleiste)',
+    'sicherheitsbox': r'grösse [lm] sicherheitsbox, montagebox(?: (?:waagerecht|senkrecht))?',
+    'batterie': r'(?:alkaline batterie [0-9,]+v aa|"?lithiumbatterie (?:3v/[0-9.]+mah; [0-9,x]+ mm"?|3v [0-9,x]+ \(hxdm/mm\)|3,6v/[0-9.]+ ?mah|3v f\. funk-handsender rs, ja-151m|f\. die funksirene [a-z0-9-]+))',
+    'akku-12v': r'"?akku 12v [0-9,]+ah; b[0-9]+xh[0-9,]+xt[0-9]+ mm vds"?',
+    'netzteil': r'(?:impulsnetzteil \d+ ausgänge|trafo 12v dc 1- 20 watt rund netzteil|netzteil 12v?, [268]a|netzteil 24v/2\.5a|schaltnetzteil 13,8vdc/10a, summer|netzteil 24vdc/ 5a, summer|netzteil 13,8vdc/1a/7ah m\. 3 led-kontroll\., summe)',
     'poe-switch': r'(?:poe \d+ port switch|\d+ poe \+ ports \d+ uplink rj45 switch|switch poe \d+ anschlüsse rj45 \+ \d+ rj45 uplink portgeschwindigkeit [\d/]+ mbps switch)',
     'netzwerkswitch': r'\d+-port gigabit switch',
     'festplatte': r'(?:wd )?\d+\s?tb festplatte',
@@ -43,6 +66,8 @@ PRIMARY_RULES = [(key, re.compile(pattern)) for key, pattern in RULES.items()]
 def classify(title, description):
     if re.search(r'\b(?:nur|ausschliesslich|lediglich) (?:die |der |das )?(?:montage|installation|prüfung|lieferung der halterung|abdeckung|ersatzteil|zubehör)\b', description):
         return None
+    if re.fullmatch(r'kabelrohr en (?:20|25)', title) and 'stangenrohr' in description and 'flexrohr' not in description:
+        return 'kabelrohr-starr'
     if title == 'abzweigdose ftronic' and re.search(r'\b85\s*[x×]\s*85\b', description):
         return 'anschlussdose-eckig'
     if title == 'dahua 2-draht basierte türsprechstelle' and 'integrierte kamera' in description and 'klingeltaster' in description:
@@ -59,4 +84,4 @@ def classify(title, description):
                     r'(?:ohne|kein(?:e[nr]?)?) (?:hitze|wärme|rauch|co|temperatur|thermo)', description):
                 return None
             return kind
-    return None
+    return hardware_illustrations.classify(title, description)

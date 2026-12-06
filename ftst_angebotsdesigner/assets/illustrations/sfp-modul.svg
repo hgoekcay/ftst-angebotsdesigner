@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Sfp modul – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M20 54l65-32 39 15-66 35z M20 54v12l38 16 66-35V37L58 72z" fill="#d3e0e2" stroke-width="3"/><path d="M58 74v6m45-20 13 2 16-9v-9l-8-2" fill="none" stroke-width="3"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

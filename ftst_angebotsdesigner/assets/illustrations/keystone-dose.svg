@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Keystone dose – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="32" y="15" width="80" height="70" rx="3" fill="#e6edef"/><rect x="58" y="39" width="29" height="23" rx="0" fill="white"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

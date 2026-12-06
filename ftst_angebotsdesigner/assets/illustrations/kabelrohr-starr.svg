@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Starres Installationsrohr – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M235 131l148-76q19-5 30 17 6 14-9 23l-146 78z" fill="#dbe5e7" stroke="#43595f" stroke-width="4"/><ellipse cx="245" cy="152" rx="17" ry="25" transform="rotate(-25 245 152)" fill="#e6edef"/><ellipse cx="245" cy="152" rx="10" ry="18" transform="rotate(-25 245 152)" fill="#9bafb2"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

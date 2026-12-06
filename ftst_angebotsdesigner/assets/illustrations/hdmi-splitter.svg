@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Hdmi splitter – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="45" y="33" width="47" height="35" rx="4" fill="#e6edef"/><path d="M16 50h28m48-7h13V27h26m-39 30h13v16h26" fill="none" stroke-width="3"/><text x="68" y="55" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#364449" stroke="none">1:2</text></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

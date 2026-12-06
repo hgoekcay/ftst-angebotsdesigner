@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Rolltorkontakt – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="23" y="14" width="97" height="69" rx="1" fill="#e6edef"/><path d="M30 26h82" fill="none" stroke-width="2"/><path d="M30 36h82" fill="none" stroke-width="2"/><path d="M30 46h82" fill="none" stroke-width="2"/><path d="M30 56h82" fill="none" stroke-width="2"/><path d="M30 66h82" fill="none" stroke-width="2"/><circle cx="48" cy="83" r="4" fill="#afc2c6"/><circle cx="75" cy="83" r="4" fill="#afc2c6"/><path d="M51 82l22-11" fill="none" stroke-width="3"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Sd karte – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M41 12h49l12 13v61H41z" fill="#dbe7e8" stroke-width="3"/><rect x="48" y="18" width="4" height="14" rx="1" fill="#9bb1b6"/><rect x="56" y="18" width="4" height="14" rx="1" fill="#9bb1b6"/><rect x="64" y="18" width="4" height="14" rx="1" fill="#9bb1b6"/><rect x="72" y="18" width="4" height="14" rx="1" fill="#9bb1b6"/><rect x="80" y="18" width="4" height="14" rx="1" fill="#9bb1b6"/><text x="72" y="62" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#364449" stroke="none">SD</text></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

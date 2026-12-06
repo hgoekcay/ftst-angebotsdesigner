@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>RJ45-Kontaktanordnung – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="249" y="66" width="142" height="98" rx="8" fill="#e6edef"/><path d="M267 86h106v49h-26v12h-54v-12h-26z" fill="#f6fafb" stroke="#43595f" stroke-width="4"/><path d="M282 93v17" fill="none" stroke="#899da2" stroke-width="3"/><path d="M292 93v17" fill="none" stroke="#899da2" stroke-width="3"/><path d="M302 93v17" fill="none" stroke="#899da2" stroke-width="3"/><path d="M312 93v17" fill="none" stroke="#899da2" stroke-width="3"/><path d="M322 93v17" fill="none" stroke="#899da2" stroke-width="3"/><path d="M332 93v17" fill="none" stroke="#899da2" stroke-width="3"/><path d="M342 93v17" fill="none" stroke="#899da2" stroke-width="3"/><path d="M352 93v17" fill="none" stroke="#899da2" stroke-width="3"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

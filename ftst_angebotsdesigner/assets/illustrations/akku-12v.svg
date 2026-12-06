@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>12-Volt-Akkumulator – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="241" y="81" width="158" height="87" rx="5" fill="#e6edef"/><rect x="251" y="63" width="22" height="18" rx="2" fill="#e6edef"/><rect x="365" y="63" width="22" height="18" rx="2" fill="#e6edef"/><text x="320" y="131" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">12 V</text><path d="M253 98h10m-5-5v10m115-5h12" fill="none" stroke="#43595f" stroke-width="2.5"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

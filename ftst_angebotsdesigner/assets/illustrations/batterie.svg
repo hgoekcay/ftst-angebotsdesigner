@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Batterie, neutrales Energiesymbol – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="244" y="83" width="138" height="72" rx="8" fill="#e6edef"/><rect x="382" y="104" width="12" height="32" rx="2" fill="#bacccf"/><path d="M264 119h20m-10-10v20m61-10h17" fill="none" stroke="#43595f" stroke-width="4"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

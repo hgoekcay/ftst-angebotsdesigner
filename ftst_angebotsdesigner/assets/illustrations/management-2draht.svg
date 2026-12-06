@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Management 2draht – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g transform="translate(183 26) scale(1.9)" stroke="#364449" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="29" y="25" width="88" height="57" rx="4" fill="#e6edef"/><path d="M8 42h20M8 57h20m91-15h19m-19 15h19" fill="none" stroke-width="3"/><text x="73" y="57" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#364449" stroke="none">2-Draht</text></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

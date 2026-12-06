@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Verschlossene Sicherheitsbox – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="220" y="57" width="205" height="123" rx="8" fill="#e6edef"/><rect x="230" y="67" width="185" height="103" rx="4" fill="#dce6e8"/><path d="M251 75v85m135-55v27" fill="none" stroke="#43595f" stroke-width="4"/><circle cx="394" cy="139" r="3" fill="#8da3a7"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

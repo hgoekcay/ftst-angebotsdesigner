@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Installations- und Signalkabel ohne Steckverbinder – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M220 159q37 25 66-4c20-19 23-50 53-57 24-5 41 8 74-13" fill="none" stroke="#43595f" stroke-width="13"/><path d="M220 159q37 25 66-4c20-19 23-50 53-57 24-5 41 8 74-13" fill="none" stroke="#c4d5d7" stroke-width="7"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449" stroke="none">Beispielabbildung</text>
+</svg>

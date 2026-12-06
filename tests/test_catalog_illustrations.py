@@ -52,7 +52,7 @@ def test_example_classifies_primary_hardware_and_has_packaged_art(title, context
     ('Funk-Handsender Ersatzbatterie', ''), ('RFID Chip', ''),
     ('Wartung Funk-Rauch- und Hitzemelder', ''), ('Funk-Rauch- und Hitzemelder', 'ohne Hitzesensor'),
     ('BUS-Dual-Bewegungsmelder PIR/MW', ''), ('Funk-Glasbruchmelder mit Bewegungsmelder', ''),
-    ('Funk-Innensirene 230VAC Steckdose Neu', ''),
+    ('Halterung für Funk-Innensirene 230VAC Steckdose Neu', ''),
 ])
 def test_ambiguous_forms_have_no_suggestion(title, context):
     assert photos.suggested_example(dict(title=title, description=context), 1, {}) is None
