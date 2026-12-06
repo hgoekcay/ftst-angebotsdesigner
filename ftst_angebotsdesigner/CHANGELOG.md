@@ -1,3 +1,7 @@
+## 0.27.26
+
+- Bei eindeutig bezeichneten Rauchmeldern und elektronischen Schließzylindern kann vor einer neuen Kundenfreigabe eine neutrale Beispielabbildung gewählt werden.
+
 ## 0.27.25
 
 - Unter Firmendaten lassen sich Artikelnummern je Konto für neue Angebotspositionen ausblenden und wieder anzeigen. Gespeicherte Kalkulationen bleiben erhalten.

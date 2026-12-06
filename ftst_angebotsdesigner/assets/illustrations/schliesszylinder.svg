@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Elektronischer Doppelknaufzylinder – Beispielabbildung</title>
+  <rect width="640" height="300" fill="#fff"/>
+  <g stroke="#364449" stroke-width="3.5" stroke-linejoin="round">
+    <!-- Side elevation with two knobs and the profile cylinder between them. -->
+    <rect x="153" y="119" width="334" height="35" rx="12" fill="#aab6b8"/>
+    <path d="M226 109 Q226 102 235 102 H402 Q412 102 412 112 V151 Q412 160 397 161 V183 Q397 189 390 189 H248 Q241 189 241 182 V161 Q226 159 226 150 Z" fill="#d7dfdf"/>
+    <path d="M298 104 H326 V160 H298 Z" fill="#879496"/>
+    <circle cx="319" cy="177" r="5" fill="white"/>
+    <rect x="116" y="88" width="89" height="94" rx="17" fill="#76868a"/>
+    <ellipse cx="120" cy="135" rx="18" ry="46" fill="#d5dddc"/>
+    <path d="M158 97 V173" fill="none" stroke="#bcc7c7"/>
+    <rect x="438" y="85" width="84" height="100" rx="17" fill="#89969a"/>
+    <ellipse cx="517" cy="135" rx="23" ry="49" fill="#47575b"/>
+  </g>
+  <path d="M512 109 Q518 105 524 110" stroke="#dc9390" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449">Beispielabbildung</text>
+</svg>

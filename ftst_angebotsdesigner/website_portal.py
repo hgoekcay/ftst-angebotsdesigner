@@ -581,6 +581,11 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                 options += ''.join('<option value="' + clean(key) + '"' + (' selected' if key == chosen else '') + '>' + clean(image.get('title') or 'Bibliotheksbild') + '</option>' for key, image in product_assets.items())
                 if portal_product_photos.illustration(item.get('title') or '') == 'anschlussdose':
                     options += '<option value="@illustration">Anschlussdose · Beispielabbildung</option>'
+                elif not chosen and not fallback and not automatic:
+                    device_example = portal_product_photos.device_example(item, n, offer)
+                    if device_example:
+                        label = {'rauchmelder': 'Rauchmelder', 'schliesszylinder': 'Elektronischer Schließzylinder'}[device_example]
+                        options += '<option value="@illustration">' + label + ' · Beispielabbildung</option>'
                 preview_key = '' if chosen == portal_product_photos.NO_PHOTO else chosen or fallback
                 preview = '<img style="max-width:120px;max-height:120px" alt="Intern zu prüfende Produktabbildung"' + (' src="' + clean(ingress('materials/' + preview_key)) + '"' if preview_key else ' hidden') + '>'
                 rows += '<div class="field"><label>Geprüftes Produktbild für ' + title + '</label><select name="product_photo:' + line_id + '" data-product-photo-select data-preview-base="' + clean(ingress('materials/')) + '">' + options + '</select>' + preview + '</div>'

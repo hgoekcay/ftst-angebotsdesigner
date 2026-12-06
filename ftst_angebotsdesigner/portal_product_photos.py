@@ -141,6 +141,39 @@ def illustration(title):
     return None
 
 
+# Whole primary titles only. A compatibility mention in the description is never
+# enough to classify a product. Use the description solely to veto conflicts.
+SMOKE_TITLE = re.compile(
+    r'(?:(?:optischer|foto[- ]?optischer|vernetzter|kabelloser) )?'
+    r'(?:funk[- ]?)?rauch(?:warn)?melder'
+    r'(?: funk, inkl\. 85db sirene, opt\. 3x1,5v(?: alkaline batt\.)?'
+    r'| foto-optisch, standalone, 10-jahres-b(?:atterie)?)?')
+CYLINDER_TITLE = re.compile(
+    r'(?:elektronischer|digitaler) (?:schliess|doppelknauf|knauf|profil)zylinder')
+ACCESSORY_OR_WORK = re.compile(
+    r'zubehör|ersatzteil|halterung|montageplatte|montagesockel|batteriewechsel|'
+    r'dienstleistung|wartung|instandhaltung|prüfung|prüfen|einbauleistung|montageleistung|'
+    r'nur (?:die |der |das )?(?:batterie|sockel|zubehör)|attrappe')
+SMOKE_CONFLICT = re.compile(
+    r'kohl(?:en)?monoxid|\bco(?:2|₂)?\b|hitz|wärme|waerme|thermo|temperatur|heat|'
+    r'multisensor|mehrkriter|kombimelder|gasmelder|fireprotect|fire-protect')
+
+
+def device_example(item, position, offer):
+    if not device_item(item) or position in offer.get('_non_device_photo_lines', ()):
+        return None
+    title = ' '.join(str(item.get('title') or '').casefold().split())
+    description = str(item.get('description') or '').casefold()
+    if ACCESSORY_OR_WORK.search(description):
+        return None
+    if SMOKE_TITLE.fullmatch(title) and not SMOKE_CONFLICT.search(description):
+        return 'rauchmelder'
+    if CYLINDER_TITLE.fullmatch(title) and not re.search(
+            r'mechanisch|türöffner|türschloss|schliessblech', description):
+        return 'schliesszylinder'
+    return None
+
+
 def apply(store, identity, offer, snapshot, choices, is_service):
     images = available(store, identity)
     descriptors, payload, binding = [], {}, {}
@@ -148,17 +181,27 @@ def apply(store, identity, offer, snapshot, choices, is_service):
     allowed = {'position-' + str(n): item for n, item in enumerate(offer.get('items') or [], 1)
                if device_item(item) and not is_service(item.get('title') or '')}
     examples = {}
+    defaults = article_defaults(images, offer)
+    previous_choices = None
     for n, item in enumerate(offer.get('items') or [], 1):
         line_id = 'position-' + str(n)
         if choices.get(line_id) == '@illustration':
             kind = illustration(item.get('title') or '')
+            if not kind and line_id in allowed and line_id not in defaults:
+                kind = device_example(item, n, offer)
+                if kind:
+                    if previous_choices is None:
+                        previous_choices = remembered(store, identity, offer)
+                    line = lines[line_id]
+                    target = next(o for o in line['options'] if o['id'] == line['selected_option']) if line['editable'] else line
+                    if line_id in previous_choices or target.get('product_image_id') or target.get('product_photo_id'):
+                        raise ValueError('Die bestehende Bildentscheidung hat Vorrang.')
             if not kind:
                 raise ValueError('Für diese Position ist keine Beispielabbildung verfügbar.')
             examples[line_id] = kind
     choices = {key: value for key, value in choices.items() if key not in examples}
     if not set(choices) <= set(allowed):
         raise ValueError('Produktbilder dürfen nur vorhandenen Gerätepositionen zugeordnet werden.')
-    defaults = article_defaults(images, offer)
     suppressed = set()
     for line_id, asset_id in choices.items():
         item = allowed[line_id]
