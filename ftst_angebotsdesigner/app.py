@@ -34,7 +34,7 @@ from price_notes import item_notes, offer_notes, unit_price_heading
 from reportlab.platypus import Image
 from storage import OfferStore, StorageError, data_directory
 
-APP_VERSION = "0.27.28"
+APP_VERSION = "0.27.29"
 app = Flask(__name__)
 app.config['CHAT_ASSET_VERSION'] = APP_VERSION
 app.secret_key = os.getenv("FLASK_SECRET", "ftst-dev")
@@ -182,7 +182,7 @@ def normalize(o):
             items.append({"position":x.get("position") or n,"title":x.get("title") or "Leistung","description":x.get("description") or "","quantity":x.get("quantity") or 0,"unit":x.get("unit") or "","unit_price":x.get("unit_price") or 0,"total_net":x.get("total_net") or 0,"optional":x.get("optional", 0),"reduction":x.get("reduction", "")})
     # Keep article identity outside the historical offer fingerprint.
     o['_photo_article_ids'] = [
-        str(x.get('article_id') or '') if portal_product_photos.device_item(x)
+        str(x.get('article_id') or '') if (portal_product_photos.device_item(x) or portal_product_photos.mount_article_photo(x))
         and not any(x.get(k) for k in ('variant', 'variant_id', 'color', 'colour')) else ''
         for x in one_list(o.get('items')) if isinstance(x, dict)]
     # Preserve explicit non-product types for optional artwork outside historical fingerprints.

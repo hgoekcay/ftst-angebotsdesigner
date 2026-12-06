@@ -255,7 +255,7 @@ def snapshot(offer, revision, editable_ids=(), extra_articles=()):
                     'supplier_sku': '', 'variant': '', 'color': '',
                     'effective_unit_net': money(effective)}] if editable else []
         visual = product_visual(item.get('title', ''), item.get('description', ''))
-        if not portal_product_photos.device_item(item):
+        if not portal_product_photos.device_item(item) or n in offer.get('_non_device_photo_lines', ()):
             visual = {}
         if editable: options[0].update(visual)
         lines.append(dict(id=line_id, title=item.get('title') or 'Leistung',
@@ -313,6 +313,8 @@ def snapshot(offer, revision, editable_ids=(), extra_articles=()):
 
 
 def product_image(title, description=''):
+    if portal_product_photos.single_device_conflict(title, description or '') or re.search(r'^(?:zubehör|halterung|sockel|ersatzteil|adapter|wartung|pauschale)\b|\b(?:halterung|sockel|ersatzteil|adapter) für\b', title.casefold()):
+        return None
     ftst_photo = ftst_product_image(title, description)
     if ftst_photo in {'ftst-fc-8d-pro', 'ftst-fb-8a-max', 'ftst-fb-8a-pro', 'ftst-fb-8b'}:
         # These variants require an explicitly approved offer image.
@@ -567,13 +569,19 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                 rows += '<label><input type="checkbox" name="editable" value="position-' + str(n) + '"' + checked + '> ' + title + ' · Ausgangsmenge ' + quantity + ' · Menge anpassbar</label><br>'
             else:
                 rows += '<p>' + title + ' · ' + quantity + ' · bleibt fest</p>'
+            line_id = 'position-' + str(n)
+            chosen = remembered_photos.get(line_id, '')
+            suggested = portal_product_photos.suggested_example(item, n, offer)
+            preselect = bool(suggested and portal_product_photos.suggested_selection(item, saved, chosen))
             if portal_product_photos.illustration(item.get('title') or '') == 'techniker':
-                rows += ('<label>Bild für ' + title + ' <select name="product_photo:position-' + str(n) + '">'
-                         '<option value="">Ohne Bild</option><option value="@illustration">Techniker · Beispielabbildung</option>'
-                         '</select></label>')
+                none = '@none' if suggested else ''
+                fallback = article_photos.get(line_id) if portal_product_photos.mount_article_photo(item) else None
+                selected = ' selected' if preselect else ''
+                image_option = (f'<option value="@article:{clean(fallback)}"{selected}>Freigegebenes Montagefoto · Beispielabbildung</option>'
+                                if fallback else '<option value="@illustration"' + selected + '>Techniker · Beispielabbildung</option>')
+                rows += ('<label>Bild für ' + title + ' <select name="product_photo:' + line_id + '">'
+                         '<option value="' + none + '">Ohne Bild</option>' + image_option + '</select></label>')
             elif portal_product_photos.device_item(item) and category(item.get('title') or '') != 'service':
-                line_id = 'position-' + str(n)
-                chosen = remembered_photos.get(line_id, '')
                 automatic = product_visual(item.get('title') or '', item.get('description') or '')
                 default_label = 'Automatische Modellabbildung verwenden' if automatic else 'Kein eindeutiges Modellbild – geprüftes Produktfoto wählen'
                 if portal_product_photos.recorder_title(item.get('title')):
@@ -583,19 +591,20 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                 options = '<option value="">' + clean(default_label) + '</option>'
                 fallback = article_photos.get(line_id)
                 if fallback:
-                    selected = ' selected' if not chosen else ''
+                    selected = ' selected' if chosen in ('', '@illustration') else ''
                     options += f'<option value="@article:{clean(fallback)}"{selected}>Freigegebenes Artikelbild verwenden</option>'
                 selected = ' selected' if chosen == portal_product_photos.NO_PHOTO else ''
                 options += f'<option value="@none"{selected}>Ohne Produktfoto</option>'
                 options += ''.join('<option value="' + clean(key) + '"' + (' selected' if key == chosen else '') + '>' + clean(image.get('title') or 'Bibliotheksbild') + '</option>' for key, image in product_assets.items())
                 if portal_product_photos.illustration(item.get('title') or '') == 'anschlussdose':
                     options += '<option value="@illustration">Anschlussdose · Beispielabbildung</option>'
-                elif not chosen and not fallback and not automatic:
-                    device_example = portal_product_photos.device_example(item, n, offer)
+                elif chosen in ('', '@illustration') and not fallback and not automatic:
+                    device_example = suggested or portal_product_photos.device_example(item, n, offer)
                     if device_example:
-                        label = {'rauchmelder': 'Rauchmelder', 'schliesszylinder': 'Elektronischer Schließzylinder'}[device_example]
-                        options += '<option value="@illustration">' + label + ' · Beispielabbildung</option>'
-                preview_key = '' if chosen == portal_product_photos.NO_PHOTO else chosen or fallback
+                        label = portal_product_photos.EXAMPLE_LABELS[device_example]
+                        selected = ' selected' if preselect else ''
+                        options += '<option value="@illustration"' + selected + '>' + label + ' · Beispielabbildung</option>'
+                preview_key = '' if chosen in (portal_product_photos.NO_PHOTO, '@illustration') else chosen or fallback
                 preview = '<img style="max-width:120px;max-height:120px" alt="Intern zu prüfende Produktabbildung"' + (' src="' + clean(ingress('materials/' + preview_key)) + '"' if preview_key else ' hidden') + '>'
                 rows += '<div class="field"><label>Geprüftes Produktbild für ' + title + '</label><select name="product_photo:' + line_id + '" data-product-photo-select data-preview-base="' + clean(ingress('materials/')) + '">' + options + '</select>' + preview + '</div>'
             if str(item.get('optional') or '0') == '1':

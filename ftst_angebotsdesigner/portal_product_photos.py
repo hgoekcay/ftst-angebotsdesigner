@@ -28,7 +28,11 @@ def approved_article_photo(images, article_id, item):
         return None
     exact = dict(article_id=article_id, title=item.get('title') or '',
                  description=item.get('description') or '')
-    matches = [key for key, image in images.items() if image.get('article_approval') == exact]
+    def comparable(approval):
+        if isinstance(approval, dict) and mount_article_photo(item):
+            return dict(approval, description=str(approval.get('description') or '').replace('\r\n', '\n'))
+        return approval
+    matches = [key for key, image in images.items() if comparable(image.get('article_approval')) == comparable(exact)]
     return matches[0] if len(matches) == 1 else None
 
 
@@ -46,7 +50,7 @@ def remembered(store, identity, offer):
     for n, item in enumerate(offer.get('items') or [], 1):
         entry = saved.get('position-' + str(n))
         if (isinstance(entry, dict) and entry.get('product_identity') == product_identity(item)
-                and (entry.get('asset_id') in images or entry.get('asset_id') == NO_PHOTO)):
+                and (entry.get('asset_id') in images or entry.get('asset_id') in (NO_PHOTO, '@illustration'))):
             result['position-' + str(n)] = entry['asset_id']
     return result
 
@@ -159,6 +163,73 @@ SMOKE_CONFLICT = re.compile(
     r'multisensor|mehrkriter|kombimelder|gasmelder|fireprotect|fire-protect')
 
 
+EXAMPLE_LABELS = {
+    'vorhangmelder': 'Vorhang-Bewegungsmelder', 'aussenmelder-foto': 'Außenmelder mit Kamera',
+    'bewegungsmelder': 'Bewegungsmelder', 'oeffnungsmelder': 'Öffnungsmelder',
+    'aussenbedienteil': 'Außenbedienteil', 'einzelkamera': 'Überwachungskamera',
+    'rauchmelder': 'Rauchmelder', 'schliesszylinder': 'Elektronischer Schließzylinder',
+}
+AJAX_EXAMPLES = {
+    'motionprotect curtain': 'vorhangmelder', 'motioncam outdoor jeweller': 'aussenmelder-foto',
+    'superior motionprotect jeweller': 'bewegungsmelder', 'superior doorprotect plus jeweller': 'oeffnungsmelder',
+    'keypad outdoor jeweller': 'aussenbedienteil',
+}
+SINGLE_CAMERA = re.compile(
+    r'(?:full hd (?:dome innen|aussen) kamera(?: rund)? (?:2,8(?: ?- ?12)?(?:mm)?)(?: fix| netzwerk| m)?'
+    r'|full hd ptz kamera 30x af-zoom objektiv'
+    r'|(?:(?:5|8)mp dome|5mp bullet)kamera mit fixobjektiv [23],[68]mm(?: tag/nacht mit ki \(personenerkennung, fahrzeugerkennung\))?'
+    r'|fisheye ip-kamera 5 megapixel|8mp panoramische dual-objektiv smart-light ip-kamera mit zwei-wege-audio(?: 180°)?'
+    r'|(?:ip[- ]|bullet[- ]|dome[- ]|ptz[- ])kamera)')
+NON_SINGLE = re.compile(r'\b(?:sets?|kits?|bundle|paket|pauschale|systempaket|komplettset|komplettsystem)\b|'
+                        r'halterung für|ersatzteil für|montagesatz|\b(?:set|kit)[- ](?:mit|aus)\b')
+DEVICE_CONFLICT = re.compile(
+    r'\b(?:nur|lediglich|ausschliesslich) (?:eine? |die |der |das )?(?:zubehör|halterung|sockel|montageplatte|ersatzteil|adapter)|'
+    r'\bohne (?:kamera|melder|rekorder|recorder|bedienteil)\b|'
+    r'\b(?:inklusive|inkl\.?|mit|enthält|besteht aus) (?:[2-9]\d*|zwei|drei|vier|mehreren?) (?:kameras|melder[n]?|rekorder[n]?)\b')
+NON_MOUNT_WORK = re.compile(
+    r'demontage|wartungspauschale|fahrtkostenpauschale|'
+    r'\b(?:nur|lediglich|ausschliesslich|reine) (?:anfahrt|fahrtkosten|fahrt|wartung|entsorgung)\b')
+
+
+def single_device_conflict(title, description):
+    text = (title + ' ' + description).casefold()
+    return NON_SINGLE.search(text) or DEVICE_CONFLICT.search(text)
+
+
+MOUNT_TITLE = re.compile(r'(?:montage|montageleistung)(?: (?:der |von )?(?:videoüberwachung|videoanlage|kameras|videoüberwachungsanlage))?')
+
+
+def suggested_example(item, position, offer):
+    title = ' '.join(str(item.get('title') or '').casefold().split())
+    description = str(item.get('description') or '').casefold()
+    if single_device_conflict(title, description) or 'pausch' in str(item.get('unit') or '').casefold():
+        return None
+    if MOUNT_TITLE.fullmatch(title) or (title == 'dienstleistung techniker' and 'montage von sicherheitstechnik' in description):
+        return None if NON_MOUNT_WORK.search(description) or 'pauschale' in description else 'techniker'
+    if not device_item(item) or position in offer.get('_non_device_photo_lines', ()) or ACCESSORY_OR_WORK.search(title):
+        return None
+    plain = title.removeprefix('ajax ').removesuffix(' weiss').removesuffix(' white')
+    if plain in AJAX_EXAMPLES and not re.search(r'\b(?:schwarz\w*|black|fibra)\b', description) and (title.endswith((' weiss', ' white')) or plain == 'motionprotect curtain'):
+        return AJAX_EXAMPLES[plain]
+    if SINGLE_CAMERA.fullmatch(title):
+        return 'einzelkamera'
+    return None
+
+
+def mount_article_photo(item):
+    return (str(item.get('title') or '').strip().casefold() in {'dienstleistung techniker', 'montageleistung'}
+            and suggested_example(item, 0, {}) == 'techniker')
+
+
+def suggested_selection(item, saved, remembered_choice):
+    if remembered_choice:
+        return remembered_choice == '@illustration'
+    if not saved:
+        return True
+    old = saved.get('original_offer', {}).get('items')
+    return isinstance(old, list) and all(product_identity(previous) != product_identity(item) for previous in old)
+
+
 def device_example(item, position, offer):
     if not device_item(item) or position in offer.get('_non_device_photo_lines', ()):
         return None
@@ -185,20 +256,30 @@ def apply(store, identity, offer, snapshot, choices, is_service):
     previous_choices = None
     for n, item in enumerate(offer.get('items') or [], 1):
         line_id = 'position-' + str(n)
+        mount_photo = mount_article_photo(item) and line_id in defaults
+        if mount_photo and choices.get(line_id) == '@article:' + defaults[line_id]:
+            allowed[line_id] = item
         if choices.get(line_id) == '@illustration':
+            if mount_photo:
+                raise ValueError('Das freigegebene Montagebild hat Vorrang.')
+            suggested = suggested_example(item, n, offer)
             kind = illustration(item.get('title') or '')
             if not kind and line_id in allowed and line_id not in defaults:
-                kind = device_example(item, n, offer)
+                kind = suggested or device_example(item, n, offer)
                 if kind:
                     if previous_choices is None:
                         previous_choices = remembered(store, identity, offer)
                     line = lines[line_id]
                     target = next(o for o in line['options'] if o['id'] == line['selected_option']) if line['editable'] else line
-                    if line_id in previous_choices or target.get('product_image_id') or target.get('product_photo_id'):
+                    if previous_choices.get(line_id) not in (None, '@illustration') or target.get('product_image_id') or target.get('product_photo_id'):
                         raise ValueError('Die bestehende Bildentscheidung hat Vorrang.')
             if not kind:
                 raise ValueError('Für diese Position ist keine Beispielabbildung verfügbar.')
             examples[line_id] = kind
+            if suggested:
+                binding[line_id] = dict(product_identity=product_identity(item), asset_id='@illustration')
+        elif choices.get(line_id) == NO_PHOTO and suggested_example(item, n, offer) == 'techniker':
+            allowed[line_id] = item
     choices = {key: value for key, value in choices.items() if key not in examples}
     if not set(choices) <= set(allowed):
         raise ValueError('Produktbilder dürfen nur vorhandenen Gerätepositionen zugeordnet werden.')
@@ -227,17 +308,22 @@ def apply(store, identity, offer, snapshot, choices, is_service):
         photo_id = 'product-' + str(len(descriptors) + 1)
         data = normalized_png(images[asset_id]['path'])
         item, line = allowed[line_id], lines[line_id]
-        caption = 'Freigegebenes Produktbild: ' + str(item.get('title') or 'Komponente')
+        mount_photo = mount_article_photo(item)
+        caption = 'Beispielabbildung' if mount_photo else 'Freigegebenes Produktbild: ' + str(item.get('title') or 'Komponente')
         descriptors.append(dict(id=photo_id, caption=caption[:300]))
         payload[photo_id] = data
         target = next(option for option in line['options'] if option['id'] == line['selected_option']) if line['editable'] else line
         target.pop('product_image_id', None)
         target.pop('product_image_note', None)
         target['product_photo_id'] = photo_id
+        if mount_photo:
+            target['product_image_note'] = 'Beispielabbildung'
+            binding[line_id] = dict(product_identity=product_identity(item), asset_id='@illustration')
         if not automatic:
             binding[line_id] = dict(product_identity=product_identity(item), asset_id=asset_id)
     excluded = {'position-' + str(n) for n, item in enumerate(offer.get('items') or [], 1)
-                if not device_item(item) or is_service(item.get('title') or '')}
+                if (not device_item(item) or n in offer.get('_non_device_photo_lines', ()) or is_service(item.get('title') or '')
+                    or single_device_conflict(item.get('title') or '', item.get('description') or ''))}
     add_recorder_example(snapshot, descriptors, payload, recorder_display_file(store), excluded | suppressed)
     illustration_ids = {}
     for line_id, kind in examples.items():

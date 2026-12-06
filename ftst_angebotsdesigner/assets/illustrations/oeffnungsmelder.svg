@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Zweiteiliger Öffnungsmelder – Beispielabbildung</title>
+  <rect width="640" height="300" fill="#fff"/>
+  <g stroke="#364449" fill="#f2f6f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="247" y="47" width="67" height="146" rx="18"/><rect x="345" y="70" width="43" height="100" rx="13" fill="#e5edee"/><path d="M265 115h30m61 0h21" stroke="#7f969a"/><path d="M322 115h15" stroke="#8ba0a2" stroke-dasharray="3 5"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449">Beispielabbildung</text>
+</svg>
