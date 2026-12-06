@@ -167,6 +167,30 @@ def register(app, base, ingress, escape, get_store, types, get_offer=None):
                 abort(409)
         return redirect(ingress('materials'))
 
+    @app.route('/company/quote-articles', methods=['GET', 'POST'])
+    def quote_articles():
+        from quote_drafts import hidden_numbers
+        store, owner = get_store(), account()
+        csrf = session.setdefault('quote_articles_csrf', secrets.token_urlsafe(32))
+        if request.method == 'POST':
+            if (request.form.get('account') != owner
+                    or not hmac.compare_digest(csrf.encode(), request.form.get('csrf', '').encode())):
+                abort(403)
+            number = request.form.get('number', '').strip()
+            action = request.form.get('action')
+            if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._/-]{0,63}', number) or action not in ('hide', 'show'):
+                abort(400)
+            store.put_record(owner, 'quote_article_visibility', number, {'hidden': action == 'hide'})
+            return redirect(ingress('company/quote-articles'))
+        hidden = ', '.join(escape(n) for n in sorted(hidden_numbers(store, owner))) or 'Keine'
+        return base('Artikelauswahl', f'<section class="card"><h1>Artikelauswahl für neue Positionen</h1>'
+                    f'<p>Ausgeblendete Artikelnummern: {hidden}</p><form method="post">'
+                    f'<input type="hidden" name="csrf" value="{escape(csrf)}">'
+                    f'<input type="hidden" name="account" value="{escape(owner)}">'
+                    '<label>Billomat-Artikelnummer <input name="number" required maxlength="64"></label>'
+                    '<button class="btn" name="action" value="hide">Ausblenden</button> '
+                    '<button class="btn light" name="action" value="show">Wieder anzeigen</button></form></section>')
+
     @app.route('/company', methods=['GET', 'POST'])
     def company():
         store = get_store()
@@ -199,7 +223,7 @@ def register(app, base, ingress, escape, get_store, types, get_offer=None):
         notice = '<p class="success">Firmendaten gespeichert.</p>' if request.args.get('saved') else ''
         if error:
             notice = '<p role="alert">' + escape(error) + '</p>'
-        return base('Firmendaten', f'<div class="back"><a href="{ingress()}">← Startseite</a></div><div class="card"><h1>Firmendaten & Logo</h1>{notice}<p>Adresse, Kontakt und Bankverbindung erscheinen in der Fußzeile jeder PDF-Seite. Bitte die Bankdaten vor der Verwendung prüfen. Das FT-Firmenlogo mit ® ist hinterlegt; FTronics steht als Produktmarke bereit.</p><form method="post"><input type="hidden" name="csrf" value="{escape(csrf)}">{fields}<label for="logo">Logo</label><select name="logo" id="logo">{options}</select><p><button class="btn">Speichern</button><a class="btn light" href="{ingress("materials")}">Fotos verwalten</a></p></form></div>'), (400 if error else 200)
+        return base('Firmendaten', f'<div class="back"><a href="{ingress()}">← Startseite</a></div><div class="card"><h1>Firmendaten & Logo</h1>{notice}<p>Adresse, Kontakt und Bankverbindung erscheinen in der Fußzeile jeder PDF-Seite. Bitte die Bankdaten vor der Verwendung prüfen. Das FT-Firmenlogo mit ® ist hinterlegt; FTronics steht als Produktmarke bereit.</p><form method="post"><input type="hidden" name="csrf" value="{escape(csrf)}">{fields}<label for="logo">Logo</label><select name="logo" id="logo">{options}</select><p><button class="btn">Speichern</button><a class="btn light" href="{ingress("materials")}">Fotos verwalten</a><a class="btn light" href="{ingress("company/quote-articles")}">Artikelauswahl verwalten</a></p></form></div>'), (400 if error else 200)
 
     @app.route('/materials', methods=['GET', 'POST'])
     def materials():

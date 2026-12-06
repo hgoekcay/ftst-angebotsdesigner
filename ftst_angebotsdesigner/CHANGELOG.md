@@ -1,3 +1,7 @@
+## 0.27.25
+
+- Unter Firmendaten lassen sich Artikelnummern je Konto für neue Angebotspositionen ausblenden und wieder anzeigen. Gespeicherte Kalkulationen bleiben erhalten.
+
 ## 0.27.21
 
 ## 0.27.24

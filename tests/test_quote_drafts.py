@@ -186,3 +186,62 @@ def test_tax_confirmation_does_not_hide_missing_article_selections(draft):
     assert any('Steuerregel' in p for p in result['problems'])
     assert 'Position 1: Artikel auswählen.' in result['problems']
 
+
+
+def test_retired_camera_choices_preserve_historic_calculation(draft):
+    base = draft['catalog']['articles'][0]
+    rows = [dict(base, id=i, article_number=n, title='Bulletkamera')
+            for i, n in [('21', 'TEST-ALT-A'), ('22', 'TEST-ALT-B'), ('23', 'TEST-NEU')]]
+    assert [a['id'] for a in candidates('Bulletkamera', rows, {'TEST-ALT-A', 'TEST-ALT-B'})] == ['23']
+    original_total = calculate(draft)['total']
+    draft['catalog']['articles'] += rows
+    draft['rows'][0]['article_id'] = '21'
+    assert calculate(draft)['total'] == original_total
+
+
+def test_hidden_numbers_ui_is_reversible_and_account_bound(isolated_storage, monkeypatch):
+    monkeypatch.setenv('BILLOMAT_ID', 'qa')
+    client = module.app.test_client()
+    url = '/company/quote-articles'
+    assert url in client.get('/company').text
+    page = client.get(url)
+    token = re.search(r'name="csrf" value="([^"]+)"', page.text)[1]
+    data = dict(number='TEST-ALT-A', action='hide', account='qa', csrf=token)
+    assert client.post(url, data=dict(data, csrf='invalid')).status_code == 403
+    assert client.post(url, data=data).status_code == 302
+    assert 'Ausgeblendete Artikelnummern: TEST-ALT-A' in client.get(url).text
+    monkeypatch.setenv('BILLOMAT_ID', 'other')
+    assert client.post(url, data=data).status_code == 403
+    assert 'Ausgeblendete Artikelnummern: Keine' in client.get(url).text
+    monkeypatch.setenv('BILLOMAT_ID', 'qa')
+    assert client.post(url, data=dict(data, action='show')).status_code == 302
+    assert 'Ausgeblendete Artikelnummern: Keine' in client.get(url).text
+
+
+def test_chat_keeps_historical_choice_only_on_original_row():
+    from offer_chat import make_draft
+    catalog = dict(data=dict(articles=[dict(id='11', title='Kamera', article_number='ALT'),
+                                       dict(id='12', title='Kamera', article_number='NEU')], clients=[]), at='now')
+    rows = [dict(description='Kamera', quantity=1)] * 2
+    state = dict(rows=rows, name='', title='Test')
+    old = dict(rows=[dict(description='Kamera', article_id='11')])
+    draft = make_draft(state, {}, old, catalog, {'ALT'})
+    assert [r['article_id'] for r in draft['rows']] == ['11', '12']
+
+
+def test_new_draft_selector_and_post_use_hidden_numbers(monkeypatch, catalog):
+    monkeypatch.setenv('BILLOMAT_ID', 'demo')
+    monkeypatch.setenv('BILLOMAT_API_KEY', 'test-only')
+    monkeypatch.setattr(BillomatClient, 'draft_catalog', lambda self: deepcopy(catalog))
+    module.offer_store().put_record('demo', 'quote_article_visibility', 'ART-1', {'hidden': True})
+    client = module.app.test_client()
+    location = client.post('/projects', data=dict(title='Test', notes='1 Hub')).headers['Location']
+    url = location + '/quote'
+    assert client.post(url, data=dict(action='catalog', revision='')).status_code == 302
+    page = client.get(url).text
+    assert 'ART-1 · Hub' not in page
+    revision = re.search(r'name="revision" value="([^"]+)"', page)[1]
+    response = client.post(url, data=dict(action='save', revision=revision, client_id='3',
+                                         description='Hub', quantity='1', article_id='1'))
+    assert response.status_code == 400
+    assert 'Altartikel' in response.text
