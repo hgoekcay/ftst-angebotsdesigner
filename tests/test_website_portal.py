@@ -434,3 +434,14 @@ def test_fixed_hardware_also_gets_product_image():
     assert not snap['lines'][0]['editable']
     assert snap['lines'][0]['product_image_id'] == 'ax-door-protect-w'
     assert snap['lines'][0]['product_image_note'].startswith('Beispielabbildung')
+
+
+@pytest.mark.parametrize(('title', 'description'), [
+    ('MotionProtect Curtain', 'weiß'),
+    ('MOTION-PROTECT-PLUS/Bewegungsmelder', 'MotionProtect S Plus, weiß'),
+    ('STREET-SIREN/Außensirene', 'schwarz mit Halterung für eine Markenblende'),
+    ('Ajax StreetSiren', 'DoubleDeck'),
+])
+def test_unconfirmed_variant_has_no_automatic_image(title, description):
+    from website_portal import product_visual
+    assert product_visual(title, description) == {}

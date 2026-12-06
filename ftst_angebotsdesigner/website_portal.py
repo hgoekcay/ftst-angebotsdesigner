@@ -279,6 +279,8 @@ def snapshot(offer, revision, editable_ids=(), extra_articles=()):
                         manufacturer='Ajax', supplier_sku='', variant='', color='',
                         effective_unit_net=money(article['sales_price']))]
         photo = product_image(title)
+        if photo and not product_image(title, article.get('description') or ''):
+            photo = None
         if photo: options[0]['product_image_id'] = photo
         lines.append(dict(id='article-' + aid, title=title, description=article.get('description') or '',
                           quantity='0', unit=article['unit'], unit_net=money(article['sales_price']),
@@ -313,6 +315,12 @@ def product_image(title, description=''):
     # Exact advertised model/colour only. Similar models must not share a guessed photo.
     t = re.sub(r'[^a-z0-9]+', '', title.lower().replace('weiß', 'weiss'))
     color_text = (title + ' ' + (description or '')).lower().replace('ß', 'ss')
+    variant = re.sub(r'[^a-z0-9]+', '', color_text)
+    if ('motionprotect' in t and any(marker in variant for marker in
+                                     ('motionprotectcurtain', 'motionprotectsplus'))):
+        return None
+    if 'streetsiren' in t and any(marker in variant for marker in ('doubledeck', 'markenblende')):
+        return None
     white = bool(re.search(r'\b(?:weiss[a-z]*|white)\b', color_text))
     black = bool(re.search(r'\b(?:schwarz[a-z]*|black)\b', color_text))
     if white == black: return None
