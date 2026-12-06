@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Einzelkamera, schematisches Objektivsymbol – Beispielabbildung</title>
+  <rect width="640" height="300" fill="#fff"/>
+  <g stroke="#364449" fill="#f2f6f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M232 88V62h28m120 0h28v26m0 62v26h-28m-120 0h-28v-26" fill="none" stroke="#80979c" stroke-width="5"/><circle cx="320" cy="119" r="77" fill="#e0eaec"/><circle cx="320" cy="119" r="58" fill="#afc3c7"/><circle cx="320" cy="119" r="37" fill="#49616a"/><circle cx="320" cy="119" r="22" fill="#293f48"/><circle cx="310" cy="109" r="7" fill="#c6dbdf" stroke="none"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449">Beispielabbildung</text>
+</svg>

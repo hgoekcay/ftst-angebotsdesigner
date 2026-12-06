@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Vorhangbewegungsmelder – Beispielabbildung</title>
+  <rect width="640" height="300" fill="#fff"/>
+  <g stroke="#364449" fill="#f2f6f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="244" y="39" width="49" height="152" rx="15"/><rect x="257" y="70" width="23" height="67" rx="8" fill="#beced1"/><path d="M307 89l77-33v133l-77-44z" fill="#e4edef" stroke="#99acb0" stroke-dasharray="5 6"/><path d="M322 89v56m20-65v75m20-83v91" stroke="#abbcc0" stroke-width="2"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449">Beispielabbildung</text>
+</svg>

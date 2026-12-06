@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Außenbewegungsmelder mit Fotoverifikation – Beispielabbildung</title>
+  <rect width="640" height="300" fill="#fff"/>
+  <g stroke="#364449" fill="#f2f6f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M270 48q0-10 12-10h76q12 0 12 10v137q0 17-17 17h-66q-17 0-17-17z"/><path d="M259 52l11-22h100l11 22z" fill="#cddadd"/><circle cx="320" cy="83" r="18" fill="#70888d"/><circle cx="320" cy="83" r="10" fill="#34484f"/><rect x="287" y="115" width="66" height="62" rx="18" fill="#d6e2e3"/><path d="M293 138h54m-53 15h52" stroke="#92a8ad"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#364449">Beispielabbildung</text>
+</svg>

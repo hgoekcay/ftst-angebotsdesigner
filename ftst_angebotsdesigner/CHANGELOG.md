@@ -1,4 +1,9 @@
 
+## 0.27.29
+
+Bei neuen Positionen schlägt die Bildauswahl eigene, gekennzeichnete Beispielabbildungen für einzelne Kameras, fünf Alarmgeräte und Montage vor. Freigegebene Artikelbilder und gespeicherte Bildentscheidungen haben Vorrang. Die gewählte Abbildung wird für Portal und PDF in der neuen Freigabe gespeichert.
+
+
 ## 0.27.28
 
 Geräte-E-Mails mit persönlichem Angebotslink prüfen den Text und die gespeicherte Frist vor der PDF-Übergabe. Änderungen mit abweichender Frist benötigen eine neue sichtbare Prüfung.
