@@ -293,6 +293,12 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                 values = dict(values, text=email_with_link(values.get('text', ''), offer))
             except StaleOfferLink as exc:
                 error = str(exc)
+            if request.accept_mimetypes.best == 'application/json':
+                submitted = request.form.get('text', '').replace('\r\n', '\n')
+                checked = values.get('text', '').replace('\r\n', '\n')
+                if error or submitted != checked:
+                    return {'reviewed': False}, 409, {'Cache-Control': 'no-store'}
+                return {'reviewed': True, 'expires_at': offer.get('customer_portal_expires_at')}, 200, {'Cache-Control': 'no-store'}
         elif request.method == 'POST':
             try:
                 validate(values)

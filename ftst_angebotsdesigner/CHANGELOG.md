@@ -1,3 +1,8 @@
+
+## 0.27.28
+
+Geräte-E-Mails mit persönlichem Angebotslink prüfen den Text und die gespeicherte Frist vor der PDF-Übergabe. Änderungen mit abweichender Frist benötigen eine neue sichtbare Prüfung.
+
 ## 0.27.27
 
 - Angebots-E-Mails zeigen am persönlichen Link den gespeicherten Ablaufzeitpunkt in deutscher Ortszeit. Die Frist beginnt beim Erstellen der E-Mail nicht erneut.

@@ -1,5 +1,10 @@
 # ATLAS and FTST project state
 
+## Angebotsdesigner 0.27.28
+
+Geräte-E-Mails mit persönlichem Angebotslink prüfen den Text und die gespeicherte Frist vor der PDF-Übergabe. Änderungen mit abweichender Frist benötigen eine neue sichtbare Prüfung.
+
+
 ## Local project overview slice — 2026-11-18
 
 Prepared on isolated branch `feat/project-operations-overview`, base

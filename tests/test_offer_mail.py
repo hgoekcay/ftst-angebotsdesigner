@@ -72,6 +72,31 @@ def test_edit_handoff_keeps_empty_address_and_checks_identity(client):
     assert client.post('/offer/42/email', data=data).status_code == 400
 
 
+def test_device_email_review_checks_latest_offer_without_creating_delivery(client, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from uuid import uuid4
+    from offer_delivery import email_with_link
+
+    url = 'https://portal.example/angebot/' + str(uuid4()) + '#' + 't' * 43
+    end = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
+    portal = dict(customer_portal_url=url, customer_portal_expires_at=end)
+    monkeypatch.setattr(module.website_portal, 'attach', lambda store, account, offer: dict(offer, **portal))
+    monkeypatch.setattr(offer_smtp, 'deliver', lambda *a: pytest.fail('Device review must not send'))
+    data = dict(fields(client), action='edit', text=email_with_link('Guten Tag', portal))
+    def review():
+        return client.post('/offer/42/email', data=data, headers={'Accept': 'application/json'})
+
+    assert review().json == {'reviewed': True, 'expires_at': end}
+    data['text'] = url
+    assert review().status_code == 409
+    data['text'] = email_with_link('Guten Tag', portal)
+    portal.clear()
+    assert review().status_code == 409
+    data['csrf'] = 'invalid'
+    assert review().status_code == 400
+    assert not module.offer_store().records('test', offer_mail.KIND)
+
+
 def test_preview_has_real_pdf_inline_logo_and_safe_html(client):
     url = prepared(client)
     eml = client.get(url + '/eml')
