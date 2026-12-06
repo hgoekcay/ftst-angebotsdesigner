@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Wassermelder – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M245 146l75-23 78 23-74 25z" fill="#dae6e8"/><path d="M245 146v21l79 25 74-24v-22l-74 25z" fill="#c4d4d7"/><path d="M320 44q-24 32-24 45a24 24 0 0 0 48 0q0-13-24-45z" fill="#d3e3e5"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

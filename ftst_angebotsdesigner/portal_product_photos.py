@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from PIL import Image, ImageOps
 from asset_library import catalog
+import catalog_illustrations
 
 KIND = 'website_portal_product_photos'
 TARGET_BYTES = 128 * 1024
@@ -164,6 +165,7 @@ SMOKE_CONFLICT = re.compile(
 
 
 EXAMPLE_LABELS = {
+    **catalog_illustrations.LABELS, 'anschlussdose': 'Kamera-Anschlussdose',
     'vorhangmelder': 'Vorhang-Bewegungsmelder', 'aussenmelder-foto': 'Außenmelder mit Kamera',
     'bewegungsmelder': 'Bewegungsmelder', 'oeffnungsmelder': 'Öffnungsmelder',
     'aussenbedienteil': 'Außenbedienteil', 'einzelkamera': 'Überwachungskamera',
@@ -206,14 +208,18 @@ def suggested_example(item, position, offer):
         return None
     if MOUNT_TITLE.fullmatch(title) or (title == 'dienstleistung techniker' and 'montage von sicherheitstechnik' in description):
         return None if NON_MOUNT_WORK.search(description) or 'pauschale' in description else 'techniker'
-    if not device_item(item) or position in offer.get('_non_device_photo_lines', ()) or ACCESSORY_OR_WORK.search(title):
+    if not device_item(item) or position in offer.get('_non_device_photo_lines', ()):
+        return None
+    if title == 'halterung/abzweigdose für kamera rund':
+        return 'anschlussdose'
+    if ACCESSORY_OR_WORK.search(title):
         return None
     plain = title.removeprefix('ajax ').removesuffix(' weiss').removesuffix(' white')
     if plain in AJAX_EXAMPLES and not re.search(r'\b(?:schwarz\w*|black|fibra)\b', description) and (title.endswith((' weiss', ' white')) or plain == 'motionprotect curtain'):
         return AJAX_EXAMPLES[plain]
     if SINGLE_CAMERA.fullmatch(title):
         return 'einzelkamera'
-    return None
+    return catalog_illustrations.classify(title, description)
 
 
 def mount_article_photo(item):
@@ -264,6 +270,8 @@ def apply(store, identity, offer, snapshot, choices, is_service):
                 raise ValueError('Das freigegebene Montagebild hat Vorrang.')
             suggested = suggested_example(item, n, offer)
             kind = illustration(item.get('title') or '')
+            if suggested == 'anschlussdose':
+                kind = None
             if not kind and line_id in allowed and line_id not in defaults:
                 kind = suggested or device_example(item, n, offer)
                 if kind:

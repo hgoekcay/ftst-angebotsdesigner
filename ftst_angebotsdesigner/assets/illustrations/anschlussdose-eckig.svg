@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Eckige Abzweigdose – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="245" y="41" width="151" height="153" rx="12" fill="#edf3f4"/><rect x="256" y="52" width="129" height="130" rx="8" fill="#e5eeee"/><circle cx="269" cy="66" r="3" fill="#c8d8db"/><circle cx="269" cy="170" r="3" fill="#c8d8db"/><circle cx="372" cy="66" r="3" fill="#c8d8db"/><circle cx="372" cy="170" r="3" fill="#c8d8db"/><path d="M237 94h8m-8 36h8m151-36h8m-8 36h8" fill="none" stroke="#43595f"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

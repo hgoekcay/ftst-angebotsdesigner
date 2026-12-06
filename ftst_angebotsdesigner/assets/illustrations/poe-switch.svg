@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>PoE-Netzwerkswitch – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="186" y="92" width="268" height="81" rx="6" fill="#edf3f4"/><path d="M187 111h265" fill="none" stroke="#43595f"/><path d="M207 127h29v18h-7v6h-15v-6h-7z" fill="#9db3b8"/><path d="M248 127h29v18h-7v6h-15v-6h-7z" fill="#9db3b8"/><path d="M289 127h29v18h-7v6h-15v-6h-7z" fill="#9db3b8"/><text x="365" y="144" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">···</text><path d="M397 59l-21 31h17l-8 24 34-40h-20l7-15z" fill="#91a9ae"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

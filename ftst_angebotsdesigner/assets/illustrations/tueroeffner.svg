@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Elektrischer Türöffner im Schließblech – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="293" y="32" width="55" height="172" rx="4" fill="#edf3f4"/><circle cx="320" cy="47" r="3" fill="#899fa3"/><circle cx="320" cy="189" r="3" fill="#899fa3"/><rect x="299" y="76" width="46" height="80" rx="1" fill="#bbcdd1"/><path d="M307 84v51h28m-24-40h22" fill="none" stroke="#43595f"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

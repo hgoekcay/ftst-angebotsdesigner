@@ -596,7 +596,7 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                 selected = ' selected' if chosen == portal_product_photos.NO_PHOTO else ''
                 options += f'<option value="@none"{selected}>Ohne Produktfoto</option>'
                 options += ''.join('<option value="' + clean(key) + '"' + (' selected' if key == chosen else '') + '>' + clean(image.get('title') or 'Bibliotheksbild') + '</option>' for key, image in product_assets.items())
-                if portal_product_photos.illustration(item.get('title') or '') == 'anschlussdose':
+                if portal_product_photos.illustration(item.get('title') or '') == 'anschlussdose' and not suggested:
                     options += '<option value="@illustration">Anschlussdose · Beispielabbildung</option>'
                 elif chosen in ('', '@illustration') and not fallback and not automatic:
                     device_example = suggested or portal_product_photos.device_example(item, n, offer)

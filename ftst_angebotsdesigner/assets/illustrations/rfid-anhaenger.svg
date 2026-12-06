@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>RFID-Schlüsselanhänger – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M299 66q12-21 34-14l48 30q16 10 5 33l-39 65q-10 16-28 6l-50-31q-18-11-7-29z" fill="#dae6e8"/><circle cx="320" cy="73" r="6" fill="white"/><path d="M324 73q-40-12-26-38 18-23 39-4 14 15 2 28" fill="none" stroke="#43595f"/><path d="M310 108q14 7 15 20m-9-34q22 12 25 34" fill="none" stroke="#43595f"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

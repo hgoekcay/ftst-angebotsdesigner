@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Innensirene – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="264" y="61" width="112" height="121" rx="18" fill="#edf3f4"/><circle cx="320" cy="121" r="30" fill="#c8d8db"/><path d="M299 107h42" fill="none" stroke="#859ba0"/><path d="M299 116h42" fill="none" stroke="#859ba0"/><path d="M299 125h42" fill="none" stroke="#859ba0"/><path d="M299 134h42" fill="none" stroke="#859ba0"/><path d="M243 99q-12 21 0 43m154-43q12 21 0 43" fill="none" stroke="#43595f"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

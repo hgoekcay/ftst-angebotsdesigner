@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Funkfernbedienung mit vier Tasten – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="277" y="37" width="86" height="153" rx="22" fill="#edf3f4"/><circle cx="300" cy="78" r="10" fill="#c8d8db"/><circle cx="340" cy="78" r="10" fill="#c8d8db"/><circle cx="300" cy="115" r="10" fill="#c8d8db"/><circle cx="340" cy="115" r="10" fill="#c8d8db"/><path d="M311 164h18" fill="none" stroke="#43595f"/><path d="M312 188v8q8 18 16 0v-8" fill="none" stroke="#43595f"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

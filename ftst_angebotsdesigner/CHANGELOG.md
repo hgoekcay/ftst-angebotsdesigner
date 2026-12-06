@@ -1,4 +1,9 @@
 
+## 0.27.30
+
+Neue Einzelpositionen können anhand ihrer eindeutigen Bauart eigene schematische Abbildungen für Netzwerktechnik, Sprechstellen, Alarm-, Brand- und Zutrittsgeräte erhalten. Die Freigabe zeigt die Vorauswahl. Bestehende Artikelbilder, bewusste Abwahl und frühere Freigaben behalten Vorrang. Die Auswahl wird gemeinsam für Portal und PDFs eingefroren.
+
+
 ## 0.27.29
 
 Bei neuen Positionen schlägt die Bildauswahl eigene, gekennzeichnete Beispielabbildungen für einzelne Kameras, fünf Alarmgeräte und Montage vor. Freigegebene Artikelbilder und gespeicherte Bildentscheidungen haben Vorrang. Die gewählte Abbildung wird für Portal und PDF in der neuen Freigabe gespeichert.

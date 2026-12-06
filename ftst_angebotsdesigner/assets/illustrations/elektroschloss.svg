@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Elektrisches Türschloss, Funktionssymbol – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M245 71h126v102H245z" fill="#dae6e8"/><rect x="371" y="96" width="23" height="31" rx="3" fill="#8fa7ac"/><path d="M316 86l-25 35h18l-8 30 38-46h-20l8-19z" fill="#a1b7ba"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

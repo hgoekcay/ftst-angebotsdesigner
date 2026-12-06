@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Video-Türsprechstelle außen – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="268" y="31" width="104" height="171" rx="9" fill="#edf3f4"/><circle cx="320" cy="69" r="20" fill="#8ba3a8"/><circle cx="320" cy="69" r="10" fill="#42585d"/><path d="M299 106h42" fill="none" stroke="#859ba0"/><path d="M299 115h42" fill="none" stroke="#859ba0"/><path d="M299 124h42" fill="none" stroke="#859ba0"/><path d="M299 133h42" fill="none" stroke="#859ba0"/><circle cx="320" cy="171" r="13" fill="#c8d8db"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>

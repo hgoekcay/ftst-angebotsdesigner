@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <title>Elektrisch betätigtes Wasserabsperrventil – Beispielabbildung</title>
+  <rect width="640" height="300" fill="white"/>
+  <g stroke="#364449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="266" y="43" width="108" height="68" rx="12" fill="#edf3f4"/><rect x="302" y="111" width="36" height="26" rx="2" fill="#edf3f4"/><rect x="209" y="140" width="223" height="40" rx="4" fill="#edf3f4"/><circle cx="320" cy="159" r="34" fill="#c8d8db"/><path d="M299 164l41-13" fill="none" stroke="#43595f"/><path d="M221 141v39m10-39v39m178-39v39m10-39v39" fill="none" stroke="#43595f"/></g>
+  <text x="320" y="257" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="25" fill="#354b50" stroke="none">Beispielabbildung</text>
+</svg>
