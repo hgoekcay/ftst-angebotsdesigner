@@ -169,6 +169,8 @@ def _date(text):
 def _locale_amount(text):
     text = text.strip().replace(' ', '').replace('\u00a0', '')
     if ',' in text:
+        if not re.fullmatch(r'-?(?:\d+|\d{1,3}(?:\.\d{3})+),\d{1,2}', text):
+            raise BookkeepingError('Betragsformat nicht eindeutig.')
         text = text.replace('.', '').replace(',', '.')
     return _amount(text)
 
@@ -273,6 +275,69 @@ print(json.dumps({'text':'\n'.join(chunks)}, ensure_ascii=True))
 '''
 
 
+def _extract_image(path):
+    target = path.parent / 'scan'
+    try:
+        subprocess.run([sys.executable, '-I', str(Path(__file__).with_name('receipt_ocr.py')),
+                        str(path), str(target)], check=True, timeout=15,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        text = target.with_suffix('.txt').read_text(encoding='utf-8')
+    except (OSError, UnicodeError, subprocess.SubprocessError):
+        return {}, ['Lokale Bilderkennung nicht verfügbar oder Bild nicht lesbar. Bitte manuell prüfen.']
+    aliases = {'Datum': 'Rechnungsdatum', 'Belegdatum': 'Rechnungsdatum', 'Haendler': 'Lieferant',
+               'Händler': 'Lieferant', 'Brutto': 'Gesamtbetrag', 'Waehrung': 'Currency'}
+    for label, canonical in aliases.items():
+        text = re.sub(r'(?im)^' + label + r'(?=[ \t]*:)', canonical, text)
+    # A typical till receipt prints "SUMME EUR 52,80" or "SUMME 52,80 €".
+    # Normalize only the entire explicitly EUR-denominated total line. It then
+    # participates in the existing duplicate/conflict check like any other total.
+    amount = r'-?(?:\d+|\d{1,3}(?:\.\d{3})+),\d{2}|-?\d+\.\d{2}'
+    def till_total(match):
+        return 'Gesamtbetrag: ' + (match[1] or match[2]) + ' EUR'
+    text = re.sub(r'(?im)^[ \t]*SUMME(?:[ \t]*:[ \t]*|[ \t]+)'
+                  r'(?:(?:EUR|€)[ \t]*(' + amount + r')|(' + amount
+                  + r')[ \t]*(?:EUR|€))[ \t]*$', till_total, text)
+    fields = _extract_text(text)
+    # Only accept an explicit total with unambiguous thousands and decimal separators.
+    totals = re.findall(r'(?im)^(?:Bruttobetrag|Bruttosumme|Gesamtbetrag|Gross total)[: \t]+([^\n]+)$', text)
+    if len(totals) == 1:
+        match = re.fullmatch(r'(?:(EUR|€)\s*)?(-?(?:\d+|\d{1,3}(?:\.\d{3})+),\d{2}|-?\d+\.\d{2})(?:\s*(EUR|€))?', totals[0].strip())
+        if match:
+            if match[1] or match[3]:
+                if fields.get('currency', 'EUR') != 'EUR' or len(re.findall(r'(?im)^(?:Währung|Currency)\s*:', text)) > 1:
+                    fields.pop('currency', None)
+                    fields.pop('gross', None)
+                else:
+                    fields['currency'] = 'EUR'
+        else:
+            fields.pop('gross', None)
+    else:
+        fields.pop('gross', None)
+    labels = {'supplier':'Händler', 'invoice_date':'Belegdatum', 'gross':'Brutto', 'currency':'Währung'}
+    missing = [label for key, label in labels.items() if not fields.get(key)]
+    notes = ['OCR-Vorschläge am Original prüfen.']
+    if missing:
+        notes.append('Fehlt oder nicht eindeutig: ' + ', '.join(missing) + '. Bitte manuell prüfen.')
+    return fields, notes
+
+
+_EMPTY_PDF = 'PDF enthält keinen lesbaren Text; OCR oder manuelle Eingabe nötig.'
+
+
+def _review_pdf(path):
+    fields, notes = _extract_pdf(path)
+    if notes != [_EMPTY_PDF]:
+        return fields, notes
+    target = path.parent / 'page'
+    try:
+        subprocess.run([sys.executable, '-I', str(Path(__file__).with_name('receipt_ocr.py')),
+                        str(path), str(target), 'raster'], check=True, timeout=12,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError):
+        return {}, ['Scan-PDF nicht sicher lesbar. Nur einseitige Scans werden erkannt. Bitte manuell prüfen.']
+    return _extract_image(target.with_suffix('.png'))
+
+
 def _extract_pdf(path):
     try:
         run = subprocess.run([sys.executable, '-I', '-c', _PDF_SCRIPT, str(path)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=15, check=False)
@@ -280,7 +345,7 @@ def _extract_pdf(path):
             return {}, ['PDF-Texterkennung nicht verfügbar; Original manuell prüfen.']
         text = json.loads(run.stdout)['text']
         if not text.strip():
-            return {}, ['PDF enthält keinen lesbaren Text; OCR oder manuelle Eingabe nötig.']
+            return {}, [_EMPTY_PDF]
         return _extract_text(text), ['PDF-Felder sind Vorschläge und müssen am Original geprüft werden.']
     except (OSError, subprocess.TimeoutExpired, ValueError, KeyError, TypeError):
         return {}, ['PDF-Texterkennung fehlgeschlagen; Original manuell prüfen.']
@@ -420,13 +485,13 @@ class Bookkeeping:
             fields, notes = _extract_xml(data)
         elif mime == 'image/jpeg':
             if not data.startswith(b'\xff\xd8\xff'): raise BookkeepingError('JPEG-Kennung fehlt.')
-            notes = ['Bildbeleg: OCR noch nicht verfügbar; Angaben manuell erfassen.']
+            notes = ['Bildbeleg: Lokale OCR im Prüfdialog starten oder Angaben manuell erfassen.']
         elif mime == 'image/tiff':
             if not data.startswith((b'II*\x00', b'MM\x00*', b'II+\x00', b'MM\x00+')): raise BookkeepingError('TIFF-Kennung fehlt.')
-            notes = ['Bildbeleg: OCR noch nicht verfügbar; Angaben manuell erfassen.']
+            notes = ['TIFF-Beleg: Keine OCR verfügbar. Bitte manuell prüfen.']
         elif mime == 'image/png':
             if not data.startswith(b'\x89PNG\r\n\x1a\n'): raise BookkeepingError('PNG-Kennung fehlt.')
-            notes = ['Bildbeleg: OCR noch nicht verfügbar; Angaben manuell erfassen.']
+            notes = ['Bildbeleg: Lokale OCR im Prüfdialog starten oder Angaben manuell erfassen.']
         return self._store(user, data, filename, mime, source, fields, notes)
 
     @_locked
@@ -564,14 +629,14 @@ class Bookkeeping:
         if document is None:
             raise BookkeepingError('Beleg nicht gefunden.')
         data, filename, mime = document
-        if mime != 'application/pdf':
-            raise BookkeepingError('Erneute Texterkennung ist nur für PDF-Originale verfügbar.')
+        if mime not in ('application/pdf', 'image/png', 'image/jpeg'):
+            raise BookkeepingError('Texterkennung ist für PDF, PNG und JPEG verfügbar.')
         # get_document verifies owner, path, size and original hash first. Parse a
         # private temporary copy so even a concurrent file change cannot alter input.
         with tempfile.TemporaryDirectory(prefix='atlas-pdf-') as folder:
-            path = Path(folder) / 'original.pdf'
+            path = Path(folder) / ('original' + MIMES[mime])
             path.write_bytes(data)
-            fields, notes = _extract_pdf(path)
+            fields, notes = _review_pdf(path) if mime == 'application/pdf' else _extract_image(path)
         normalized = _fields(fields)
         allowed = {'supplier', 'invoice_number', 'invoice_date', 'currency', 'net', 'tax', 'gross'}
         return {'id': ident, 'suggestions': {key: normalized[key] for key in allowed if normalized[key]},
