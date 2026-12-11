@@ -1,11 +1,18 @@
 """Use synthetic OCR output to check conservative receipt total suggestions."""
+import importlib.util
 import sys
 from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).parents[2] / 'ftst_atlas'))
-from bookkeeping import _extract_image  # noqa: E402
+source = Path(__file__).parents[2] / 'ftst_atlas' / 'bookkeeping.py'
+spec = importlib.util.spec_from_file_location('atlas_receipt_till_total_bookkeeping', source)
+bookkeeping = importlib.util.module_from_spec(spec)
+sys.path.insert(0, str(source.parent))
+try:
+    spec.loader.exec_module(bookkeeping)
+finally:
+    sys.path.pop(0)
 
 
 @pytest.mark.parametrize(('lines', 'expected'), [
@@ -20,9 +27,9 @@ from bookkeeping import _extract_image  # noqa: E402
 ])
 def test_till_total_requires_one_unambiguous_eur_line(tmp_path, monkeypatch, lines, expected):
     image = tmp_path / 'fixture.jpg'
-    monkeypatch.setattr('bookkeeping.subprocess.run',
+    monkeypatch.setattr(bookkeeping.subprocess, 'run',
                         lambda *_, **__: (tmp_path / 'scan.txt').write_text(lines, encoding='utf-8'))
-    fields, _ = _extract_image(image)
+    fields, _ = bookkeeping._extract_image(image)
     assert fields.get('gross') == expected
     if expected:
         assert fields['currency'] == 'EUR'
