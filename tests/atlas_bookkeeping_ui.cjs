@@ -16,7 +16,8 @@ const context=vm.createContext({document:{getElementById:get,querySelector:()=>n
  if(path==='api/status')data={csrf_token:'test-csrf'};
  else if(path==='api/tasks')data={tasks:[]};
  else if(path==='api/bookkeeping/doc1')data=record;
- else if(path==='api/bookkeeping/doc2')data={...record,id:'doc2',mime:'image/png'};
+ else if(path==='api/bookkeeping/doc2')data={...record,id:'doc2',mime:'image/png',filename:'synthetic.png'};
+ else if(path==='api/bookkeeping/doc3')data={...record,id:'doc3',mime:'application/xml',filename:'synthetic.xml'};
  else if(path==='api/bookkeeping/doc1/extract'){if(waitExtract)await waitExtract;data={suggestions:{supplier:'<script>candidate only</script>'},notes:[],saved:false};}
  return{ok:true,status:200,json:async()=>data};
 },URLSearchParams,Date,Number,Object,Array,JSON,String,Promise,encodeURIComponent,setTimeout:()=>1,clearTimeout(){},console});
@@ -41,8 +42,10 @@ vm.runInContext(source.replace('loadStatus();loadTasks();','window.openRecordFor
  let release;waitExtract=new Promise(resolve=>release=resolve);
  const pending=get('bookkeeping-reextract').listeners.click();
  await context.window.openRecordForTest('doc2');
- assert.equal(get('bookkeeping-extraction-controls').hidden,true);
+ assert.equal(get('bookkeeping-extraction-controls').hidden,false,'PNG receipts also support local OCR');
  release();await pending;
  assert.equal(get('bookkeeping-suggestions').children.length,0,'Late extraction must not populate another record');
+ await context.window.openRecordForTest('doc3');
+ assert.equal(get('bookkeeping-extraction-controls').hidden,true,'XML must not offer image OCR');
  console.log('Bookkeeping extraction UI passed: explicit CSRF POST, no silent overwrite/save, safe text, fresh review on adoption, stale response isolation.');
 })().catch(error=>{console.error(error);process.exit(1);});
