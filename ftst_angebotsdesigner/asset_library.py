@@ -44,4 +44,6 @@ def catalog(store, identity):
         path = store.directory / 'images' / (key + '.png')
         if key not in result and path.is_file():
             result[key] = dict(record, path=str(path), bundled=False, plan_variant=True)
+            if result[key].pop('plan_editor', None):
+                result[key]['editable_plan'] = True
     return result

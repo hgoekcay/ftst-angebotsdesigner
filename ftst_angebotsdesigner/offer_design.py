@@ -32,7 +32,7 @@ class Photo(Flowable):
         self.width, self.height = width, height
         with PILImage.open(path) as source:
             photo = ImageOps.exif_transpose(source).convert('RGB')
-            # A reference occupies at most 82 mm; keep ample print resolution without
+            # Keep ample print resolution for a full-width plan without
             # embedding multi-megapixel lossless photos in every email attachment.
             photo.thumbnail((1800, 1800), PILImage.Resampling.LANCZOS)
             encoded = io.BytesIO()
@@ -319,26 +319,40 @@ def build(offer, escape, money, date_de, cname, position_photos=None):
     table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),PALE),('LINEBELOW',(0,0),(-1,-1),0.4,LINE),
                               ('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),2*mm),
                               ('RIGHTPADDING',(0,0),(-1,-1),2*mm),('TOPPADDING',(0,0),(-1,-1),4*mm),('BOTTOMPADDING',(0,0),(-1,-1),4*mm)]))
-    story += [table, Spacer(1,6*mm), p('Interner Kalkulationsentwurf. Keine Angebotsfreigabe, kein Kundenversand.' if is_draft else 'Maßgeblich sind die im Leistungsvorschlag aufgeführten Leistungen und Konditionen.', 'small')]
+    note = p('Interner Kalkulationsentwurf. Keine Angebotsfreigabe, kein Kundenversand.' if is_draft else 'Maßgeblich sind die im Leistungsvorschlag aufgeführten Leistungen und Konditionen.', 'small')
+    if position_photos and o.get('_reviewed_layout'):
+        # Keep the conditions with the price instead of orphaning them after a tall image table.
+        table.setStyle(TableStyle([('TOPPADDING', (0, 1), (-1, -1), 2.5*mm),
+                                   ('BOTTOMPADDING', (0, 1), (-1, -1), 2.5*mm)]))
+        story += [note, Spacer(1, 2*mm), table]
+    else:
+        story += [table, Spacer(1, 6*mm), note]
 
     # Protect legacy selections as well as current UI/API input at the last mile.
     images = list(o.get('reference_images') or [])[:MAX_REFERENCE_IMAGES]
     section_number = 3
     if images:
-        story += [PageBreak()] + section(f'{section_number:02d} · EINBLICKE IN UNSERE ARBEIT', 'Sicherheitstechnik in der Praxis.')
-        story += [p('Ausgewählte Bilder zu Ihrer Sicherheitslösung.', 'small'), Spacer(1, 5*mm)]
-        cards = []
-        for item in images:
-            category = str(item.get('category') or 'Projektfoto')
-            kind = str(item.get('kind') or '')
-            # Keep the provenance visible even when a category name is long.
-            label = kind + ' · ' + category if kind and kind != category else category
-            details = ' · '.join(str(item[key]) for key in ('place', 'object_type', 'description') if item.get(key))
-            captions = [reference_caption(label, styles['reference_label'], escape, 1),
-                        reference_caption(item.get('title'), styles['reference_title'], escape, 2),
-                        reference_caption(details, styles['reference_detail'], escape, 2)]
-            cards.append((Photo(item['path'], 44*mm), captions))
-        story += [ReferenceGrid(cards), Spacer(1, 5*mm)]
+        if len(images) == 1 and images[0].get('editable_plan') and images[0].get('plan_variant'):
+            # Only new, deliberately selected solo plans use the full print area.
+            story += [PageBreak()] + section(f'{section_number:02d} · KAMERAPLAN', 'Plan – geplante Kamerapositionen')
+            story += [p('Roter Punkt = Montageort. Rote Kante = gewählte Blickrichtung. '
+                        'Ohne rote Kante ist keine Richtung angegeben.', 'small'),
+                      Spacer(1, 5*mm), Photo(images[0]['path'], 132*mm, width=WIDTH), Spacer(1, 5*mm)]
+        else:
+            story += [PageBreak()] + section(f'{section_number:02d} · EINBLICKE IN UNSERE ARBEIT', 'Sicherheitstechnik in der Praxis.')
+            story += [p('Ausgewählte Bilder zu Ihrer Sicherheitslösung.', 'small'), Spacer(1, 5*mm)]
+            cards = []
+            for item in images:
+                category = str(item.get('category') or 'Projektfoto')
+                kind = str(item.get('kind') or '')
+                # Keep the provenance visible even when a category name is long.
+                label = kind + ' · ' + category if kind and kind != category else category
+                details = ' · '.join(str(item[key]) for key in ('place', 'object_type', 'description') if item.get(key))
+                captions = [reference_caption(label, styles['reference_label'], escape, 1),
+                            reference_caption(item.get('title'), styles['reference_title'], escape, 2),
+                            reference_caption(details, styles['reference_detail'], escape, 2)]
+                cards.append((Photo(item['path'], 44*mm), captions))
+            story += [ReferenceGrid(cards), Spacer(1, 5*mm)]
         services = Table([[p(value, 'service') for value in ('Beratung', 'Planung', 'Montage', 'Einweisung')]],
                          colWidths=[WIDTH/4]*4)
         services.setStyle(TableStyle([('LINEABOVE', (0, 0), (-1, 0), .5, LINE),

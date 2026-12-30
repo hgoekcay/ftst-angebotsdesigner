@@ -14,6 +14,23 @@ KIND = 'website_portal_product_photos'
 TARGET_BYTES = 128 * 1024
 
 
+def variant_fields(item):
+    return any(item.get(k) not in (None, '') for k in ('variant', 'variant_id', 'color', 'colour'))
+
+
+def source_key(item):
+    fields = ('article_id', 'variant', 'variant_id', 'color', 'colour', 'article_type', 'item_type', 'type')
+    values = {key: str(item[key]) for key in fields if item.get(key) not in (None, '')}
+    return hashlib.sha256(json.dumps(values, sort_keys=True).encode()).hexdigest() if values else ''
+
+
+def line_source(offer, n):
+    keys = offer.get('_photo_source_keys') or []
+    if n <= len(keys):
+        return keys[n - 1]
+    return source_key(offer['items'][n - 1])
+
+
 def product_identity(item):
     identity = {key: str(item.get(key) or '') for key in ('title', 'description', 'unit')}
     return hashlib.sha256(json.dumps(identity, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
@@ -53,6 +70,8 @@ def remembered(store, identity, offer):
     for n, item in enumerate(offer.get('items') or [], 1):
         entry = saved.get('position-' + str(n))
         if (isinstance(entry, dict) and entry.get('product_identity') == product_identity(item)
+                and (entry.get('asset_id') == NO_PHOTO
+                     or entry.get('source_key', '') == line_source(offer, n))
                 and (entry.get('asset_id') in images or entry.get('asset_id') in (NO_PHOTO, '@illustration'))):
             result['position-' + str(n)] = entry['asset_id']
     return result
@@ -367,4 +386,8 @@ def apply(store, identity, offer, snapshot, choices, is_service):
         target.update(product_photo_id=illustration_ids[kind], product_image_note='Beispielabbildung')
     if descriptors:
         snapshot['product_images'] = descriptors
+    for n in range(1, len(offer.get('items', [])) + 1):
+        choice = binding.get('position-' + str(n))
+        if choice is not None:
+            choice['source_key'] = line_source(offer, n)
     return payload, binding

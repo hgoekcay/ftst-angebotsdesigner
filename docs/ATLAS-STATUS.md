@@ -1,5 +1,11 @@
 # ATLAS and FTST project state
 
+## Designer 0.27.34 · Kandidat für #119
+
+Die Bildprüfung berücksichtigt Artikel- und Variantenwechsel bei neuen Freigaben. Neue Planvarianten erhalten manuelle Nummern und Blickrichtungen. Keine Änderung am Portalserver oder an Speicherfristen.
+
+Lokal mit synthetischen Daten geprüft. 705 Python-Tests und 38 JavaScript-Tests bestanden. Nach dem Rückwechsel blieb die Plankopie als Bild lesbar. Die Installation steht aus. Vor einer Freigabe die App im Zielcontainer prüfen und eine aktuelle, wiederherstellbare App-Sicherung nachweisen.
+
 ## Kandidat 0.27.33
 
 Für das JK-110 Kit ist eine eigene gekennzeichnete Abbildung auswählbar, wenn Titel und geprüfte Stückliste einschließlich aller Mengen passen. Zusätzliche, fehlende oder ersetzte Bestandteile schließen den Vorschlag aus. Eine mögliche Nachrüstung zählt nicht zum Lieferumfang.

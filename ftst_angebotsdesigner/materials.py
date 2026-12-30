@@ -118,6 +118,8 @@ def image_groups(images, ingress, escape, selected=None):
             edit = '' if selected is not None or item.get('bundled') or item.get('plan_variant') else ('<a class="btn light" href="' + ingress("materials/" + key + "/edit") + '">Titel und Beschreibung bearbeiten</a>')
             if selected is None and not item.get('bundled') and not item.get('plan_variant'):
                 edit += '<a class="btn light" href="' + ingress("materials/" + key + "/plan") + '">Kamerapunkte markieren</a>'
+            if selected is None and item.get('editable_plan'):
+                edit += '<a class="btn light" href="' + ingress("materials/" + key + "/plan") + '">Plan als Kopie bearbeiten</a>'
             tag = 'article' if selected is None else 'label'
             cards.append(f'<{tag} class="material-tile"><img class="material-preview" loading="lazy" src="{ingress("materials/"+key)}" alt="{escape(title)}">'
                          f'<span class="material-details"><span class="material-kind">{escape(source)}</span>'

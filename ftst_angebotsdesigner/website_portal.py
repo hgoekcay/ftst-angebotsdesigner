@@ -95,8 +95,22 @@ def fingerprint(offer, legacy=False):
                                      default=str).encode()).hexdigest()
 
 
+def photo_review_digest(offer):
+    digest = fingerprint(offer)
+    keys = [portal_product_photos.line_source(offer, n)
+            for n in range(1, len(offer.get('items') or []) + 1)]
+    if not any(keys):
+        return digest
+    return hashlib.sha256(json.dumps([digest, keys]).encode()).hexdigest()
+
+
+def same_photo_source(saved, offer):
+    return 'photo_review_digest' not in saved or saved['photo_review_digest'] == photo_review_digest(offer)
+
+
 def attach(store, identity, offer):
     result = dict(offer)
+    result.pop("_reviewed_layout", None)
     for field in ('customer_portal_url', 'customer_portal_expires_at',
                   'customer_portal_request_started_at', 'customer_portal_request_finished_at', 'customer_portal_mail_notice'):
         result.pop(field, None)
@@ -109,6 +123,9 @@ def attach(store, identity, offer):
                        and document_pricing(saved['original_offer']) == document_pricing(offer))
         except ValueError:
             matches = False
+    matches = matches and same_photo_source(saved, offer)
+    if matches and saved.get('photo_review_digest'):
+        result['_reviewed_layout'] = True
     if saved and not saved.get('revoked') and matches:
         link = saved.get('link') if isinstance(saved.get('link'), dict) else {}
         expires = instant(link.get('expires_at'))
@@ -254,9 +271,7 @@ def snapshot(offer, revision, editable_ids=(), extra_articles=()):
                     'description': (item.get('description') or '')[:2000], 'manufacturer': '',
                     'supplier_sku': '', 'variant': '', 'color': '',
                     'effective_unit_net': money(effective)}] if editable else []
-        visual = product_visual(item.get('title', ''), item.get('description', ''))
-        if not portal_product_photos.device_item(item) or n in offer.get('_non_device_photo_lines', ()):
-            visual = {}
+        visual = original_visual(offer, n, item)
         if editable: options[0].update(visual)
         lines.append(dict(id=line_id, title=item.get('title') or 'Leistung',
                           description=item.get('description') or '', quantity=str(int(quantity)) if editable else str(quantity),
@@ -286,7 +301,8 @@ def snapshot(offer, revision, editable_ids=(), extra_articles=()):
                         manufacturer='Ajax', supplier_sku='', variant='', color='',
                         effective_unit_net=money(article['sales_price']))]
         photo = product_image(title)
-        if photo and not product_image(title, article.get('description') or ''):
+        if photo and (article.get('_review_required') or portal_product_photos.variant_fields(article)
+                      or photo != product_image(title, article.get('description') or '')):
             photo = None
         if photo: options[0]['product_image_id'] = photo
         lines.append(dict(id='article-' + aid, title=title, description=article.get('description') or '',
@@ -320,6 +336,8 @@ def product_image(title, description=''):
         # These variants require an explicitly approved offer image.
         return None
     if ftst_photo:
+        if re.search(r'\bajax\b', title, re.I):
+            return None
         return ftst_photo
     # Exact advertised model/colour only. Similar models must not share a guessed photo.
     t = re.sub(r'[^a-z0-9]+', '', title.lower().replace('weiß', 'weiss'))
@@ -333,7 +351,28 @@ def product_image(title, description=''):
     white = bool(re.search(r'\b(?:weiss[a-z]*|white)\b', color_text))
     black = bool(re.search(r'\b(?:schwarz[a-z]*|black)\b', color_text))
     if white == black: return None
-    if white and 'turretcam' in t and '8mp' in t and '28' in t:
+    families = ('keypad', 'doorprotect', 'motionprotect', 'motioncam', 'glassprotect',
+                'streetsiren', 'homesiren', 'turretcam', 'dualcurtain', 'bulletcam', 'domecam', 'hub2')
+    if sum(name in variant for name in families) > 1:
+        return None
+    if re.search(r'\b(?:kompatibel|passend|geeignet|compatible|ersatzteil|ersatzgehäuse|montageplatte)\b', color_text):
+        return None
+    if any(name in t for name in families):
+        if re.search(r'\b(?:g[2-9]|gen(?:eration)?\s*\d+|v\d+|pro|ultra|lite|plus\s*plus)\b', color_text):
+            return None
+        if any(extra in variant for extra in ('touchscreen', 'fibra', 'masksensor', 'keypadoutdoor')):
+            return None
+        if re.search(r'\b(?:superior|outdoor|plus|curtain)\b', color_text) and not any(
+                x in t for x in ('superiorglassprotect', 'motionprotectoutdoor', 'dualcurtainoutdoor',
+                                 'hub2plus', 'keypadplus', 'doorprotectplus', 'motionprotectplus')):
+            return None
+    # A memory size such as 128 GB is not an optical specification.
+    if 'turretcam' in t:
+        lenses = set(re.findall(r'(?<![\d.,])\d+(?:[.,]\d+)?(?=\s*mm\b)', color_text.replace(',', '.')))
+        resolution = set(re.findall(r'(?<!\d)\d+(?=\s*mp\b)', color_text))
+        if (not white or '8mp' not in t or '28' not in t or lenses != {'2.8'} or resolution != {'8'}
+                or re.search(r'\d\s*(?:/|bis|oder|–|-)\s*\d+(?:[.,]\d+)?\s*(?:mm|mp)\b', color_text)):
+            return None
         return 'ax-turretcam-8mp-2.8-w'
     if white and 'motionprotectoutdoor' in t and 'motioncam' not in t:
         return 'ax-motion-protect-outdoor-w'
@@ -355,8 +394,25 @@ def product_image(title, description=''):
              ('motionprotectplus', 'motion-protect-plus'), ('motionprotect', 'motion-protect'),
              ('glassprotect', 'glass-protect'), ('homesiren', 'home-siren'), ('keypadplus', 'keypad-plus'), ('keypad', 'keypad')]
     for model, asset in exact:
-        if model in t: return 'ax-' + asset + '-' + suffix
+        if model in t:
+            # Reject appended unknown variants and do not fall through to the base model.
+            tail = t.split(model, 1)[1]
+            if tail and not re.fullmatch(
+                    r'(?:jeweller|weiss|white|schwarz|black|magnetkontakt|glasbruchmelder|'
+                    r'bewegungsmelder|bedienteil|innensirene|ffnungsmelder|'
+                    r'fensterkontakt|trkontakt|funk|alarmanlage|zentrale|alarmzentrale)+', tail):
+                return None
+            if model in ('keypad', 'doorprotect', 'motionprotect') and 'plus' in variant:
+                return None
+            return 'ax-' + asset + '-' + suffix
     return None
+
+
+def original_visual(offer, n, item):
+    if (n in offer.get('_photo_variant_lines', ()) or portal_product_photos.variant_fields(item)
+            or not portal_product_photos.device_item(item) or n in offer.get('_non_device_photo_lines', ())):
+        return {}
+    return product_visual(item.get('title') or '', item.get('description') or '')
 
 
 def product_visual(title, description=''):
@@ -373,7 +429,8 @@ def product_visual(title, description=''):
 
 def published_position_photos(store, identity, offer):
     saved = store.record(identity, KIND, str(offer['id'])) or {}
-    if not saved.get('illustrated_revision') or saved.get('source_digest') != fingerprint(offer):
+    if (not saved.get('illustrated_revision') or saved.get('source_digest') != fingerprint(offer)
+            or not same_photo_source(saved, offer)):
         return {}
     revision = store.record(identity, 'website_portal_revision', saved['proposal_id']) or {}
     result = {}
@@ -419,6 +476,8 @@ def additional_catalog(raw):
         price = money(article['sales_price'])
         result[aid] = dict(id=aid, title=title, description=article.get('description') or '',
                            sales_price=price, unit=units[str(article['unit_id'])])
+        if portal_product_photos.variant_fields(article):
+            result[aid]['_review_required'] = True
     return result
 
 
@@ -505,7 +564,7 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                 return redirect(ingress('offer/' + oid + '/portal'))
             if request.form.get('approved') != 'yes': abort(400, 'Freigabe fehlt.')
             previous = store.record(identity, KIND, oid) or {}
-            if request.form.get('digest') != fingerprint(offer): abort(409, 'Angebot geändert. Neu prüfen.')
+            if request.form.get('digest') != photo_review_digest(offer): abort(409, 'Angebot geändert. Neu prüfen.')
             try:
                 backend_url = os.getenv('WEBSITE_PORTAL_URL') or ''
                 alias_origin = customer_link_origin(backend_url, os.getenv('WEBSITE_PORTAL_CUSTOMER_URL') or '')
@@ -531,12 +590,12 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                     if photo_id in product_bytes:
                         position_photos[row] = ((product_bytes[photo_id], 'Beispielabbildung')
                                                if target.get('product_image_note') == 'Beispielabbildung' else product_bytes[photo_id])
-                pdf = (make_pdf(offer, position_photos=position_photos) if position_photos else make_pdf(offer)).getvalue()
+                pdf = (make_pdf(dict(offer, _reviewed_layout=True), position_photos=position_photos) if position_photos else make_pdf(offer)).getvalue()
                 remote = client().publish(s, pdf, image_bytes, product_images=product_bytes) if product_bytes else client().publish(s, pdf, image_bytes)
                 link_started = datetime.now(timezone.utc).isoformat()
                 link = customer_link_for_storage(client().create_link(remote['proposal_id']),
                                                  remote['proposal_id'], backend_url, alias_origin)
-                saved = dict(illustrated_revision=True, snapshot=s, object_choice=manual_object, source_digest=fingerprint(offer), original_offer=offer,
+                saved = dict(illustrated_revision=True, photo_review_digest=photo_review_digest(offer), snapshot=s, object_choice=manual_object, source_digest=fingerprint(offer), original_offer=offer,
                              proposal_id=remote['proposal_id'], link=link, revoked=False,
                              link_request_started_at=link_started, link_request_finished_at=datetime.now(timezone.utc).isoformat())
                 revision = dict(saved)
@@ -589,7 +648,7 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
                          '<option value="' + none + '">Ohne Bild</option>' + image_option + '</select></label>')
             elif portal_product_photos.device_item(item) and (category(item.get('title') or '') != 'service'
                     or suggested in portal_product_photos.catalog_illustrations.ACCESSORY_LABELS):
-                automatic = product_visual(item.get('title') or '', item.get('description') or '')
+                automatic = original_visual(offer, n, item)
                 default_label = 'Automatische Modellabbildung verwenden' if automatic else 'Kein eindeutiges Modellbild – geprüftes Produktfoto wählen'
                 if portal_product_photos.recorder_title(item.get('title')):
                     path = portal_product_photos.recorder_display_file(store)
@@ -629,7 +688,7 @@ def register(app, base, ingress, clean, get_store, get_offer, make_pdf):
         body += '<p>Angebotsrabatt: ' + clean(str(offer.get('reduction') or '0')) + '. Dieser gilt auch für freigegebene Mengenänderungen und Zusatzartikel. Mehrwertsteuer: 19 % auf das rabattierte Gesamtnetto.</p>'
         if existing:
             body += '<p>Der vorhandene Kundenlink behält seine bisherige Freigabe. Erstellen Sie mit diesen Einstellungen einen neuen Kundenlink, damit Mengenänderungen und Produktbilder übernommen werden.</p>'
-        body += existing + '<form method="post">' + form_identity() + '<input type="hidden" name="digest" value="' + fingerprint(offer) + '">' + rows + '<label><input type="checkbox" name="approved" value="yes" required> Darstellung, Preise, Auswahlgrenzen und genaue Zuordnung der ausgewählten Produktbilder für den Kunden freigegeben</label><p><button class="btn">Kundenlink mit dieser Auswahl erstellen</button></p></form>'
+        body += existing + '<form method="post">' + form_identity() + '<input type="hidden" name="digest" value="' + photo_review_digest(offer) + '">' + rows + '<label><input type="checkbox" name="approved" value="yes" required> Darstellung, Preise, Auswahlgrenzen und genaue Zuordnung der ausgewählten Produktbilder für den Kunden freigegeben</label><p><button class="btn">Kundenlink mit dieser Auswahl erstellen</button></p></form>'
         if saved and not saved.get('revoked'):
             body += '<form method="post">' + form_identity() + '<button class="btn light" name="action" value="revoke">Kundenlink widerrufen</button></form>'
         body += '''<script>document.querySelectorAll('[data-product-photo-select]').forEach(select=>select.addEventListener('change',()=>{const image=select.parentElement.querySelector('img');const key=['@none','@illustration'].includes(select.value)?'':select.value.replace(/^@article:/,'');image.hidden=!key;if(key)image.src=select.dataset.previewBase+encodeURIComponent(key);else image.removeAttribute('src');}));</script>'''
@@ -673,6 +732,7 @@ def final_pdf(store, saved, accepted, make_pdf):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists():
         offer = deepcopy(saved['original_offer'])
+        offer['_reviewed_layout'] = bool(saved.get('photo_review_digest'))
         offer.update(items=accepted['items'], total_net=accepted['totals']['net'],
                      total_net_unreduced=accepted.get('total_net_unreduced', accepted['totals']['net']),
                      total_gross_unreduced=accepted.get('total_gross_unreduced', accepted['totals']['gross']),
