@@ -1,3 +1,6 @@
+## 0.27.34
+
+Bei neuen Freigaben prüft der Designer die Bildauswahl erneut, wenn sich Artikel oder Varianten ändern. Eine bewusste Bildabwahl bleibt erhalten. Neu gespeicherte Kamerapläne lassen sich bei unveränderter Vorlage mit Nummern und Ausrichtungen wieder öffnen. Einzelne Kamerapläne erhalten im PDF mehr Platz.
 
 ## 0.27.33
 

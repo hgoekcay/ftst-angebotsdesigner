@@ -74,7 +74,7 @@ def test_three_approved_articles_in_two_new_offers(tmp_path, monkeypatch):
         if oid=='42':
             form.update({'product_photo:position-1':'@none','product_photo:position-2':f'{1:032x}'})
         form.update(csrf=re.search(r'name="csrf" value="([^"]+)"',page.text)[1],
-                    account='qa',approved='yes',digest=portal.fingerprint(offer(oid)),editable='position-1')
+                    account='qa',approved='yes',digest=re.search(r'name="digest" value="([^"]+)"',page.text)[1],editable='position-1')
         assert browser.post(path,data=form).status_code==302
         s,pdf,parts=captured[-1]
         assert s['totals']['gross']=='35.70'

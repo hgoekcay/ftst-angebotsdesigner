@@ -1,6 +1,6 @@
 # FTST AngebotsDesigner
 
-Home-Assistant-App mit Billomat als Datenquelle. Aktueller Entwicklungsstand: **0.22.0**.
+Home-Assistant-App mit Billomat als Datenquelle. Aktueller Entwicklungsstand: **0.27.34**.
 
 ## Funktionen
 
